@@ -1,16 +1,15 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { logPageView } from '@/utils/analytics';
+import { initializeAnalytics, logPageView } from '@/utils/analytics';
 import { trackAcquisition } from '@/utils/acquisitionAnalytics';
 
 /**
  * One GA4 page view per real route navigation, and never more than one.
  *
- * The gtag snippet in index.html runs with `send_page_view: false`, so the tag
- * reports nothing on its own and this component is the single source of page
- * views. Every route — including the first one rendered — is reported from
- * here, which keeps the count identical whether a visitor lands on a
- * prerendered page or navigates to it.
+ * The consented tag is configured with `send_page_view: false`, so this
+ * component is the single source of page views. Initialize before reporting:
+ * on a returning consented visit the route effect can run before the consent
+ * component's effect, and otherwise the first page view would be dropped.
  *
  * Duplication is prevented on the two axes it actually happens:
  *
@@ -37,6 +36,7 @@ const RouteAnalytics = () => {
     if (lastReported.current === pathname) return;
     const first = lastReported.current === null;
     lastReported.current = pathname;
+    initializeAnalytics();
     logPageView(pathname);
     // After the page view, so the session's first hit is still the page view.
     if (first) trackAcquisition(pathname);
