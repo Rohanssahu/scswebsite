@@ -368,7 +368,9 @@
       "opening_few": "{{count}} وظائف شاغرة",
       "opening_many": "{{count}} وظيفة شاغرة",
       "opening_other": "{{count}} وظيفة شاغرة",
-      "experience": "0 - 1 سنة"
+      "experience": "0 - 1 سنة",
+      "closedTitle": "لا توجد وظائف شاغرة حالياً",
+      "closedSub": "جميع الوظائف وفرص التدريب مغلقة حالياً. يرجى المراجعة لاحقاً."
     },
     "process": {
       "eyebrow": "عملية التوظيف",

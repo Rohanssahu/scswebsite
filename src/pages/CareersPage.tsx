@@ -23,8 +23,6 @@ import Reveal from '../components/Reveal';
 
 const primaryBtn =
   'inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-pink-400/40 transition-transform hover:scale-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-400';
-const secondaryBtn =
-  'inline-flex items-center justify-center gap-2 rounded-xl border border-gray-300 px-7 py-3.5 text-sm font-semibold text-gray-700 transition-colors hover:border-pink-400 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-400';
 
 const SectionHeading = ({ eyebrow, title, sub }: { eyebrow: string; title: React.ReactNode; sub?: string }) => (
   <div className="mx-auto mb-12 max-w-2xl text-center">
@@ -35,15 +33,8 @@ const SectionHeading = ({ eyebrow, title, sub }: { eyebrow: string; title: React
 );
 
 // Job titles contain technology names and stay in English; location stays "Indore".
-const JOBS = [
-  { title: 'React Native Developer Intern', openings: 2, location: 'Indore' },
-  { title: 'React.js Intern', openings: 2, location: 'Indore' },
-  { title: 'MERN Stack Intern', openings: 2, location: 'Indore' },
-  { title: 'UI/UX Designer Intern', openings: 1, location: 'Indore' },
-  { title: 'Business Development Executive (BDE) Intern', openings: 1, location: 'Indore' },
-  { title: 'Python Developer Intern', openings: 2, location: 'Indore' },
-  { title: 'AI/ML Developer Intern', openings: 1, location: 'Indore' },
-];
+// All job & internship openings are currently closed. Add entries here to reopen.
+const JOBS: { title: string; openings: number; location: string }[] = [];
 
 const BENEFITS = [
   { icon: GraduationCap, key: 'b1' },
@@ -102,9 +93,6 @@ const CareersPage = () => {
               <a href="#openings" className={primaryBtn}>
                 <Sparkles className="h-4 w-4" aria-hidden="true" /> {t('careers.explorePositions')}
               </a>
-              <Link to="/ApplicationForm" className={secondaryBtn}>
-                {t('common.applyNow')}
-              </Link>
             </div>
           </Reveal>
         </div>
@@ -214,6 +202,12 @@ const CareersPage = () => {
             sub={t('careers.openings.sub')}
           />
           <div className="mx-auto max-w-4xl space-y-4">
+            {JOBS.length === 0 && (
+              <div className="rounded-2xl border border-gray-200 bg-white p-8 text-center">
+                <h3 className="font-semibold text-gray-900">{t('careers.openings.closedTitle')}</h3>
+                <p className="mt-2 text-sm text-gray-600">{t('careers.openings.closedSub')}</p>
+              </div>
+            )}
             {JOBS.map((job, i) => (
               <Reveal key={job.title} delay={i * 0.05}>
                 <div className="flex flex-col gap-4 rounded-2xl border border-gray-200 bg-white p-6 transition-colors hover:border-pink-300 sm:flex-row sm:items-center sm:justify-between">

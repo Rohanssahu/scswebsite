@@ -700,13 +700,15 @@ describe('admin routes are hidden and chrome-free', () => {
     }
   });
 
-  it('unmounts the public floating widgets on admin routes in App.tsx', () => {
+  it('unmounts public floating widgets on admin and consultation routes in App.tsx', () => {
     const app = readFileSync(join(process.cwd(), 'src', 'App.tsx'), 'utf8');
-    // both floating widgets are gated on isAdminPath
+    // the virtual guide is hidden on admin routes; the global page controls
+    // are hidden on admin and full-screen consultation routes.
     const guide = app.match(/const GlobalVirtualGuide[\s\S]*?\n};/)?.[0] ?? '';
     const scroll = app.match(/const GlobalScrollButtons[\s\S]*?\n};/)?.[0] ?? '';
     expect(guide).toContain('isAdminPath(pathname)) return null');
-    expect(scroll).toContain('isAdminPath(pathname)) return null');
+    expect(scroll).toContain('isAdminPath(pathname) || isConsultationPath(pathname)');
+    expect(scroll).toContain('isConsultationPath(pathname)) return null');
     // and the dashboard routes are guarded
     expect(app).toContain('<AdminGuard>');
     expect(app).toContain('path="leads/:id"');

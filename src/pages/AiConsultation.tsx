@@ -678,7 +678,7 @@ const AiConsultation: React.FC = () => {
         role="tabpanel"
         id={`panel-body-${panelTab}`}
         aria-labelledby={`panel-tab-${panelTab}`}
-        className="min-h-0 flex-1 overflow-hidden bg-white"
+        className="flex min-h-0 flex-1 flex-col overflow-hidden bg-white"
       >
         {panelTab === 'chat' && (
           <MeetingChat

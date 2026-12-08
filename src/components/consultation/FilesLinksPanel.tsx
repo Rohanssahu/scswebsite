@@ -62,7 +62,7 @@ const FilesLinksPanel: React.FC<FilesLinksPanelProps> = ({ submitted, saving, er
     'w-full rounded-xl border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:border-pink-500 focus:outline-none';
 
   return (
-    <div className="overflow-y-auto p-4">
+    <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4">
       <h3 className="text-base font-semibold text-gray-900">{t('meeting.links.title')}</h3>
 
       {/* security warning — never ask for credentials */}

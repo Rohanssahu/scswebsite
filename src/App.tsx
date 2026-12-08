@@ -77,7 +77,7 @@ const GlobalVirtualGuide = () => {
 // Floating page controls (scroll + WhatsApp) are public-site chrome too.
 const GlobalScrollButtons = () => {
   const { pathname } = useLocation();
-  if (isAdminPath(pathname)) return null;
+  if (isAdminPath(pathname) || isConsultationPath(pathname)) return null;
   return <ScrollButtons />;
 };
 

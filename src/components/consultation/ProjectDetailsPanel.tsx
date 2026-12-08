@@ -25,7 +25,7 @@ const ProjectDetailsPanel: React.FC<ProjectDetailsPanelProps> = ({
   const { t } = useTranslation();
 
   return (
-    <div className="overflow-y-auto p-4">
+    <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4">
       <h3 className="text-base font-semibold text-gray-900">{t('meeting.details.title')}</h3>
 
       <dl className="mt-3 space-y-2 text-sm">

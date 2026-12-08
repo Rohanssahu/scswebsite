@@ -383,7 +383,9 @@
       "sub": "Begin a professionally, financially and personally rewarding career with us. Find the right role for you and apply.",
       "opening_one": "{{count}} opening",
       "opening_other": "{{count}} openings",
-      "experience": "0 - 1 Year"
+      "experience": "0 - 1 Year",
+      "closedTitle": "No open positions right now",
+      "closedSub": "All job and internship openings are currently closed. Please check back later."
     },
     "process": {
       "eyebrow": "Hiring process",
@@ -1433,7 +1435,7 @@
       "schedule": "You can pick a date and time slot that suits you — the scheduling page shows available demo slots (calendar integration comes later).",
       "human": "Of course — you can reach the SCS Softwares team directly through the contact page, or book a call at a time that works for you.",
       "estimate-explain": "The estimate works from your requirements: each one is classified as essential, important or optional, hours come from a fixed effort table, and the total is those hours at up to $5 per hour. Your budget then decides which requirements fit — the rest are listed as deferred, never hidden. Duration divides total hours by a maximum 40-hour delivery week. It is preliminary: a human technical review confirms the final scope and quote.",
-      "careers": "We are always looking for talented people! Check our current openings on the careers page."
+      "careers": "All job and internship openings are currently closed. Please check the careers page later."
     }
   },
   "voice": {

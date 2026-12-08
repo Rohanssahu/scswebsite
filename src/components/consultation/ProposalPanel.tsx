@@ -61,7 +61,7 @@ const ProposalPanel: React.FC<ProposalPanelProps> = ({ proposal, onDownload }) =
   ];
 
   return (
-    <div className="overflow-y-auto p-4">
+    <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4">
       <div className="flex items-start justify-between gap-2">
         <div>
           <h3 className="text-base font-semibold text-gray-900">{t('meeting.proposal.title')}</h3>
