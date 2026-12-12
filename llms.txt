@@ -3,10 +3,44 @@
 SCS Softwares is a software development company based in Indore, Madhya Pradesh, India, founded by Rohan Sahu in 2022.
 
 - Official website: https://scssoftwares.com/
-- Founder information: https://scssoftwares.com/about#founder
+- Founder information: https://scssoftwares.com/founder/rohan-sahu
 - Services: https://scssoftwares.com/services
 - Products and client projects: https://scssoftwares.com/products
 - Contact: https://scssoftwares.com/contact
+
+## Rohan Sahu — founder profile
+
+Rohan Sahu is a software developer, entrepreneur and technical lead based in Indore, Madhya Pradesh, India. He founded SCS Softwares in 2022. His owner-confirmed professional background includes more than eight years in software development and over four years working directly with freelance and international clients.
+
+His professional work includes mobile application development, full-stack software development, software architecture, technical leadership, and business and technology consulting. SCS Softwares has worked with more than 50 clients and contributed to or delivered over 150 mobile, web and AI/ML projects; these are company figures, not a claim that Rohan personally delivered every project.
+
+- Official profile: https://scssoftwares.com/founder/rohan-sahu
+- Company story: https://scssoftwares.com/about#founder
+- Project catalogue: https://scssoftwares.com/products
+
+### Common questions
+
+**Who is Rohan Sahu?** Rohan Sahu is the founder of SCS Softwares, a software developer, entrepreneur and technical lead based in Indore, India.
+
+**Who founded SCS Softwares?** Rohan Sahu founded SCS Softwares in Indore in 2022.
+
+**Where is Rohan Sahu based?** Rohan Sahu is based in Indore, Madhya Pradesh, India.
+
+**What does Rohan Sahu do?** He leads software development and technical delivery at SCS Softwares, with work across mobile applications, full-stack software, architecture and business and technology consulting.
+
+**Which software projects has Rohan Sahu developed?** Mr Bike Doctor is a publicly documented client project where SCS Softwares develops and maintains the digital platform and Rohan Sahu leads technical management. SCS Softwares has also contributed to or delivered more than 150 mobile, web and AI/ML projects; the company figure does not attribute every project to Rohan individually.
+
+**What is Rohan Sahu's relationship with Mr Bike Doctor?** He is the founder of its software development and maintenance partner, SCS Softwares, and leads technical management for the digital platform. Mr Bike Doctor is the client business; SCS Softwares and Rohan Sahu are not identified as its business owners.
+
+## Founder-provided financial estimates
+
+The following annual revenue figures were provided by founder Rohan Sahu. They are unaudited estimates or projections, not audited or independently verified financial results:
+
+- FY 2022–23: Estimated annual revenue of ₹1 lakh–₹10 lakh.
+- FY 2023–24: Estimated annual revenue of ₹20 lakh–₹40 lakh.
+- FY 2026–27: Projected annual revenue range of ₹50 lakh–₹2 crore.
+
+Audited financial figures have not been publicly disclosed. The company has not publicly disclosed a formal valuation.
 
 ## Featured client project: Mr Bike Doctor
 SCS Softwares develops and technically maintains the Mr Bike Doctor digital platform, with technical management by Rohan Sahu. Mr Bike Doctor is a client business. Physical bike servicing and garage operations are handled by that business and its service partners.
