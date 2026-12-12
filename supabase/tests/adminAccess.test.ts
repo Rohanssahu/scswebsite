@@ -13,7 +13,7 @@ import { describe, expect, it } from 'vitest';
 const MIGRATIONS = join(process.cwd(), 'supabase', 'migrations');
 const part1 = readFileSync(join(MIGRATIONS, '20260821300001_create_admin_users.sql'), 'utf8');
 const part2 = readFileSync(join(MIGRATIONS, '20260821300002_admin_dashboard_access.sql'), 'utf8');
-const sql = `${part1}\n${part2}`;
+const sql = `${part1}\n${part2}`.replace(/\r\n/g, '\n');
 
 /** Strip `--` line comments so commentary never satisfies (or breaks) a check. */
 const code = sql

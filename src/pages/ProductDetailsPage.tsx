@@ -118,9 +118,7 @@ const ProductDetailsPage = () => {
                 <Link to="/contact" className={primaryBtn}>
                   <Sparkles className="h-4 w-4" aria-hidden="true" /> Contact us
                 </Link>
-                <Link to="/schedule-call" className={secondaryBtn}>
-                  Schedule a call
-                </Link>
+                {/* Live call entry temporarily paused; use the manual project form. */}
               </div>
             </div>
           </Reveal>

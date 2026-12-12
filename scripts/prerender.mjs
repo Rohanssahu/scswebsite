@@ -68,6 +68,8 @@ function outputPathsFor(canonicalPath) {
 }
 
 function applyTemplate(template, { head, html }) {
+  // Emit the same line endings from Windows and Unix checkouts.
+  template = template.replace(/\r\n/g, '\n');
   const start = template.indexOf(HEAD_START);
   const end = template.indexOf(HEAD_END);
   if (start === -1 || end === -1) {

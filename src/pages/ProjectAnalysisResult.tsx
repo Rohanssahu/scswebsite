@@ -168,12 +168,7 @@ const ProjectAnalysisResult = () => {
             >
               <Share2 className="h-4 w-4" aria-hidden="true" /> Share
             </button>
-            <Link
-              to="/schedule-call"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg hover:scale-[1.02] transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
-            >
-              <PhoneCall className="h-4 w-4" aria-hidden="true" /> Schedule a Call
-            </Link>
+            {/* Live call entry temporarily paused; use the manual project form. */}
           </div>
         </div>
 
@@ -326,12 +321,7 @@ const ProjectAnalysisResult = () => {
                       <UserCheck className="h-4 w-4" aria-hidden="true" /> Request Human Review
                     </button>
                   )}
-                  <Link
-                    to="/schedule-call"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 px-4 py-2.5 text-sm font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
-                  >
-                    <PhoneCall className="h-4 w-4" aria-hidden="true" /> Schedule a Call
-                  </Link>
+                  {/* Live call entry temporarily paused; use the manual project form. */}
                 </div>
               </SectionCard>
             </Reveal>

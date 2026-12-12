@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -21,7 +22,7 @@ import { LOCATION_CONTENT } from '@/content/locations/all';
  * adds the live static-server pass. Skipping here keeps `npm test` usable on a
  * clean checkout instead of failing on a missing directory.
  */
-const DIST = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../dist');
+const DIST = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../dist');
 const built = existsSync(path.join(DIST, 'index.html'));
 
 /** GitHub Pages resolution: exact file, then `.html`, then `/index.html`. */
@@ -74,7 +75,7 @@ describe.skipIf(!built)('prerender output', () => {
     for (const route of prerenderRoutes()) {
       const html = read(route.canonicalPath);
       expect(titleOf(html), route.canonicalPath).toBe(route.title.replace(/&/g, '&amp;'));
-      expect(metaContent(html, 'description'), route.canonicalPath).toBe(route.description);
+      expect(metaContent(html, 'description'), route.canonicalPath).toBe(route.description.replace(/&/g, '&amp;'));
       expect(metaContent(html, 'robots'), route.canonicalPath).toBe(route.robots);
       expect(canonicalOf(html), route.canonicalPath).toBe(route.canonical);
     }
@@ -200,7 +201,7 @@ describe.skipIf(!built)('prerender output', () => {
     for (const service of SERVICE_CONTENT) {
       expect(html, `hub does not link to ${service.path}`).toContain(`href="${service.path}"`);
     }
-    for (const target of ['/project-analysis', '/schedule-call', '/contact']) {
+    for (const target of ['/project-analysis', '/contact']) {
       expect(html, `hub has no link to ${target}`).toContain(`href="${target}"`);
     }
   });
@@ -229,7 +230,7 @@ describe.skipIf(!built)('prerender output', () => {
   it('links every canonical service page to the estimate, call and contact pages', () => {
     for (const service of SERVICE_CONTENT) {
       const html = read(service.path);
-      for (const target of ['/project-analysis', '/schedule-call', '/contact']) {
+      for (const target of ['/project-analysis', '/contact']) {
         expect(html, `${service.path} -> ${target}`).toContain(`href="${target}"`);
       }
     }
@@ -252,7 +253,7 @@ describe.skipIf(!built)('prerender output', () => {
     // itself or one of the nine live markets. Phase 3B named the three unwritten
     // countries here; Phase 3C gave all three a page, so the check is derived
     // from the live list instead of from a hard-coded absence.
-    const live = new Set(LOCATION_CONTENT.map((location) => location.path));
+    const live = new Set(['/locations/indore', ...LOCATION_CONTENT.map((location) => location.path)]);
     for (const match of html.matchAll(/href="(\/locations[^"]*)"/g)) {
       const target = match[1];
       expect(
@@ -260,7 +261,7 @@ describe.skipIf(!built)('prerender output', () => {
         `hub links to the unknown locations URL ${target}`,
       ).toBe(true);
     }
-    for (const target of ['/project-analysis', '/schedule-call', '/contact']) {
+    for (const target of ['/project-analysis', '/contact']) {
       expect(html, `hub has no link to ${target}`).toContain(`href="${target}"`);
     }
   });
@@ -320,7 +321,7 @@ describe.skipIf(!built)('prerender output', () => {
       for (const required of REQUIRED_SERVICE_LINKS) {
         expect(html, `${location.path} -> ${required}`).toContain(`href="${required}"`);
       }
-      for (const target of ['/project-analysis', '/schedule-call', '/contact']) {
+      for (const target of ['/project-analysis', '/contact']) {
         expect(html, `${location.path} -> ${target}`).toContain(`href="${target}"`);
       }
       // And to every other live market, never to a country with no page.
@@ -344,8 +345,8 @@ describe.skipIf(!built)('prerender output', () => {
   it('turns the legacy consultation path into a canonical-forwarding stub', () => {
     const html = read('/consultation-form');
     expect(html).toContain('http-equiv="refresh"');
-    expect(html).toContain('content="0; url=/schedule-call"');
-    expect(canonicalOf(html)).toBe(`${SITE_ORIGIN}/schedule-call`);
+    expect(html).toContain('content="0; url=/contact"');
+    expect(canonicalOf(html)).toBe(`${SITE_ORIGIN}/contact`);
     expect(metaContent(html, 'robots')).toBe('noindex,follow');
   });
 });

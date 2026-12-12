@@ -1,12 +1,12 @@
 {
   "common": {
-    "getEstimate": "Get Estimate",
+    "getEstimate": "Submit requirements",
     "scheduleCall": "Schedule a call",
     "startAiMeeting": "Start AI Meeting Now",
     "startAiMeetingShort": "AI Meeting Now",
     "contactUs": "Contact us",
-    "startManually": "Start Manually",
-    "analyzeMyProject": "Analyze My Project",
+    "startManually": "Submit requirements",
+    "analyzeMyProject": "Submit requirements",
     "applyNow": "Apply Now",
     "viewDetails": "View details",
     "readMore": "Read full story →",
@@ -20,7 +20,8 @@
     "loading": "Loading…",
     "backToHome": "Back to home",
     "perHour": "/hour",
-    "demoBadge": "Demo"
+    "demoBadge": "Demo",
+    "submitRequirements": "Submit requirements"
   },
   "a11y": {
     "languageChangedTo": "Language changed to {{language}}",
@@ -74,7 +75,7 @@
     "locations": "Locations",
     "markets": "Markets we serve",
     "products": "Products",
-    "projectEstimate": "Project Estimate",
+    "projectEstimate": "Requirements",
     "about": "About",
     "contact": "Contact",
     "career": "Career",
@@ -129,10 +130,10 @@
     "copyright": "© {{year}} Scs Softwares. All rights reserved. Built with passion and innovation."
   },
   "home": {
-    "heroBadge": "AI-style project estimator · Demo analysis",
-    "heroTitle1": "Know Your Project Cost",
-    "heroTitle2": "Before You Hire",
-    "heroSub": "Share a new idea or upload an existing project. Get an estimated team, development hours, cost and delivery timeline before hiring SCS Softwares.",
+    "heroBadge": "Software development, led by your requirements",
+    "heroTitle1": "Tell Us What You",
+    "heroTitle2": "Want to Build",
+    "heroSub": "Share your app, website or software requirements with SCS Softwares. Our team in Indore will review your project and help define the next step.",
     "stats": {
       "founded": "Founded in Indore, India",
       "services": "Service lines",
@@ -238,9 +239,9 @@
       "cta": "Start AI Meeting Now"
     },
     "finalCta": {
-      "title1": "Stop guessing.",
-      "title2": "See your project's numbers today.",
-      "sub": "Free demo analysis · no signup · results in under 3 minutes."
+      "title1": "Have a project in mind?",
+      "title2": "Send us your requirements.",
+      "sub": "Use our manual project enquiry form to describe your idea, scope and goals."
     }
   },
   "about": {

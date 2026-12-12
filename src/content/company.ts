@@ -1,0 +1,9 @@
+export const homeFaqs = [
+  { question: 'What is SCS Softwares?', answer: 'SCS Softwares is a software development and technology consulting company based in Indore, Madhya Pradesh, India. Services include mobile apps, websites, custom software, AI integration and digital marketing.' },
+  { question: 'Who is the founder of SCS Softwares?', answer: 'Rohan Sahu is the founder of SCS Softwares, a software developer and technical lead. He leads technical management for the Mr Bike Doctor platform.' },
+  { question: 'Can you build a website for a local shop?', answer: 'Yes. A local shop project can start with a mobile-friendly catalogue, contact details, opening hours, map and enquiry flow. Online checkout, stock integration and marketing are scoped according to the business’s needs.' },
+  { question: 'How much does mobile app development cost?', answer: 'Cost depends on platforms, user roles, integrations, design, security, testing and maintenance. Share your requirements using the manual enquiry form for a reviewed proposal. There is no single price that fits every app.' },
+  { question: 'Does SCS Softwares work with businesses outside India?', answer: 'SCS Softwares offers remote delivery from Indore for international businesses. Communication hours, scope, payment milestones and handover are agreed for each engagement. Market pages describe service availability rather than a verified client list.' },
+  { question: 'Who developed Mr Bike Doctor?', answer: 'SCS Softwares develops and technically maintains the Mr Bike Doctor digital platform, including its website, customer and partner applications, backend and APIs, admin dashboard and booking systems. Rohan Sahu leads technical management.' },
+  { question: 'How can I hire SCS Softwares?', answer: 'Use the contact form to describe your business, service needs, budget and timeline. Our team reviews your submitted requirements. A written scope and proposal establish the engagement.' },
+];

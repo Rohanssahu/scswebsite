@@ -1,12 +1,12 @@
 {
   "common": {
-    "getEstimate": "تخمینہ حاصل کریں",
+    "getEstimate": "منصوبے کی ضروریات بھیجیں",
     "scheduleCall": "کال شیڈول کریں",
     "startAiMeeting": "ابھی AI میٹنگ شروع کریں",
     "startAiMeetingShort": "AI میٹنگ ابھی",
     "contactUs": "ہم سے رابطہ کریں",
-    "startManually": "دستی طور پر شروع کریں",
-    "analyzeMyProject": "میرے پروجیکٹ کا تجزیہ کریں",
+    "startManually": "منصوبے کی ضروریات بھیجیں",
+    "analyzeMyProject": "منصوبے کی ضروریات بھیجیں",
     "applyNow": "ابھی درخواست دیں",
     "viewDetails": "تفصیلات دیکھیں",
     "readMore": "مکمل کہانی پڑھیں →",
@@ -20,7 +20,8 @@
     "loading": "لوڈ ہو رہا ہے…",
     "backToHome": "ہوم پر واپس جائیں",
     "perHour": "/گھنٹہ",
-    "demoBadge": "ڈیمو"
+    "demoBadge": "ڈیمو",
+    "submitRequirements": "منصوبے کی ضروریات بھیجیں"
   },
   "a11y": {
     "languageChangedTo": "زبان {{language}} میں تبدیل کر دی گئی",
@@ -68,7 +69,7 @@
     "services": "خدمات",
     "company": "کمپنی",
     "products": "پروڈکٹس",
-    "projectEstimate": "پروجیکٹ تخمینہ",
+    "projectEstimate": "ضروریات",
     "about": "ہمارے بارے میں",
     "contact": "رابطہ",
     "career": "کیریئر",
@@ -112,10 +113,10 @@
     "copyright": "© {{year}} Scs Softwares۔ جملہ حقوق محفوظ ہیں۔ جذبے اور جدت کے ساتھ تیار کردہ۔"
   },
   "home": {
-    "heroBadge": "AI طرز کا پروجیکٹ ایسٹیمیٹر · ڈیمو تجزیہ",
-    "heroTitle1": "اپنے پروجیکٹ کی لاگت جانیں",
-    "heroTitle2": "ہائر کرنے سے پہلے",
-    "heroSub": "کوئی نیا آئیڈیا شیئر کریں یا موجودہ پروجیکٹ اپ لوڈ کریں۔ SCS Softwares کو ہائر کرنے سے پہلے تخمینی ٹیم، ڈیویلپمنٹ کے گھنٹے، لاگت اور ڈیلیوری ٹائم لائن حاصل کریں۔",
+    "heroBadge": "آپ کی ضروریات کے مطابق سافٹ ویئر",
+    "heroTitle1": "ہمیں بتائیں آپ",
+    "heroTitle2": "کیا بنانا چاہتے ہیں",
+    "heroSub": "اپنی ایپ، ویب سائٹ یا سافٹ ویئر کی ضروریات SCS Softwares، اندور کو بھیجیں۔ ہماری ٹیم آپ کے منصوبے کا جائزہ لے گی۔",
     "stats": {
       "founded": "اندور، بھارت میں قائم",
       "services": "خدمات کے شعبے",

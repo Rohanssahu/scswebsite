@@ -8,11 +8,12 @@ import Footer from '../components/Footer';
 import Reveal from '../components/Reveal';
 import TurnstileWidget, { TurnstileWidgetHandle } from '../components/forms/TurnstileWidget';
 import HoneypotField from '../components/forms/HoneypotField';
-import { validateContactForm } from '@/lib/leadValidation';
+import { validateContactForm, validatePhone } from '@/lib/leadValidation';
 import { buildContactRequest, submitLead, LeadSubmissionError } from '@/services/leadService';
 import { trackConversion } from '@/utils/conversionAnalytics';
 import { isLeadCaptureReady } from '@/services/supabaseClient';
 import { CONTACT } from '@/seo/site';
+import { LIVE_ASSISTANCE_ENABLED } from '@/config/publicExperience';
 
 const primaryBtn =
   'inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-pink-400/40 transition-transform hover:scale-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-400';
@@ -29,6 +30,7 @@ const Contact = () => {
     company: '',
     service: '',
     message: '',
+    phone: '', country: '', budgetRange: '', timeline: '',
   });
   // One-time prefill written by Buddy — Your SCS Guide (demo) — nothing is sent
   // automatically; the visitor still reviews and submits the form themselves.
@@ -60,13 +62,19 @@ const Contact = () => {
     note: '',
   });
 
-  const emptyForm = { name: '', email: '', company: '', service: '', message: '' };
+  const emptyForm = { name: '', email: '', company: '', service: '', message: '', phone: '', country: '', budgetRange: '', timeline: '' };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (loading) return; // duplicate-click guard
 
     const { name, email, message } = formData;
+    if (honeypot.trim()) return;
+    const phoneError = validatePhone(formData.phone, false);
+    if (phoneError) {
+      setDialog({ open: true, type: 'error', message: t(phoneError), reference: '', note: '' });
+      return;
+    }
 
     if (!name || !email || !message) {
       setDialog({ open: true, type: 'error', message: t('contact.fillRequired'), reference: '', note: '' });
@@ -91,7 +99,7 @@ const Contact = () => {
       setLoading(true);
       try {
         const request = buildContactRequest(
-          { name, email, company: formData.company, service: formData.service, message },
+          { ...formData, name, email, message },
           turnstileToken,
           { route: '/contact', language: i18n.language },
           honeypot,
@@ -129,7 +137,8 @@ const Contact = () => {
     // Legacy path (Supabase not configured): EmailJS only, as before.
     setLoading(true);
     try {
-      await emailjs.send('service_fz97kyb', 'template_shbutfo', formData, 'np--atCig3crdyD1t');
+      await emailjs.send('service_fz97kyb', 'template_shbutfo', { ...formData, message: `${message}\n\nPhone / WhatsApp: ${formData.phone || 'Not supplied'}\nBusiness location: ${formData.country || 'Not supplied'}\nBudget: ${formData.budgetRange || 'Not supplied'}\nTimeline: ${formData.timeline || 'Not supplied'}` }, 'np--atCig3crdyD1t');
+      trackConversion('contact_submitted');
       setDialog({ open: true, type: 'success', message: t('contact.successMessage', { name }), reference: '', note: '' });
       setFormData(emptyForm);
     } catch {
@@ -242,6 +251,10 @@ const Contact = () => {
                       <select id="service" name="service" value={formData.service} onChange={handleChange} className={inputClass}>
                         <option value="">{t('contact.selectService')}</option>
                         <option value="web-development">{t('services.names.web-development')}</option>
+                        <option value="custom-software-development">Custom software development</option>
+                        <option value="ai-development">AI integration and automation</option>
+                        <option value="maintenance">Website and software maintenance</option>
+                        <option value="dedicated-developer">Hire a developer</option>
                         <option value="mobile-development">{t('services.names.mobile-app-development')}</option>
                         <option value="digital-marketing">{t('services.names.digital-marketing')}</option>
                         <option value="ui-ux-design">{t('services.names.ui-ux-design')}</option>
@@ -251,6 +264,12 @@ const Contact = () => {
                     </div>
                   </div>
 
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div><label htmlFor="phone" className={labelClass}>Phone or WhatsApp (optional)</label><input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={30} value={formData.phone} onChange={handleChange} className={inputClass} placeholder="Include country code" /></div>
+                    <div><label htmlFor="country" className={labelClass}>Business location (optional)</label><input id="country" name="country" maxLength={100} value={formData.country} onChange={handleChange} className={inputClass} placeholder="City and country" /></div>
+                    <div><label htmlFor="budgetRange" className={labelClass}>Project budget (optional)</label><input id="budgetRange" name="budgetRange" maxLength={100} value={formData.budgetRange} onChange={handleChange} className={inputClass} placeholder="Amount or range, with currency" /></div>
+                    <div><label htmlFor="timeline" className={labelClass}>Expected timeline (optional)</label><input id="timeline" name="timeline" maxLength={100} value={formData.timeline} onChange={handleChange} className={inputClass} placeholder="Target date or flexible" /></div>
+                  </div>
                   <div>
                     <label htmlFor="message" className={labelClass}>
                       {t('contact.message')}
@@ -271,7 +290,7 @@ const Contact = () => {
                     <TurnstileWidget ref={turnstileRef} onToken={setTurnstileToken} key={i18n.language} />
                   )}
 
-                  <p className="text-xs text-gray-500">{t('leadForm.consentNote')}</p>
+                  <p className="text-xs text-gray-500">{t('leadForm.consentNote')} <Link to="/PrivacyPolicy" className="text-pink-700 underline">Privacy policy</Link></p>
 
                   <button type="submit" disabled={loading} className={`${primaryBtn} w-full ${loading ? 'cursor-not-allowed opacity-70 hover:scale-100' : ''}`}>
                     {loading ? (
@@ -334,6 +353,7 @@ const Contact = () => {
       </section>
 
       {/* ===== Consultation CTA ===== */}
+      {LIVE_ASSISTANCE_ENABLED && <>
       <section className="py-20 pt-4">
         <div className="container mx-auto px-4">
           <Reveal>
@@ -344,15 +364,14 @@ const Contact = () => {
                 {t('contact.ctaText')}
               </p>
               {/* One button, one page — the AI meeting starts immediately */}
-              <Link to="/schedule-call" className={primaryBtn}>
-                {t('common.startAiMeeting')} <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+              {/* Live call entry temporarily paused; use the manual project form. */}
             </div>
           </Reveal>
         </div>
       </section>
 
       {/* ===== Success / error dialog ===== */}
+      </>}
       {dialog.open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center px-4" role="dialog" aria-modal="true">
           <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setDialog({ ...dialog, open: false })} />

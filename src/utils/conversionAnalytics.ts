@@ -18,6 +18,8 @@ import { logEvent } from '@/utils/analytics';
 
 export const CONVERSION_EVENTS = [
   'contact_submitted',
+  'quote_cta_clicked',
+  'whatsapp_click',
   'requirement_submitted',
   'human_review_requested',
   'project_analysis_completed',

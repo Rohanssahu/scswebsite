@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown, Sparkles, Bot, ArrowRight } from 'lucide-react';
+import { Menu, X, ChevronDown, Sparkles, ClipboardList, ArrowRight } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { icon } from '@/asset/images';
 import { AI_SERVICE_NAV, CORE_SERVICE_NAV, OTHER_SERVICE_NAV, SERVICES_HUB, isServicePath } from '@/data/serviceNav';
 import { LOCATION_NAV, LOCATIONS_HUB, isLocationPath } from '@/data/locationNav';
+import { MANUAL_REQUIREMENTS_PATH } from '@/config/publicExperience';
 
 // Service names come from the shared services.names.* i18n table so they stay
 // consistent with Buddy and the footer. Layout uses logical properties so the
@@ -21,7 +22,7 @@ import { LOCATION_NAV, LOCATIONS_HUB, isLocationPath } from '@/data/locationNav'
 // One highest-intent action on the site: an AI meeting that starts immediately.
 // "Book a free call" read like "someone will phone me later", so the label says
 // what actually happens. One button, one destination, on every page.
-const MEETING_PATH = '/schedule-call';
+const REQUIREMENTS_PATH = MANUAL_REQUIREMENTS_PATH;
 
 const navLinks = [
   { key: 'nav.home', path: '/' },
@@ -35,6 +36,9 @@ const navLinks = [
 // is shared by the desktop menu and the mobile drawer so they cannot drift.
 const COMPANY_NAV = [
   { key: 'nav.about', path: '/about' },
+  { key: 'Rohan Sahu / Founder', path: '/founder/rohan-sahu' },
+  { key: 'Industry solutions', path: '/industries' },
+  { key: 'Indore', path: '/locations/indore' },
   { key: 'nav.insights', path: '/insights' },
   { key: 'nav.career', path: '/careers' },
   { key: 'nav.contact', path: '/contact' },
@@ -95,7 +99,7 @@ const Header = () => {
               <img src={icon.logos} alt="SCS Softwares logo" width={40} height={40} decoding="async" className="h-full w-full object-contain" />
             </div>
             <span className="text-xl font-bold xl:text-2xl">
-              Scs <span className="text-gradient-ai">Softwares</span>
+              SCS <span className="text-gradient-ai">Softwares</span>
             </span>
           </Link>
 
@@ -204,9 +208,7 @@ const Header = () => {
             <Link to="/products" className={linkCls('/products')}>
               {t('nav.products')}
             </Link>
-            <Link to="/project-analysis" className={linkCls('/project-analysis')}>
-              {t('nav.projectEstimate')}
-            </Link>
+            {/* Manual enquiry is the primary action above. */}
             <div
               className="relative"
               onMouseEnter={() => setIsCompanyOpen(true)}
@@ -245,20 +247,14 @@ const Header = () => {
 
             {/* Primary CTA: the meeting starts immediately, so it leads the pair */}
             <Link
-              to={MEETING_PATH}
+              to={REQUIREMENTS_PATH}
               className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 px-3 py-2 text-[13px] font-semibold text-white shadow-md shadow-pink-400/30 transition-transform hover:scale-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-400 xl:px-4 xl:py-2.5 xl:text-sm"
             >
-              <Bot className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <ClipboardList className="h-4 w-4 shrink-0" aria-hidden="true" />
               {/* Short label between lg and xl, where the full one would crowd the links */}
-              <span className="xl:hidden">{t('common.startAiMeetingShort')}</span>
-              <span className="hidden xl:inline">{t('common.startAiMeeting')}</span>
+              <span>{t('common.submitRequirements')}</span>
             </Link>
-            <Link
-              to="/project-analysis"
-              className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-pink-300 bg-white px-4 py-2.5 text-sm font-semibold text-pink-700 transition-colors hover:border-pink-400 hover:bg-pink-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-400 xl:inline-flex"
-            >
-              <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> {t('common.getEstimate')}
-            </Link>
+            {/* Manual enquiry is the primary action above. */}
           </nav>
 
           {/* Compact: menu button */}
@@ -306,23 +302,16 @@ const Header = () => {
 
               {/* The AI-meeting CTA leads the drawer so it is the first thing found */}
               <Link
-                to={MEETING_PATH}
+                to={REQUIREMENTS_PATH}
                 onClick={() => setIsMenuOpen(false)}
                 className="mb-3 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 px-4 py-3 text-sm font-semibold text-white shadow-md shadow-pink-400/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-400"
               >
-                <Bot className="h-4 w-4 shrink-0" aria-hidden="true" />
-                {t('common.startAiMeeting')}
+                <ClipboardList className="h-4 w-4 shrink-0" aria-hidden="true" />
+                {t('common.submitRequirements')}
                 <ArrowRight className={`ms-auto h-4 w-4 ${rtl ? 'rotate-180' : ''}`} aria-hidden="true" />
               </Link>
 
-              <Link
-                to="/project-analysis"
-                onClick={() => setIsMenuOpen(false)}
-                className="mb-5 inline-flex items-center gap-2 rounded-xl border border-pink-300 bg-white px-4 py-3 text-sm font-semibold text-pink-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-400"
-              >
-                <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
-                {t('common.getEstimate')}
-              </Link>
+              {/* Manual enquiry is the primary action above. */}
 
               <nav className="flex flex-col gap-1">
                 {navLinks.map((item) => (

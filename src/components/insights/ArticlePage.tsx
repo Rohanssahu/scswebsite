@@ -245,9 +245,7 @@ const ArticlePage = ({ content }: { content: InsightContent }) => {
                     <Link to="/project-analysis" className={primaryBtn}>
                       Get a free project estimate
                     </Link>
-                    <Link to="/schedule-call" className={secondaryBtn}>
-                      Start an AI consultation
-                    </Link>
+                    {/* Live call entry temporarily paused; use the manual project form. */}
                     <Link to="/contact" className={secondaryBtn}>
                       <Mail className="h-4 w-4" aria-hidden="true" /> Contact the team
                     </Link>

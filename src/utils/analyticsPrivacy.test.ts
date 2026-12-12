@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 /**
  * The analytics privacy gate, checked at the source level.
  *
@@ -20,7 +21,7 @@ import { CONSULTATION_EVENTS } from './consultationAnalytics';
 import { LANDING_GROUPS, TRAFFIC_SOURCES } from './trafficSource';
 import { normalizeRoute } from './analytics';
 
-const SRC = new URL('../', import.meta.url).pathname;
+const SRC = fileURLToPath(new URL('../', import.meta.url));
 
 function sourceFiles(dir: string, out: string[] = []): string[] {
   for (const entry of readdirSync(dir)) {
@@ -32,7 +33,7 @@ function sourceFiles(dir: string, out: string[] = []): string[] {
 }
 
 const FILES = sourceFiles(SRC);
-const relative = (file: string) => file.slice(SRC.length);
+const relative = (file: string) => file.slice(SRC.length).replace(/\\/g, '/');
 
 describe('there is exactly one way out to the tag', () => {
   it('lets only utils/analytics.ts touch window.gtag or dataLayer', () => {

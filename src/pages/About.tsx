@@ -387,9 +387,7 @@ const About = () => {
                 <Link to="/contact" className={primaryBtn}>
                   {t('common.contactUs')} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
-                <Link to="/schedule-call" className={secondaryBtn}>
-                  {t('common.scheduleCall')}
-                </Link>
+                {/* Live call entry temporarily paused; use the manual project form. */}
               </div>
             </div>
           </Reveal>

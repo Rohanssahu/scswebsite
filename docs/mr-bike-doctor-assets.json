@@ -1,0 +1,78 @@
+{
+  "reviewed": "2026-12-12",
+  "policy": "Original project assets only. Customer home is already redacted in the source. Partner earnings, profiles and booking records excluded.",
+  "images": [
+    {
+      "source": "assets/brand/logo.png",
+      "output": "/images/projects/mr-bike-doctor/mr-bike-doctor-logo.webp",
+      "sourceBytes": 1639811,
+      "outputBytes": 2792,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "source": "assets/brand/feature-graphic.jpg",
+      "output": "/images/projects/mr-bike-doctor/mr-bike-doctor-platform-cover.webp",
+      "sourceBytes": 44049,
+      "outputBytes": 26764,
+      "width": 512,
+      "height": 250
+    },
+    {
+      "source": "assets/brand/feature-graphic.jpg",
+      "output": "/images/projects/mr-bike-doctor/mr-bike-doctor-platform-cover-320.webp",
+      "sourceBytes": 44049,
+      "outputBytes": 11822,
+      "width": 320,
+      "height": 156
+    },
+    {
+      "source": "assets/app-screenshots/home.png",
+      "output": "/images/projects/mr-bike-doctor/mr-bike-doctor-customer-home.webp",
+      "sourceBytes": 646706,
+      "outputBytes": 34592,
+      "width": 384,
+      "height": 762
+    },
+    {
+      "source": "assets/app-screenshots/login.png",
+      "output": "/images/projects/mr-bike-doctor/mr-bike-doctor-customer-login.webp",
+      "sourceBytes": 290393,
+      "outputBytes": 21182,
+      "width": 384,
+      "height": 762
+    },
+    {
+      "source": "assets/dealer-app-screenshots/login.png",
+      "output": "/images/projects/mr-bike-doctor/mr-bike-doctor-partner-login.webp",
+      "sourceBytes": 42068,
+      "outputBytes": 9506,
+      "width": 258,
+      "height": 512
+    },
+    {
+      "source": "assets/app-screenshots/help-support.png",
+      "output": "/images/projects/mr-bike-doctor/mr-bike-doctor-customer-support.webp",
+      "sourceBytes": 345617,
+      "outputBytes": 24950,
+      "width": 384,
+      "height": 762
+    },
+    {
+      "source": "assets/delerappscreenshot/Playstore_feature_graphiuc.png",
+      "output": "/images/projects/mr-bike-doctor/mr-bike-doctor-partner-cover.webp",
+      "sourceBytes": 176027,
+      "outputBytes": 20876,
+      "width": 512,
+      "height": 250
+    },
+    {
+      "source": "assets/illustrations/home/bike-servicing.svg",
+      "output": "/images/projects/mr-bike-doctor/mr-bike-doctor-bike-servicing.svg",
+      "sourceBytes": 4281,
+      "outputBytes": 4281,
+      "width": 400,
+      "height": 300
+    }
+  ]
+}

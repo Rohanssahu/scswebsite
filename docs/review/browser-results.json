@@ -1,0 +1,196 @@
+{
+  "results": [
+    {
+      "page": "scs-home",
+      "width": 390,
+      "status": 200,
+      "schemas": 2,
+      "images": 4,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "page": "scs-products",
+      "width": 390,
+      "status": 200,
+      "schemas": 0,
+      "images": 4,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "page": "scs-case-study",
+      "width": 390,
+      "status": 200,
+      "schemas": 6,
+      "images": 9,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "page": "scs-manual-requirements",
+      "width": 390,
+      "status": 200,
+      "schemas": 0,
+      "images": 2,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "page": "bike-technology-partner",
+      "width": 390,
+      "status": 200,
+      "schemas": 2,
+      "images": 4,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "page": "bike-about",
+      "width": 390,
+      "status": 200,
+      "schemas": 2,
+      "images": 9,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "page": "bike-download",
+      "width": 390,
+      "status": 200,
+      "schemas": 2,
+      "images": 20,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "page": "scs-home",
+      "width": 768,
+      "status": 200,
+      "schemas": 2,
+      "images": 4,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "page": "scs-products",
+      "width": 768,
+      "status": 200,
+      "schemas": 0,
+      "images": 4,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "page": "scs-case-study",
+      "width": 768,
+      "status": 200,
+      "schemas": 6,
+      "images": 9,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "page": "scs-manual-requirements",
+      "width": 768,
+      "status": 200,
+      "schemas": 0,
+      "images": 2,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "page": "bike-technology-partner",
+      "width": 768,
+      "status": 200,
+      "schemas": 2,
+      "images": 4,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "page": "bike-about",
+      "width": 768,
+      "status": 200,
+      "schemas": 2,
+      "images": 9,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "page": "bike-download",
+      "width": 768,
+      "status": 200,
+      "schemas": 2,
+      "images": 20,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "page": "scs-home",
+      "width": 1440,
+      "status": 200,
+      "schemas": 2,
+      "images": 4,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "page": "scs-products",
+      "width": 1440,
+      "status": 200,
+      "schemas": 0,
+      "images": 4,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "page": "scs-case-study",
+      "width": 1440,
+      "status": 200,
+      "schemas": 6,
+      "images": 9,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "page": "scs-manual-requirements",
+      "width": 1440,
+      "status": 200,
+      "schemas": 0,
+      "images": 2,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "page": "bike-technology-partner",
+      "width": 1440,
+      "status": 200,
+      "schemas": 2,
+      "images": 4,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "page": "bike-about",
+      "width": 1440,
+      "status": 200,
+      "schemas": 2,
+      "images": 9,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "page": "bike-download",
+      "width": 1440,
+      "status": 200,
+      "schemas": 2,
+      "images": 20,
+      "errors": [],
+      "overflow": false
+    }
+  ],
+  "clientNavigation": "passed",
+  "existingMobileFilter": "passed",
+  "sitemapsAndRobots": "passed"
+}

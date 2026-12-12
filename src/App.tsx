@@ -49,6 +49,7 @@ import AnalyticsConsent from "./components/AnalyticsConsent";
 import AdminBoundary from "./components/admin/AdminBoundary";
 import AdminGuard from "./components/admin/AdminGuard";
 import { isAdminPath } from "./components/admin/adminSeo";
+import { LIVE_ASSISTANCE_ENABLED, MANUAL_REQUIREMENTS_PATH } from './config/publicExperience';
 
 const queryClient = new QueryClient();
 
@@ -68,6 +69,7 @@ const isConsultationPath = (pathname: string) =>
 
 const GlobalVirtualGuide = () => {
   const { pathname } = useLocation();
+  if (!LIVE_ASSISTANCE_ENABLED) return null;
   if (isConsultationPath(pathname)) return null;
   // The owner dashboard is an internal tool: no public Buddy widget there.
   if (isAdminPath(pathname)) return null;
@@ -139,6 +141,24 @@ const RoutesComponent = () => {
   return (
     <Routes>
       <Route path="/" element={<Index />} />
+      <Route path="/founder/rohan-sahu" element={<ContentRoute route="/founder/rohan-sahu" />} />
+      <Route path="/locations/indore" element={<ContentRoute route="/locations/indore" />} />
+      <Route path="/industries" element={<ContentRoute route="/industries" />} />
+      <Route path="/industries/retail-shops" element={<ContentRoute route="/industries/retail-shops" />} />
+      <Route path="/industries/grocery-stores" element={<ContentRoute route="/industries/grocery-stores" />} />
+      <Route path="/industries/restaurants-cafes" element={<ContentRoute route="/industries/restaurants-cafes" />} />
+      <Route path="/industries/hotels-hospitality" element={<ContentRoute route="/industries/hotels-hospitality" />} />
+      <Route path="/industries/vehicle-service-centres" element={<ContentRoute route="/industries/vehicle-service-centres" />} />
+      <Route path="/industries/automobile-businesses" element={<ContentRoute route="/industries/automobile-businesses" />} />
+      <Route path="/industries/healthcare-clinics" element={<ContentRoute route="/industries/healthcare-clinics" />} />
+      <Route path="/industries/schools-education" element={<ContentRoute route="/industries/schools-education" />} />
+      <Route path="/industries/real-estate" element={<ContentRoute route="/industries/real-estate" />} />
+      <Route path="/industries/logistics-delivery" element={<ContentRoute route="/industries/logistics-delivery" />} />
+      <Route path="/industries/home-services" element={<ContentRoute route="/industries/home-services" />} />
+      <Route path="/industries/e-commerce" element={<ContentRoute route="/industries/e-commerce" />} />
+      <Route path="/industries/startups" element={<ContentRoute route="/industries/startups" />} />
+      <Route path="/industries/manufacturing" element={<ContentRoute route="/industries/manufacturing" />} />
+      <Route path="/industries/professional-services" element={<ContentRoute route="/industries/professional-services" />} />
       <Route path="/about" element={<About />} />
       <Route path="/contact" element={<Contact />} />
       <Route path="/careers" element={<CareersPage />} />
@@ -146,7 +166,7 @@ const RoutesComponent = () => {
       <Route path="/TermsAndConditions" element={<TermsAndConditions />} />
       <Route path="/ProductDetailsPage" element={<ProductDetailsPage />} />
       {/* Consultation and call booking are one page now — old links keep working. */}
-      <Route path="/consultation-form" element={<Navigate to="/schedule-call" replace />} />
+      <Route path="/consultation-form" element={<Navigate to={MANUAL_REQUIREMENTS_PATH} replace />} />
       {/* The empty insights placeholder was replaced by the real /insights
           section. It forwards rather than 404s, and the build emits a noindex
           stub for it the same way it does for the old /gig paths. */}
@@ -236,7 +256,8 @@ const RoutesComponent = () => {
       <Route path="/locations/netherlands" element={<ContentRoute route="/locations/netherlands" />} />
       <Route path="/locations/turkey" element={<ContentRoute route="/locations/turkey" />} />
       <Route path="/products" element={<ProductShowcase />} />
-      <Route path="/project-analysis" element={<ProjectAnalysis />} />
+      <Route path="/products/mr-bike-doctor" element={<ContentRoute route="/products/mr-bike-doctor" />} />
+      <Route path="/project-analysis" element={LIVE_ASSISTANCE_ENABLED ? <ProjectAnalysis /> : <Contact />} />
       <Route
         path="/project-analysis/result"
         element={
@@ -247,14 +268,14 @@ const RoutesComponent = () => {
           </Suspense>
         }
       />
-      <Route path="/schedule-call" element={<ScheduleCall />} />
+      <Route path="/schedule-call" element={LIVE_ASSISTANCE_ENABLED ? <ScheduleCall /> : <Navigate to={MANUAL_REQUIREMENTS_PATH} replace />} />
       <Route
         path="/ai-consultation/:meetingReference"
         element={
           <Suspense
             fallback={<div className="flex min-h-screen items-center justify-center bg-gray-50 text-gray-700">{t('common.loading')}</div>}
           >
-            <AiConsultation />
+            {LIVE_ASSISTANCE_ENABLED ? <AiConsultation /> : <Navigate to={MANUAL_REQUIREMENTS_PATH} replace />}
           </Suspense>
         }
       />

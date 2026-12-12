@@ -1,3 +1,4 @@
+import { COMPANY_ROUTES } from '@/seo/companyRoutes';
 // Contracts for the Phase 3B route-level code splitting.
 //
 // Splitting `/services/*` and `/locations/*` into route chunks is only safe if
@@ -64,7 +65,7 @@ describe('split content routes', () => {
       [INSIGHTS_HUB_PATH, ...INSIGHT_META.map((insight) => insight.path)].sort(),
     );
     expect(Object.keys(CONTENT_ROUTES)).toHaveLength(
-      SERVICE_META.length + LOCATION_META.length + INSIGHT_META.length + 3,
+      SERVICE_META.length + LOCATION_META.length + INSIGHT_META.length + 4 + COMPANY_ROUTES.length,
     );
   });
 
@@ -113,7 +114,7 @@ describe('prerender completeness', () => {
       expect(html.match(/<h1[\s>]/g) ?? [], `${path} has no H1`).toHaveLength(1);
       expect(html, `${path} has no main landmark`).toContain('id="main-content"');
       expect(html, `${path} has no breadcrumb`).toContain('aria-label="Breadcrumb"');
-      for (const cta of ['/project-analysis', '/schedule-call', '/contact']) {
+      for (const cta of ['/project-analysis', '/contact']) {
         expect(html, `${path} has no link to ${cta}`).toContain(`href="${cta}"`);
       }
       const words = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().split(' ').length;

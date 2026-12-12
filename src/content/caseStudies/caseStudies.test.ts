@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 /**
  * The evidence gate.
  *
@@ -99,7 +100,7 @@ describe('the case-studies hub', () => {
 });
 
 describe('drafts cannot reach production', () => {
-  const SRC = new URL('../../', import.meta.url).pathname;
+  const SRC = fileURLToPath(new URL('../../', import.meta.url));
 
   function sourceFiles(dir: string, out: string[] = []): string[] {
     for (const entry of readdirSync(dir)) {

@@ -48,6 +48,8 @@ export function buildHeadTags(route: RouteSeo, canonicalOverride?: string | null
     meta('name', 'robots', route.robots),
     meta('name', 'googlebot', route.robots),
     meta('name', 'author', SITE_NAME),
+    ...(import.meta.env.VITE_SEARCH_CONSOLE_VERIFICATION ? [meta('name', 'google-site-verification', import.meta.env.VITE_SEARCH_CONSOLE_VERIFICATION)] : []),
+    ...(import.meta.env.VITE_BING_SITE_VERIFICATION ? [meta('name', 'msvalidate.01', import.meta.env.VITE_BING_SITE_VERIFICATION)] : []),
     // A route with no canonical emits neither tag: one 404.html answers many
     // URLs, so any single canonical or og:url on it would be wrong.
     ...(canonical ? [link('canonical', canonical), meta('property', 'og:url', canonical)] : []),

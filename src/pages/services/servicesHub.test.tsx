@@ -104,7 +104,7 @@ describe('services hub', () => {
   });
 
   it('carries all three conversion CTAs', () => {
-    for (const target of ['/project-analysis', '/schedule-call', '/contact']) {
+    for (const target of ['/project-analysis', '/contact']) {
       expect(html, `hub has no link to ${target}`).toContain(`href="${target}"`);
     }
   });

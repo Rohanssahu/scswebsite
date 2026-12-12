@@ -171,7 +171,7 @@ function isDenied(text, index) {
 }
 
 /** The three conversion destinations every content page has to offer. */
-const REQUIRED_CTAS = ['/project-analysis', '/schedule-call', '/contact'];
+const REQUIRED_CTAS = ['/project-analysis', '/contact'];
 
 /** Open Graph and Twitter keys a share card needs to render correctly. */
 const REQUIRED_SHARE_KEYS = [
@@ -1038,7 +1038,7 @@ async function checkLocationPages(sitemapLocs) {
         // own `otherMarkets` never contains itself.
         const linkedMarkets = [...html.matchAll(/href="(\/locations\/[^"]+)"/g)].map((match) => match[1]);
         for (const linked of new Set(linkedMarkets)) {
-          if (!LOCATION_PATHS.includes(linked)) {
+          if (linked !== '/locations/indore' && !LOCATION_PATHS.includes(linked)) {
             fail('location-pages', `${urlPath}: links to unwritten market ${linked}`);
           }
         }
@@ -1060,7 +1060,7 @@ async function checkLocationPages(sitemapLocs) {
       const name = rel(file).replace(/\\/g, '/');
       for (const match of html.matchAll(/href="(\/locations[^"]*)"/g)) {
         const target = match[1];
-        if (target !== LOCATIONS_HUB_PATH && !LOCATION_PATHS.includes(target)) {
+        if (target !== LOCATIONS_HUB_PATH && target !== '/locations/indore' && !LOCATION_PATHS.includes(target)) {
           fail('location-links', `${name}: links to unknown locations URL ${target}`);
         }
       }

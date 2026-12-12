@@ -243,9 +243,9 @@ describe('internal links to the founder story', () => {
   });
 
   it('does not stuff "founder" into the homepage or the About page', () => {
-    // A handful of deliberate uses on /about; a single mention on the homepage.
+    // A handful of deliberate uses on /about; a visible FAQ and profile link on the homepage.
     expect((text.match(/founder/gi) ?? []).length).toBeLessThanOrEqual(8);
-    expect((homeText.match(/founder/gi) ?? []).length).toBeLessThanOrEqual(2);
+    expect((homeText.match(/founder/gi) ?? []).length).toBeLessThanOrEqual(4);
   });
 
   it('reaches /about from the footer, which both pages render', () => {

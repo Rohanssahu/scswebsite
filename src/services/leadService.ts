@@ -52,6 +52,10 @@ const trimOrUndefined = (v?: string): string | undefined => {
 export interface ContactInput {
   name: string;
   email: string;
+  phone?: string;
+  country?: string;
+  budgetRange?: string;
+  timeline?: string;
   company?: string;
   service?: string;
   message: string;
@@ -73,6 +77,10 @@ export function buildContactRequest(
       email: input.email.trim(),
       company: trimOrUndefined(input.company),
       service: trimOrUndefined(input.service),
+      ...(input.phone?.trim() ? { phone: normalizePhone(input.phone) ?? input.phone.trim() } : {}),
+      ...(input.country?.trim() ? { country: input.country.trim() } : {}),
+      ...(input.budgetRange?.trim() ? { budget_range: input.budgetRange.trim() } : {}),
+      ...(input.timeline?.trim() ? { timeline: input.timeline.trim() } : {}),
       project_summary: input.message.trim(),
       preferred_language: context.language,
     },

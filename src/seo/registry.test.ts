@@ -1,3 +1,4 @@
+import { COMPANY_ROUTES } from './companyRoutes';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -131,8 +132,8 @@ describe('canonical discipline', () => {
   it('points the legacy consultation path at its replacement', () => {
     const route = ROUTE_SEO['/consultation-form'];
     expect(route.indexability).toBe('redirect');
-    expect(route.redirectTo).toBe('/schedule-call');
-    expect(route.canonical).toBe(`${SITE_ORIGIN}/schedule-call`);
+    expect(route.redirectTo).toBe('/contact');
+    expect(route.canonical).toBe(`${SITE_ORIGIN}/contact`);
   });
 
   it('forwards every migrated gig path to its canonical service page', () => {
@@ -260,6 +261,7 @@ describe('sitemap route matching', () => {
     expect(indexableRoutes().map((route) => route.canonicalPath).sort()).toEqual(
       [
         '/',
+        ...COMPANY_ROUTES.map(route => route.path),
         '/PrivacyPolicy',
         '/ProductDetailsPage',
         '/TermsAndConditions',
@@ -270,8 +272,8 @@ describe('sitemap route matching', () => {
         '/insights/ai-voice-agent-production-checklist',
         '/insights/how-to-estimate-an-ai-app-project',
         '/products',
+        '/products/mr-bike-doctor',
         '/project-analysis',
-        '/schedule-call',
         '/services',
         '/services/ai-automation-integration',
         '/services/ai-development',
@@ -321,12 +323,12 @@ describe('sitemap route matching', () => {
 });
 
 describe('structured data', () => {
-  it('puts Organization and WebSite on the homepage only', () => {
+  it('defines the SCS Organization and WebSite on the homepage only', () => {
     expect(ROUTE_SEO['/'].jsonLd.map((node) => node['@type'])).toEqual(['Organization', 'WebSite']);
     for (const route of ALL_ROUTES) {
       if (route.routePattern === '/') continue;
-      expect(route.jsonLd.map((node) => node['@type']), route.routePattern).not.toContain('Organization');
-      expect(route.jsonLd.map((node) => node['@type']), route.routePattern).not.toContain('WebSite');
+      expect(route.jsonLd.some((node) => node['@id'] === ORGANIZATION_ID), route.routePattern).toBe(false);
+      expect(route.jsonLd.some((node) => node['@id'] === `${SITE_ORIGIN}/#website`), route.routePattern).toBe(false);
     }
   });
 
@@ -388,11 +390,13 @@ describe('structured data', () => {
     for (const route of ALL_ROUTES) {
       const hasBreadcrumb = route.jsonLd.some((node) => node['@type'] === 'BreadcrumbList');
       const rendersTrail =
+        COMPANY_ROUTES.some(page => page.path === route.canonicalPath) ||
         route.canonicalPath === '/services' ||
         route.canonicalPath.startsWith('/services/') ||
         route.canonicalPath === '/locations' ||
         route.canonicalPath.startsWith('/locations/') ||
         route.canonicalPath === '/insights' ||
+        route.canonicalPath === '/products/mr-bike-doctor' ||
         route.canonicalPath.startsWith('/insights/');
       expect(hasBreadcrumb, route.routePattern).toBe(rendersTrail);
     }
@@ -613,15 +617,12 @@ describe('/about metadata', () => {
     expect(twitter.site).toBe('@scssoftwares');
   });
 
-  it('stays in the sitemap, and no founder page is added beside it', () => {
+  it('stays in the sitemap alongside the dedicated founder profile', () => {
     const paths = indexableRoutes().map((entry) => entry.canonicalPath);
     expect(paths).toContain('/about');
     expect(route().prerender).toBe(true);
-    // The story lives in one place: no /founder route, and no per-country copy.
-    for (const path of paths) {
-      expect(path, path).not.toMatch(/founder/i);
-      expect(path, path).not.toMatch(/rohan/i);
-    }
+    expect(paths).toContain('/founder/rohan-sahu');
+    expect(ROUTE_SEO['/founder/rohan-sahu'].jsonLd.some(node => node['@type'] === 'ProfilePage')).toBe(true);
   });
 });
 

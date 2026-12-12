@@ -1,12 +1,12 @@
 {
   "common": {
-    "getEstimate": "احصل على تقدير",
+    "getEstimate": "أرسل متطلبات مشروعك",
     "scheduleCall": "احجز مكالمة",
     "startAiMeeting": "ابدأ اجتماع الذكاء الاصطناعي الآن",
     "startAiMeetingShort": "اجتماع AI الآن",
     "contactUs": "تواصل معنا",
-    "startManually": "ابدأ يدويًا",
-    "analyzeMyProject": "حلّل مشروعي",
+    "startManually": "أرسل متطلبات مشروعك",
+    "analyzeMyProject": "أرسل متطلبات مشروعك",
     "applyNow": "قدّم الآن",
     "viewDetails": "عرض التفاصيل",
     "readMore": "اقرأ القصة كاملة →",
@@ -20,7 +20,8 @@
     "loading": "جارٍ التحميل…",
     "backToHome": "العودة إلى الرئيسية",
     "perHour": "/ساعة",
-    "demoBadge": "تجريبي"
+    "demoBadge": "تجريبي",
+    "submitRequirements": "أرسل متطلبات مشروعك"
   },
   "a11y": {
     "languageChangedTo": "تم تغيير اللغة إلى {{language}}",
@@ -68,7 +69,7 @@
     "services": "الخدمات",
     "company": "الشركة",
     "products": "المنتجات",
-    "projectEstimate": "تقدير المشروع",
+    "projectEstimate": "متطلبات المشروع",
     "about": "من نحن",
     "contact": "اتصل بنا",
     "career": "الوظائف",
@@ -112,10 +113,10 @@
     "copyright": "© {{year}} Scs Softwares. جميع الحقوق محفوظة. صُنع بشغف وابتكار."
   },
   "home": {
-    "heroBadge": "مقدّر مشاريع بأسلوب AI · تحليل تجريبي",
-    "heroTitle1": "اعرف تكلفة مشروعك",
-    "heroTitle2": "قبل أن توظّف",
-    "heroSub": "شارك فكرة جديدة أو ارفع مشروعًا قائمًا، واحصل على تقدير للفريق وساعات التطوير والتكلفة والجدول الزمني للتسليم قبل التعاقد مع SCS Softwares.",
+    "heroBadge": "تطوير البرمجيات حسب متطلباتك",
+    "heroTitle1": "أخبرنا بما",
+    "heroTitle2": "تريد بناءه",
+    "heroSub": "أرسل متطلبات تطبيقك أو موقعك أو برنامجك إلى فريق SCS Softwares في إندور لمراجعة مشروعك وتحديد الخطوة التالية.",
     "stats": {
       "founded": "تأسست في إندور، الهند",
       "services": "مجالات الخدمة",

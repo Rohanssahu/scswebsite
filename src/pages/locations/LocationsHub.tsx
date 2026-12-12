@@ -37,7 +37,7 @@ const LocationsHub = () => {
     <div className="min-h-screen bg-gray-50 text-gray-900">
       <Header />
 
-      <main id="main-content">
+      <main id="main-content"><section className="container mx-auto px-4 pt-8"><Link to="/locations/indore" className="font-semibold text-pink-700 underline underline-offset-4">Our home market: software development in Indore ?</Link></section>
         {/* ===== Hero ===== */}
         <section className="relative overflow-hidden">
           <div className="bg-grid-glow pointer-events-none absolute inset-0" aria-hidden="true" />
@@ -77,9 +77,7 @@ const LocationsHub = () => {
                   <Link to="/project-analysis" className={primaryBtn}>
                     <Sparkles className="h-4 w-4" aria-hidden="true" /> Get a free project estimate
                   </Link>
-                  <Link to="/schedule-call" className={secondaryBtn}>
-                    Start an AI consultation
-                  </Link>
+                  {/* Live call entry temporarily paused; use the manual project form. */}
                 </div>
               </Reveal>
             </div>
@@ -197,9 +195,7 @@ const LocationsHub = () => {
                   <Link to="/project-analysis" className={primaryBtn}>
                     <Sparkles className="h-4 w-4" aria-hidden="true" /> Get a project estimate
                   </Link>
-                  <Link to="/schedule-call" className={secondaryBtn}>
-                    Book or start a consultation
-                  </Link>
+                  {/* Live call entry temporarily paused; use the manual project form. */}
                   <Link to="/contact" className={secondaryBtn}>
                     <Mail className="h-4 w-4" aria-hidden="true" /> Contact the team
                   </Link>

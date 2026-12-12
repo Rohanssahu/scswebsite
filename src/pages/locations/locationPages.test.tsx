@@ -263,7 +263,7 @@ describe('regional page structure', () => {
 
   it('links to the estimate, consultation and contact pages', () => {
     for (const [content, html] of RENDERED) {
-      for (const target of ['/project-analysis', '/schedule-call', '/contact']) {
+      for (const target of ['/project-analysis', '/contact']) {
         expect(html, `${content.path} -> ${target}`).toContain(`href="${target}"`);
       }
     }
@@ -291,7 +291,7 @@ describe('regional page structure', () => {
   });
 
   it('cross-links every other live market, never itself or a country with no page', () => {
-    const live = new Set(LOCATION_CONTENT.map((location) => location.path));
+    const live = new Set(['/locations/indore', ...LOCATION_CONTENT.map((location) => location.path)]);
     for (const [content, html] of RENDERED) {
       expect(content.otherMarkets, content.path).toHaveLength(LOCATION_CONTENT.length - 1);
       for (const market of content.otherMarkets) {
@@ -307,7 +307,7 @@ describe('regional page structure', () => {
       for (const match of html.matchAll(/href="(\/locations[^"]*)"/g)) {
         const target = match[1];
         expect(
-          target === LOCATIONS_HUB_PATH || live.has(target),
+          target === LOCATIONS_HUB_PATH || target === '/locations/indore' || live.has(target),
           `${content.path} links to the unknown locations URL ${target}`,
         ).toBe(true);
       }
@@ -1105,13 +1105,13 @@ describe('locations hub', () => {
     expect(locationsHub.howRemoteWorks.points.length).toBeGreaterThanOrEqual(6);
   });
 
-  it('links to exactly the nine active markets and names each of them', () => {
+  it('links to the international markets and the Indore home market', () => {
     for (const location of LOCATION_CONTENT) {
       expect(HUB_HTML, `hub does not link to ${location.path}`).toContain(`href="${location.path}"`);
       expect(HUB_TEXT, `hub does not name ${location.navLabel}`).toContain(location.navLabel);
     }
     const marketLinks = [...HUB_HTML.matchAll(/href="(\/locations\/[^"]+)"/g)].map((match) => match[1]);
-    expect(new Set(marketLinks)).toEqual(new Set(LOCATION_CONTENT.map((location) => location.path)));
+    expect(new Set(marketLinks)).toEqual(new Set(['/locations/indore', ...LOCATION_CONTENT.map((location) => location.path)]));
   });
 
   it('links every country it names, and carries no future-markets section', () => {
@@ -1148,7 +1148,7 @@ describe('locations hub', () => {
   });
 
   it('carries all three conversion CTAs and substantial copy', () => {
-    for (const target of ['/project-analysis', '/schedule-call', '/contact']) {
+    for (const target of ['/project-analysis', '/contact']) {
       expect(HUB_HTML, `hub has no link to ${target}`).toContain(`href="${target}"`);
     }
     expect(HUB_TEXT.trim().split(/\s+/).length).toBeGreaterThan(500);

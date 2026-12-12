@@ -16,6 +16,7 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import Reveal from '../components/Reveal';
 import VisualPlaceholder from '../components/VisualPlaceholder';
+import MrBikeDoctorFeatured from '@/components/projects/MrBikeDoctorFeatured';
 import { AI_SERVICE_NAV, CORE_SERVICE_NAV, DELIVERY_SERVICE_NAV, SERVICES_HUB } from '@/data/serviceNav';
 
 const primaryBtn =
@@ -169,6 +170,8 @@ const ProductShowcase = () => {
         </div>
       </section>
 
+      <MrBikeDoctorFeatured />
+
       {/* ===== Filter + Grid ===== */}
       <section data-guide-id="products-grid" className="border-t border-gray-200 py-16">
         <div className="container mx-auto px-4">
@@ -271,9 +274,7 @@ const ProductShowcase = () => {
                 <Link to="/contact" className={primaryBtn}>
                   <Sparkles className="h-4 w-4" aria-hidden="true" /> {t('products.cta.talk')}
                 </Link>
-                <Link to="/schedule-call" className={secondaryBtn}>
-                  {t('common.scheduleCall')}
-                </Link>
+                {/* Live call entry temporarily paused; use the manual project form. */}
               </div>
             </div>
           </Reveal>

@@ -133,9 +133,7 @@ const ServicePage = ({ content }: { content: ServiceContent }) => {
                     <Link to="/project-analysis" className={primaryBtn}>
                       <Sparkles className="h-4 w-4" aria-hidden="true" /> Get a free project estimate
                     </Link>
-                    <Link to="/schedule-call" className={secondaryBtn}>
-                      Start an AI consultation
-                    </Link>
+                    {/* Live call entry temporarily paused; use the manual project form. */}
                   </div>
                 </Reveal>
               </div>
@@ -309,9 +307,7 @@ const ServicePage = ({ content }: { content: ServiceContent }) => {
                   <Link to="/project-analysis" className={primaryBtn}>
                     Start the free analysis <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
-                  <Link to="/schedule-call" className={secondaryBtn}>
-                    Talk to our AI consultation agent
-                  </Link>
+                  {/* Live call entry temporarily paused; use the manual project form. */}
                 </div>
               </div>
             </Reveal>
@@ -532,9 +528,7 @@ const ServicePage = ({ content }: { content: ServiceContent }) => {
                   <Link to="/project-analysis" className={primaryBtn}>
                     <Sparkles className="h-4 w-4" aria-hidden="true" /> Get a project estimate
                   </Link>
-                  <Link to="/schedule-call" className={secondaryBtn}>
-                    Book or start a consultation
-                  </Link>
+                  {/* Live call entry temporarily paused; use the manual project form. */}
                   <Link to="/contact" className={secondaryBtn}>
                     <Mail className="h-4 w-4" aria-hidden="true" /> Contact the team
                   </Link>

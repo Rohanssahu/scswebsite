@@ -1,3 +1,4 @@
+import CompanyHomeDetails from '@/components/CompanyHomeDetails';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -41,11 +42,13 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import Reveal from '../components/Reveal';
 import VisualPlaceholder from '../components/VisualPlaceholder';
+import MrBikeDoctorFeatured from '@/components/projects/MrBikeDoctorFeatured';
 import { AI_SERVICE_NAV, CORE_SERVICE_NAV, OTHER_SERVICE_NAV, SERVICES_HUB } from '@/data/serviceNav';
 import { LOCATION_NAV, LOCATIONS_HUB } from '@/data/locationNav';
 import { homeInternationalSection } from '@/content/locations';
 import { homeFounderLink } from '@/content/founder';
 import { FOUNDING_YEAR } from '@/seo/site';
+import { LIVE_ASSISTANCE_ENABLED } from '@/config/publicExperience';
 
 const DEMO_TEAM = [
   { slug: 'requirement-analyst', rate: 5 },
@@ -177,16 +180,14 @@ const Index = () => {
           </Reveal>
           <Reveal delay={0.3}>
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Link to="/project-analysis" className={primaryBtn}>
+              <Link to="/contact" className={primaryBtn}>
                 <Sparkles className="h-4 w-4" aria-hidden="true" /> {t('common.analyzeMyProject')}
               </Link>
-              <Link to="/project-analysis?method=manual" className={secondaryBtn}>
-                <ClipboardList className="h-4 w-4" aria-hidden="true" /> {t('common.startManually')}
+              <Link to="/products" className={secondaryBtn}>
+                <ClipboardList className="h-4 w-4" aria-hidden="true" /> {t('nav.products')}
               </Link>
               {/* Visitors who would rather talk it through start here — instantly */}
-              <Link to="/schedule-call" className={`${secondaryBtn} border-pink-400 bg-white text-pink-700 hover:bg-pink-50 hover:text-pink-800`}>
-                <Bot className="h-4 w-4" aria-hidden="true" /> {t('common.startAiMeeting')}
-              </Link>
+              {/* Live meeting entry paused. */}
             </div>
           </Reveal>
           <Reveal delay={0.4}>
@@ -213,6 +214,8 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Estimator and AI entry sections are paused; keep their code for later. */}
+      {LIVE_ASSISTANCE_ENABLED && <>
       {/* ===== How It Works ===== */}
       <section data-guide-id="home-process" className="border-t border-gray-200 py-20">
         <div className="container mx-auto px-4">
@@ -399,6 +402,7 @@ const Index = () => {
         </div>
       </section>
 
+      </>}
       {/* ===== Why Choose SCS ===== */}
       <section id="why-scs" data-guide-id="home-benefits" className="py-20">
         <div className="container mx-auto px-4">
@@ -552,6 +556,7 @@ const Index = () => {
       </section>
 
       {/* ===== Portfolio ===== */}
+      <MrBikeDoctorFeatured />
       <section data-guide-id="home-portfolio" className="py-20">
         <div className="container mx-auto px-4">
           <SectionHeading eyebrow={t('home.portfolio.eyebrow')} title={t('home.portfolio.title')} />
@@ -575,6 +580,7 @@ const Index = () => {
       </section>
 
       {/* ===== Schedule a Call ===== */}
+      {LIVE_ASSISTANCE_ENABLED && <>
       <section className="py-20">
         <div className="container mx-auto px-4">
           <Reveal>
@@ -584,15 +590,14 @@ const Index = () => {
               <p className="max-w-xl text-gray-600">
                 {t('home.call.text')}
               </p>
-              <Link to="/schedule-call" className={primaryBtn}>
-                {t('home.call.cta')} <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+              {/* Live meeting entry paused. */}
             </div>
           </Reveal>
         </div>
       </section>
 
       {/* ===== Final CTA ===== */}
+      </>}
       <section className="relative overflow-hidden border-t border-gray-200 py-24">
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-pink-100/70 to-transparent" aria-hidden="true" />
         <div className="container relative mx-auto px-4 text-center">
@@ -604,17 +609,18 @@ const Index = () => {
               {t('home.finalCta.sub')}
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Link to="/project-analysis" className={primaryBtn}>
+              <Link to="/contact" className={primaryBtn}>
                 <Sparkles className="h-4 w-4" aria-hidden="true" /> {t('common.analyzeMyProject')}
               </Link>
-              <Link to="/project-analysis?method=manual" className={secondaryBtn}>
-                {t('common.startManually')}
+              <Link to="/products" className={secondaryBtn}>
+                {t('nav.products')}
               </Link>
             </div>
           </Reveal>
         </div>
       </section>
 
+      <CompanyHomeDetails />
       </main>
 
       <Footer />

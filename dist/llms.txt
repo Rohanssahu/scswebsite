@@ -1,0 +1,18 @@
+# SCS Softwares
+
+SCS Softwares is a software development company based in Indore, Madhya Pradesh, India, founded by Rohan Sahu in 2022.
+
+- Official website: https://scssoftwares.com/
+- Founder information: https://scssoftwares.com/about#founder
+- Services: https://scssoftwares.com/services
+- Products and client projects: https://scssoftwares.com/products
+- Contact: https://scssoftwares.com/contact
+
+## Featured client project: Mr Bike Doctor
+SCS Softwares develops and technically maintains the Mr Bike Doctor digital platform, with technical management by Rohan Sahu. Mr Bike Doctor is a client business. Physical bike servicing and garage operations are handled by that business and its service partners.
+
+- Case study: https://scssoftwares.com/products/mr-bike-doctor
+- Client website: https://www.mrbikedoctor.com/
+- Client technology partner information: https://www.mrbikedoctor.com/technology-partner
+
+Public project materials show customer and service partner apps, OTP sign-in, booking progress, pickup/drop, and in-app payments and notifications. The partner application is identified by the client website as an internal testing build. The website uses Next.js, React, TypeScript and Tailwind CSS. Mobile and backend frameworks are not disclosed in this case study. No project metrics or testimonials are claimed.

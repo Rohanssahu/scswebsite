@@ -1,3 +1,4 @@
+import { COMPANY_ROUTES } from './companyRoutes';
 /**
  * THE centralized, typed SEO registry.
  *
@@ -25,6 +26,7 @@ import {
   SITE_NAME,
   TWITTER_HANDLE,
   canonicalUrl,
+  assetUrl,
   normalizeCanonicalPath,
 } from './site';
 import {
@@ -52,6 +54,8 @@ import {
   insightsHubBreadcrumb,
   insightsHubMeta,
 } from '@/content/insights';
+import { mrBikeDoctor, projectBreadcrumbs } from '@/content/mrBikeDoctor';
+import { mrBikeDoctorJsonLd } from './mrBikeDoctor';
 
 export type RobotsDirective = 'index,follow' | 'noindex,follow' | 'noindex,nofollow';
 
@@ -125,6 +129,8 @@ export interface RouteSeo {
 }
 
 interface RouteSpec {
+  imagePath?: string;
+  imageAlt?: string;
   path: string;
   title: string;
   description: string;
@@ -165,16 +171,16 @@ function buildRoute(spec: RouteSpec): RouteSeo {
       type: spec.ogType ?? 'website',
       url: canonical,
       siteName: SITE_NAME,
-      image: DEFAULT_SHARE_IMAGE,
-      imageAlt: DEFAULT_SHARE_IMAGE_ALT,
+      image: spec.imagePath ? assetUrl(spec.imagePath) : DEFAULT_SHARE_IMAGE,
+      imageAlt: spec.imageAlt ?? DEFAULT_SHARE_IMAGE_ALT,
       locale: 'en_IN',
     },
     twitter: {
       card: 'summary_large_image',
       title: shareTitle,
       description: spec.description,
-      image: DEFAULT_SHARE_IMAGE,
-      imageAlt: DEFAULT_SHARE_IMAGE_ALT,
+      image: spec.imagePath ? assetUrl(spec.imagePath) : DEFAULT_SHARE_IMAGE,
+      imageAlt: spec.imageAlt ?? DEFAULT_SHARE_IMAGE_ALT,
       site: TWITTER_HANDLE,
       creator: TWITTER_HANDLE,
     },
@@ -415,9 +421,10 @@ const INSIGHT_ROUTES: RouteSpec[] = INSIGHT_META.map((insight) => ({
 }));
 
 const ROUTE_SPECS: RouteSpec[] = [
+  ...COMPANY_ROUTES.map(route => ({ ...route, robots: 'index,follow' as const, indexability: 'indexable' as const, prerender: true, priority: 0.7 })),
   {
     path: '/',
-    title: 'SCS Softwares | AI, Mobile App & Custom Software Development in India',
+    title: 'SCS Softwares | Software, Apps & Website Development in Indore',
     description: POSITIONING,
     shareTitle: 'SCS Softwares — AI, Mobile & Custom Software Development',
     robots: 'index,follow',
@@ -456,13 +463,25 @@ const ROUTE_SPECS: RouteSpec[] = [
   },
   {
     path: '/products',
-    title: 'Ready-to-Customise Software Products | SCS Softwares',
+    title: 'Client Projects & Software Products | SCS Softwares',
     description:
-      'Browse the software products SCS Softwares can tailor to your business — booking apps, appointment systems, HR and inventory tools, e-learning and marketplace platforms.',
+      'Explore Mr Bike Doctor, a featured client project developed by SCS Softwares, Indore, alongside booking apps, business software and customisable products.',
     robots: 'index,follow',
     indexability: 'indexable',
     prerender: true,
     priority: 0.8,
+  },
+  {
+    path: mrBikeDoctor.path,
+    title: 'Mr Bike Doctor App Developer & Case Study | SCS Softwares Indore',
+    description: 'Explore the Mr Bike Doctor platform developed and maintained by SCS Softwares, Indore, with technical management by Rohan Sahu: customer apps, partner workflows and website.',
+    robots: 'index,follow',
+    indexability: 'indexable',
+    prerender: true,
+    priority: 0.9,
+    imagePath: `${mrBikeDoctor.assets}/mr-bike-doctor-platform-cover.webp`,
+    imageAlt: 'Mr Bike Doctor original bike service platform banner',
+    jsonLd: [...mrBikeDoctorJsonLd(), breadcrumbJsonLd(projectBreadcrumbs)],
   },
   {
     path: '/ProductDetailsPage',
@@ -476,9 +495,9 @@ const ROUTE_SPECS: RouteSpec[] = [
   },
   {
     path: '/project-analysis',
-    title: 'Free AI Project Analysis & Software Cost Estimate | SCS Softwares',
+    title: 'Submit Project Requirements | SCS Softwares Indore',
     description:
-      'Answer a few questions and our AI produces an indicative team, hour, cost and timeline estimate for your software project. No signup, and the estimate is indicative only.',
+      'Submit your software, mobile app or website requirements to SCS Softwares in Indore using our manual enquiry form. Our team will review your project.',
     robots: 'index,follow',
     indexability: 'indexable',
     prerender: true,
@@ -486,13 +505,13 @@ const ROUTE_SPECS: RouteSpec[] = [
   },
   {
     path: '/schedule-call',
-    title: 'Start an AI Video Consultation or Book a Call | SCS Softwares',
-    description:
-      'Start an instant AI video consultation with Buddy, our AI consultation agent, or pick a slot for a call with the SCS Softwares team in Indore, India.',
-    robots: 'index,follow',
-    indexability: 'indexable',
+    title: 'Project Enquiry Form | SCS Softwares',
+    description: 'Live consultation is temporarily paused. Continue to the manual project enquiry form to send your requirements to SCS Softwares.',
+    robots: 'noindex,follow',
+    indexability: 'redirect',
     prerender: true,
-    priority: 0.9,
+    redirectTo: '/contact',
+    canonical: '/contact',
   },
   {
     path: '/careers',
@@ -568,13 +587,13 @@ const ROUTE_SPECS: RouteSpec[] = [
   {
     path: '/consultation-form',
     title: 'Book a Consultation | SCS Softwares',
-    description: 'This page has moved to the SCS Softwares scheduling page.',
+    description: 'Send your requirements through the SCS Softwares manual enquiry form.',
     robots: 'noindex,follow',
     indexability: 'redirect',
     prerender: true,
-    redirectTo: '/schedule-call',
+    redirectTo: '/contact',
     // Point crawlers at the page that replaced this one, not back at itself.
-    canonical: '/schedule-call',
+    canonical: '/contact',
   },
 
   ...LEGACY_SERVICE_REDIRECTS,

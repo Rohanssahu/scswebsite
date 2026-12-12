@@ -164,7 +164,7 @@ describe('service page structure', () => {
 
   it('links to the estimate, consultation and contact pages', () => {
     for (const [content, html] of RENDERED) {
-      for (const target of ['/project-analysis', '/schedule-call', '/contact']) {
+      for (const target of ['/project-analysis', '/contact']) {
         expect(html, `${content.path} -> ${target}`).toContain(`href="${target}"`);
       }
     }
@@ -823,7 +823,7 @@ describe('service pages link to the markets', () => {
   });
 
   it.each(RENDERED)('$0.path links to no market without a page', (content, html) => {
-    const known = new Set<string>([locationsHubMeta.path, ...LOCATION_META.map((l) => l.path)]);
+    const known = new Set<string>([locationsHubMeta.path, '/locations/indore', ...LOCATION_META.map((l) => l.path)]);
     for (const match of html.matchAll(/href="(\/locations[^"#?]*)"/g)) {
       expect(known, `${content.path} links to ${match[1]}, which has no page`).toContain(match[1]);
     }
