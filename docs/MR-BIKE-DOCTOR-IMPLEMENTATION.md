@@ -46,7 +46,9 @@ Final command and browser outcomes are recorded in `review/verification-summary.
 
 ## Deployment and indexing after approval
 
-**No commit, push or deployment was performed.** The owner explicitly stopped publishing while concurrent editing was being reconciled.
+Publishing update: the owner subsequently authorized pushing all remaining SCS changes to `main`. The hold described below records the earlier review snapshot; source publishing is recorded in Git history. A source-branch push alone does not deploy the separate `gh-pages` branch.
+
+**This assistant did not run commit, push or deployment commands.** The owner stopped publishing while concurrent editing was being reconciled. A parallel editor staged SCS work and pushed Mr Bike Doctor commit `03737c3`; that editor's changes/history were preserved. No SCS publishing action was taken here.
 
 GitHub Pages configuration was inspected read-only: repository `Rohanssahu/scswebsite`, source branch `gh-pages`, root directory, custom domain `scssoftwares.com`. Pushing `main` alone does not publish that Pages source.
 
