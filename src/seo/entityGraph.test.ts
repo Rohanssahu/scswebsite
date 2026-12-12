@@ -77,23 +77,23 @@ describe('the graph joins up', () => {
     expect(definitions[0].route).toBe('/');
   });
 
-  it('defines the Person exactly once, on /about', () => {
+  it('defines the Person exactly once, on the dedicated founder profile', () => {
     const definitions = ALL_NODES.filter(({ node }) => node['@id'] === FOUNDER_ID && node['@type'] === 'Person');
     expect(definitions).toHaveLength(1);
-    expect(definitions[0].route).toBe('/about');
+    expect(definitions[0].route).toBe('/founder/rohan-sahu');
   });
 
   it('points the founder @id at a real fragment on a real indexable page', () => {
-    // The identifier a consumer follows must land on the visible story, not on
-    // a URL that answers nothing.
-    expect(FOUNDER_ID).toBe(`${SITE_ORIGIN}/about#founder`);
-    const aboutPaths = indexableRoutes().map((route) => route.canonicalPath);
-    expect(aboutPaths).toContain('/about');
+    // The identifier a consumer follows must land on the visible profile image
+    // and identity section, not on a fragment with no content.
+    expect(FOUNDER_ID).toBe(`${SITE_ORIGIN}/founder/rohan-sahu#person`);
+    const profilePaths = indexableRoutes().map((route) => route.canonicalPath);
+    expect(profilePaths).toContain('/founder/rohan-sahu');
   });
 
   it('links Organization and Person in both directions', () => {
     const organization = ROUTE_SEO['/'].jsonLd.find((node) => node['@type'] === 'Organization') as Node;
-    const person = ROUTE_SEO['/about'].jsonLd.find((node) => node['@type'] === 'Person') as Node;
+    const person = ROUTE_SEO['/founder/rohan-sahu'].jsonLd.find((node) => node['@type'] === 'Person') as Node;
     expect(organization.founder).toEqual({ '@id': FOUNDER_ID });
     expect(person.worksFor).toEqual({ '@id': ORGANIZATION_ID });
   });

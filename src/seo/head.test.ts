@@ -116,6 +116,15 @@ describe('head tag construction', () => {
     expect(canonical && canonical.kind === 'link' && canonical.href).toBe('https://scssoftwares.com/elsewhere');
   });
 
+  it('emits profile Open Graph identity without assigning the company handle as Rohan’s personal creator handle', () => {
+    const html = serializeHeadTags(buildHeadTags(ROUTE_SEO['/founder/rohan-sahu']));
+    expect(html).toContain('property="og:type" content="profile"');
+    expect(html).toContain('property="profile:first_name" content="Rohan"');
+    expect(html).toContain('property="profile:last_name" content="Sahu"');
+    expect(html).toContain('property="og:image" content="https://scssoftwares.com/images/rohan-sahu-founder-scs-softwares.jpg"');
+    expect(html).not.toContain('name="twitter:creator"');
+  });
+
   it('carries one JSON-LD tag per structured-data node', () => {
     expect(buildHeadTags(ROUTE_SEO['/']).filter((tag) => tag.kind === 'jsonld')).toHaveLength(2);
     // A legacy forwarding stub carries no structured data at all.

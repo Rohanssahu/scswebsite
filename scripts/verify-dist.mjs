@@ -66,6 +66,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
 const ORIGIN = 'https://scssoftwares.com';
+const FOUNDER_PROFILE_PATH = '/founder/rohan-sahu';
 
 const failures = [];
 const notes = [];
@@ -1248,6 +1249,60 @@ async function checkSiteHonesty() {
 }
 
 // ---------------------------------------------------------------------------
+// 9b: founder profile — visible identity and linked entity graph
+// ---------------------------------------------------------------------------
+
+async function checkFounderProfile(sitemapLocs) {
+  await withServer(async (base) => {
+    const response = await fetch(`${base}${FOUNDER_PROFILE_PATH}`);
+    const html = await response.text();
+    if (response.status !== 200) {
+      fail('founder-profile', `GET ${FOUNDER_PROFILE_PATH} -> ${response.status}`);
+      return;
+    }
+
+    const { body, text } = prerenderedBody(html);
+    const canonical = `${ORIGIN}${FOUNDER_PROFILE_PATH}`;
+    if (canonicalOf(html) !== canonical) fail('founder-profile', `canonical is "${canonicalOf(html)}"`);
+    if (robotsOf(html) !== 'index,follow') fail('founder-profile', `robots="${robotsOf(html)}"`);
+    if (!sitemapLocs.includes(canonical)) fail('founder-profile', 'profile is missing from the sitemap');
+    if (metaOf(html, 'og:type') !== 'profile') fail('founder-profile', 'og:type is not "profile"');
+    if (metaOf(html, 'og:image') !== `${ORIGIN}/images/rohan-sahu-founder-scs-softwares.jpg`) {
+      fail('founder-profile', 'Open Graph image is not the existing optimized founder photograph');
+    }
+    if (!body.includes('id="person"')) fail('founder-profile', 'Person @id fragment is not present in the visible page');
+    for (const phrase of [
+      'Rohan Sahu',
+      'Founder of SCS Softwares',
+      'Software developer, entrepreneur and technical lead',
+      'Indore, Madhya Pradesh, India',
+      'Mr Bike Doctor is the client business',
+    ]) {
+      if (!text.includes(phrase)) fail('founder-profile', `visible profile text is missing "${phrase}"`);
+    }
+    if (/\b(?:revenue|turnover|valuation|audited financial)\b|₹/i.test(text)) {
+      fail('founder-profile', 'company financial figures or valuation wording appear in visible profile HTML');
+    }
+
+    const nodes = jsonLdBlocks(html);
+    const isType = (node, type) => node['@type'] === type || (Array.isArray(node['@type']) && node['@type'].includes(type));
+    const person = nodes.find((node) => isType(node, 'Person'));
+    const profile = nodes.find((node) => isType(node, 'ProfilePage'));
+    if (!person || person['@id'] !== `${canonical}#person`) {
+      fail('founder-profile', 'Person node does not use the stable #person identifier');
+    }
+    if (!profile || profile.mainEntity?.['@id'] !== `${canonical}#person`) {
+      fail('founder-profile', 'ProfilePage does not identify the visible Person node as its main entity');
+    }
+    if (!nodes.some((node) => node['@type'] === 'BreadcrumbList')) {
+      fail('founder-profile', 'BreadcrumbList JSON-LD is missing');
+    }
+    if (person?.sameAs) fail('founder-profile', 'unverified personal sameAs profile was added');
+    notes.push('verified the founder profile, visible identity, canonical, sitemap and linked Person/ProfilePage/BreadcrumbList data');
+  });
+}
+
+// ---------------------------------------------------------------------------
 // 10: prerender completeness for the code-split routes
 // ---------------------------------------------------------------------------
 
@@ -1514,7 +1569,7 @@ async function checkBundleBudget() {
  * timeline or budget, and a stated basis for why the piece can be written.
  */
 
-const FOUNDER_PERSON_ID = `${ORIGIN}/about#founder`;
+const FOUNDER_PERSON_ID = `${ORIGIN}/founder/rohan-sahu#person`;
 
 /** Shapes an article must never contain. Checked against the rendered text. */
 const FABRICATED_EVIDENCE_PATTERNS = [
@@ -1595,7 +1650,7 @@ async function checkInsightPages(sitemapLocs) {
       if (!text.includes('Rohan Sahu')) {
         fail('insights', `${urlPath}: no visible byline naming the author the markup claims`);
       }
-      if (!body.includes('href="/about#founder"')) {
+      if (!body.includes('href="/founder/rohan-sahu"')) {
         fail('insights', `${urlPath}: the byline does not link to the page that defines the Person node`);
       }
       if (!/What this is based on/i.test(text)) {
@@ -1656,6 +1711,7 @@ async function main() {
   await checkServicePages(sitemapLocs);
   await checkLocationPages(sitemapLocs);
   await checkInsightPages(sitemapLocs);
+  await checkFounderProfile(sitemapLocs);
   await checkSiteHonesty();
   await checkPrerenderCompleteness();
   await checkBundleBudget();

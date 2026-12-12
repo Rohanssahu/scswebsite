@@ -15,7 +15,7 @@ import { CONTACT } from '@/seo/site';
 const quickLinks = [
   { key: 'nav.home', path: '/' },
   { key: 'nav.aboutUs', path: '/about' },
-  { key: 'Rohan Sahu / Founder', path: '/founder/rohan-sahu' },
+  { key: 'Rohan Sahu — Founder of SCS Softwares', path: '/founder/rohan-sahu' },
   { key: 'Industry solutions', path: '/industries' },
   { key: 'Indore', path: '/locations/indore' },
   { key: 'nav.products', path: '/products' },

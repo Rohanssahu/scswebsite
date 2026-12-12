@@ -36,7 +36,7 @@ const navLinks = [
 // is shared by the desktop menu and the mobile drawer so they cannot drift.
 const COMPANY_NAV = [
   { key: 'nav.about', path: '/about' },
-  { key: 'Rohan Sahu / Founder', path: '/founder/rohan-sahu' },
+  { key: 'Rohan Sahu — Founder of SCS Softwares', path: '/founder/rohan-sahu' },
   { key: 'Industry solutions', path: '/industries' },
   { key: 'Indore', path: '/locations/indore' },
   { key: 'nav.insights', path: '/insights' },

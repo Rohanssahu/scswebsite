@@ -15,8 +15,9 @@ import type { InsightContent } from '@/content/insights/types';
  * Three things here are deliberate rather than decorative.
  *
  * **The byline is a factual claim.** It renders the founder's real name, real
- * job title and real photograph, and it links to the `/about` section that is
- * also the `@id` of the `Person` node in the article's JSON-LD. Visible byline
+ * job title and real photograph, and it links to the `/founder/rohan-sahu`
+ * profile that defines the `Person` node referenced by the article's JSON-LD.
+ * Visible byline
  * and structured data therefore describe the same person, and the markup points
  * at a page that proves it.
  *
@@ -64,7 +65,7 @@ const ArticlePage = ({ content }: { content: InsightContent }) => {
                 <Reveal delay={0.15}>
                   <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-gray-200 pt-6 text-sm text-gray-600">
                     <Link
-                      to="/about#founder"
+                      to={FOUNDER.profilePath}
                       className="group inline-flex items-center gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-400"
                     >
                       <img

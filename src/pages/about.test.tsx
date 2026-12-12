@@ -57,7 +57,7 @@ describe('/about page structure', () => {
     expect(html.indexOf('<h1')).toBeLessThan(html.indexOf(escapedHeading));
   });
 
-  it('gives the founder section the id the Person @id points at', () => {
+  it('keeps the founder story section anchor stable', () => {
     expect(html).toContain(`id="${FOUNDER.sectionId}"`);
     expect(FOUNDER.sectionId).toBe('founder');
   });
@@ -91,7 +91,7 @@ describe('founder identity as visible text', () => {
 
   it('carries the founder image with the descriptive alt text', () => {
     expect(html).toContain(`src="${FOUNDER.imagePath}"`);
-    expect(html).toContain('alt="Rohan Sahu, Founder and CEO of SCS Softwares"');
+    expect(html).toContain(`alt="${FOUNDER.imageAlt}"`);
     // Intrinsic dimensions, so the card does not shift as the photo loads.
     expect(html).toContain(`width="${FOUNDER.imageWidth}"`);
     expect(html).toContain(`height="${FOUNDER.imageHeight}"`);
@@ -233,8 +233,8 @@ describe('internal links to the founder story', () => {
     expect(homeText).toContain(homeFounderLink.sentence);
     expect(homeText).toContain(homeFounderLink.linkLabel);
     // The anchor text reads like a link, not like a keyword.
-    expect(homeFounderLink.linkLabel).toBe('Read our story');
-    expect(homeFounderLink.linkLabel.toLowerCase()).not.toContain('founder');
+    expect(homeFounderLink.linkLabel).toBe('Rohan Sahu — Founder of SCS Softwares');
+    expect(homeFounderLink.path).toBe('/founder/rohan-sahu');
   });
 
   it('states the founding year on the homepage from the one constant', () => {
@@ -243,9 +243,9 @@ describe('internal links to the founder story', () => {
   });
 
   it('does not stuff "founder" into the homepage or the About page', () => {
-    // A handful of deliberate uses on /about; a visible FAQ and profile link on the homepage.
+    // A handful of deliberate uses on /about, the profile link and public FAQ on the homepage.
     expect((text.match(/founder/gi) ?? []).length).toBeLessThanOrEqual(8);
-    expect((homeText.match(/founder/gi) ?? []).length).toBeLessThanOrEqual(4);
+    expect((homeText.match(/founder/gi) ?? []).length).toBeLessThanOrEqual(6);
   });
 
   it('reaches /about from the footer, which both pages render', () => {

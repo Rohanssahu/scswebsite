@@ -113,7 +113,7 @@ describe('authorship is a factual claim, not a signal', () => {
     expect(text).toContain(FOUNDER.jobTitle);
     // The byline links to the page that defines the Person node the markup
     // points at, so a reader can check the claim the same way a crawler does.
-    expect(html).toContain('href="/about#founder"');
+    expect(html).toContain('href="/founder/rohan-sahu"');
   });
 
   it('points every Article.author at the one founder Person node', () => {
@@ -121,7 +121,7 @@ describe('authorship is a factual claim, not a signal', () => {
       const article = ROUTE_SEO[insight.path].jsonLd.find((node) => node['@type'] === 'Article');
       expect(article, `${insight.path} has no Article node`).toBeDefined();
       expect(article!.author).toEqual({ '@id': FOUNDER_ID });
-      expect(FOUNDER_ID).toBe('https://scssoftwares.com/about#founder');
+      expect(FOUNDER_ID).toBe('https://scssoftwares.com/founder/rohan-sahu#person');
     }
   });
 

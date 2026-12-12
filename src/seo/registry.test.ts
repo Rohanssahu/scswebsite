@@ -503,8 +503,9 @@ describe('structured data', () => {
 
 describe('founder structured data', () => {
   const aboutRoute = () => ROUTE_SEO['/about'];
+  const profileRoute = () => ROUTE_SEO[FOUNDER.profilePath];
   const person = () =>
-    aboutRoute().jsonLd[0] as {
+    profileRoute().jsonLd.find((node) => node['@type'] === 'Person') as {
       '@type': string;
       '@id': string;
       name: string;
@@ -512,14 +513,15 @@ describe('founder structured data', () => {
       url: string;
       image: string;
       worksFor: { '@id': string };
+      knowsAbout: string[];
       sameAs?: unknown;
     };
 
-  it('puts exactly one Person node on /about and nowhere else', () => {
-    expect(aboutRoute().jsonLd.map((node) => node['@type'])).toEqual(['Person']);
+  it('puts exactly one Person node on the founder profile and nowhere else', () => {
+    expect(profileRoute().jsonLd.map((node) => node['@type'])).toContain('Person');
     for (const route of ALL_ROUTES) {
-      if (route.canonicalPath === '/about') continue;
-      expect(route.jsonLd.map((node) => node['@type']), route.routePattern).not.toContain('Person');
+      const personNodes = route.jsonLd.filter((node) => node['@type'] === 'Person');
+      expect(personNodes, route.routePattern).toHaveLength(route.canonicalPath === FOUNDER.profilePath ? 1 : 0);
     }
   });
 
@@ -527,6 +529,7 @@ describe('founder structured data', () => {
     expect(person().name).toBe('Rohan Sahu');
     expect(person().jobTitle).toBe('Founder & CEO');
     expect(person().image).toBe(`${SITE_ORIGIN}/images/rohan-sahu-founder-scs-softwares.jpg`);
+    expect(person().knowsAbout).toEqual(['Mobile application development', 'Full-stack software development', 'Software architecture and technical leadership', 'Business and technology consulting']);
     // A closed field list: anything not listed here needs owner evidence first.
     expect(Object.keys(person()).sort()).toEqual([
       '@context',
@@ -534,6 +537,7 @@ describe('founder structured data', () => {
       '@type',
       'image',
       'jobTitle',
+      'knowsAbout',
       'name',
       'url',
       'worksFor',
@@ -549,11 +553,11 @@ describe('founder structured data', () => {
     expect(ORGANIZATION_ID).toBe(`${SITE_ORIGIN}/#organization`);
   });
 
-  it('anchors the founder @id and url on the visible /about section', () => {
-    expect(FOUNDER_ID).toBe(`${SITE_ORIGIN}/about#founder`);
-    expect(person().url).toBe(FOUNDER_ID);
-    // The fragment hangs off the canonical /about URL, not a route of its own.
-    expect(FOUNDER_ID.startsWith(`${aboutRoute().canonical}#`)).toBe(true);
+  it('anchors the founder @id on the visible person section of the profile route', () => {
+    expect(FOUNDER_ID).toBe(`${SITE_ORIGIN}/founder/rohan-sahu#person`);
+    expect(person().url).toBe(profileRoute().canonical);
+    expect(FOUNDER_ID.startsWith(`${profileRoute().canonical}#`)).toBe(true);
+    expect(aboutRoute().jsonLd.some((node) => node['@type'] === 'Person')).toBe(false);
   });
 
   it('claims no unverified profile, award, education or credential for the founder', () => {
@@ -561,13 +565,13 @@ describe('founder structured data', () => {
     // rather than pointed at the company LinkedIn page.
     expect(FOUNDER.sameAs).toHaveLength(0);
     expect(person().sameAs).toBeUndefined();
-    const serialized = JSON.stringify(aboutRoute().jsonLd);
+    const serialized = JSON.stringify(profileRoute().jsonLd);
     for (const forbidden of [
       'sameAs',
       'award',
       'alumniOf',
-      'knowsAbout',
       'hasCredential',
+      'educationalCredentialAwarded',
       'aggregateRating',
       'review',
       'birthDate',
@@ -576,6 +580,36 @@ describe('founder structured data', () => {
     ]) {
       expect(serialized, forbidden).not.toContain(forbidden);
     }
+  });
+});
+
+describe('/founder/rohan-sahu metadata', () => {
+  const route = () => ROUTE_SEO['/founder/rohan-sahu'];
+
+  it('uses a distinct founder title and the requested company, service and location description', () => {
+    expect(route().title).toBe('Rohan Sahu – Founder of SCS Softwares | Software Developer & Entrepreneur');
+    expect(route().description).toBe('Meet Rohan Sahu, founder of SCS Softwares, an Indore-based software development company specializing in mobile applications, websites, custom software and digital technology solutions.');
+    expect(route().title.length).toBeLessThanOrEqual(75);
+    expect(route().description.length).toBeLessThanOrEqual(190);
+  });
+
+  it('is canonical, indexable, in the sitemap and declares a ProfilePage/WebPage', () => {
+    expect(route().canonical).toBe(`${SITE_ORIGIN}/founder/rohan-sahu`);
+    expect(route().robots).toBe('index,follow');
+    expect(indexableRoutes().map((entry) => entry.canonicalPath)).toContain('/founder/rohan-sahu');
+    const profile = route().jsonLd.find((node) => Array.isArray(node['@type']) && node['@type'].includes('ProfilePage'));
+    expect(profile?.['@type']).toEqual(['ProfilePage', 'WebPage']);
+    expect(profile?.mainEntity).toEqual({ '@id': FOUNDER_ID });
+    expect(route().jsonLd.some((node) => node['@type'] === 'BreadcrumbList')).toBe(true);
+  });
+
+  it('uses profile Open Graph metadata and the optimized founder image', () => {
+    const { og, twitter } = route();
+    expect(og.type).toBe('profile');
+    expect(og.url).toBe(route().canonical);
+    expect(og.image).toBe(`${SITE_ORIGIN}/images/rohan-sahu-founder-scs-softwares.jpg`);
+    expect(og.profile).toEqual({ firstName: 'Rohan', lastName: 'Sahu' });
+    expect(twitter.creator).toBeNull();
   });
 });
 
@@ -622,7 +656,7 @@ describe('/about metadata', () => {
     expect(paths).toContain('/about');
     expect(route().prerender).toBe(true);
     expect(paths).toContain('/founder/rohan-sahu');
-    expect(ROUTE_SEO['/founder/rohan-sahu'].jsonLd.some(node => node['@type'] === 'ProfilePage')).toBe(true);
+    expect(ROUTE_SEO['/founder/rohan-sahu'].jsonLd.some(node => Array.isArray(node['@type']) && node['@type'].includes('ProfilePage'))).toBe(true);
   });
 });
 

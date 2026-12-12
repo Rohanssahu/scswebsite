@@ -6,13 +6,14 @@
  * actually built, and the social profiles the footer links to.
  *
  * Deliberately absent — and never to be added without real evidence:
- * aggregateRating, review, award, hasCredential, alumniOf, knowsAbout,
+ * aggregateRating, review, award, hasCredential, alumniOf,
  * numberOfEmployees, extra `location` entries, or any `foundingLocation`
  * outside Indore, India.
  */
 
 import { LOCATION_META } from '@/content/locations';
 import { SERVICE_META } from '@/content/services';
+import { founderExpertise } from '@/content/founder';
 import {
   CONTACT,
   DEFAULT_SHARE_IMAGE,
@@ -35,14 +36,10 @@ export const ORGANIZATION_ID = `${SITE_ORIGIN}/#organization`;
 export const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
 
 /**
- * Stable @id for the single founder node.
- *
- * It resolves to the founder section on `/about` — a real fragment on a real
- * indexable page, so the identifier a crawler follows lands on the visible
- * story rather than a URL that answers nothing. There is no dedicated founder
- * route, and one is not needed: the section carries the whole story.
+ * Stable @id for the single founder node. It resolves to the founder profile
+ * page's visible person section, which also carries the ProfilePage markup.
  */
-export const FOUNDER_ID = `${SITE_ORIGIN}/about#${FOUNDER.sectionId}`;
+export const FOUNDER_ID = `${SITE_ORIGIN}${FOUNDER.profilePath}#${FOUNDER.personIdFragment}`;
 
 /**
  * The services this company offers, as a catalogue on the Organization node.
@@ -129,8 +126,8 @@ export function organizationJsonLd(): JsonLd {
         addressCountry: FOUNDING_LOCATION.country,
       },
     },
-    // A reference, not an inline node: the Person is defined once, on /about,
-    // where the story a reader can actually verify is rendered.
+    // A reference, not an inline node: the Person is defined once on the
+    // dedicated founder profile, where the story and image are visible.
     founder: { '@id': FOUNDER_ID },
     email: CONTACT.email,
     address: {
@@ -169,9 +166,9 @@ export function webSiteJsonLd(): JsonLd {
 /**
  * The founder, as a `Person` node.
  *
- * Emitted on `/about` only — the one page that renders his name, designation,
- * photograph and story as visible text, which is the condition for marking any
- * of it up. `worksFor` points at the single Organization node defined on the
+ * Emitted on `/founder/rohan-sahu` only — the page that renders his name,
+ * designation, photograph, experience and technical areas as visible text.
+ * `worksFor` points at the single Organization node defined on the
  * homepage, and that node points back here through its `founder` property, so
  * the two are linked in both directions without either being duplicated.
  *
@@ -179,8 +176,9 @@ export function webSiteJsonLd(): JsonLd {
  * `FOUNDER.sameAs` holds a verified personal profile URL, which today it does
  * not — the company LinkedIn page in `SOCIAL_PROFILES` belongs to the
  * Organization, not to the person. Never add award, hasCredential, alumniOf,
- * knowsAbout, birthDate, address, telephone or email to this node without
- * owner-supplied evidence for that specific field.
+ * birthDate, address, telephone or email to this node without owner-supplied
+ * evidence for that specific field. `knowsAbout` comes only from the expertise
+ * listed as visible text on the same founder profile.
  */
 export function personJsonLd(): JsonLd {
   return {
@@ -189,9 +187,10 @@ export function personJsonLd(): JsonLd {
     '@id': FOUNDER_ID,
     name: FOUNDER.name,
     jobTitle: FOUNDER.jobTitle,
-    url: FOUNDER_ID,
+    url: canonicalUrl(FOUNDER.profilePath),
     image: assetUrl(FOUNDER.imagePath),
     worksFor: { '@id': ORGANIZATION_ID },
+    knowsAbout: founderExpertise.map(({ title }) => title),
     ...(FOUNDER.sameAs.length > 0 ? { sameAs: [...FOUNDER.sameAs] } : {}),
   };
 }
@@ -200,7 +199,7 @@ export function personJsonLd(): JsonLd {
  * A reference to the founder Person node, for use as an `author`.
  *
  * Deliberately a bare `@id` reference rather than an inline Person: the node
- * itself is defined once, on `/about`, next to the visible name, photograph and
+ * itself is defined once, on `/founder/rohan-sahu`, next to the visible name, photograph and
  * story that license it. An article points at that definition instead of
  * restating it, so there is exactly one Rohan Sahu in the graph.
  *

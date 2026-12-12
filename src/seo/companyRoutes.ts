@@ -1,6 +1,6 @@
 import { industries, industryCrumbs } from '@/content/industries';
-import { breadcrumbJsonLd, FOUNDER_ID, ORGANIZATION_ID, WEBSITE_ID } from './jsonld';
-import { canonicalUrl } from './site';
+import { breadcrumbJsonLd, FOUNDER_ID, ORGANIZATION_ID, WEBSITE_ID, personJsonLd } from './jsonld';
+import { FOUNDER, canonicalUrl } from './site';
 
 const page = (path: string, name: string, description: string) => ({
   '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${canonicalUrl(path)}#webpage`,
@@ -8,12 +8,29 @@ const page = (path: string, name: string, description: string) => ({
 });
 
 export const COMPANY_ROUTES = [
-  { path: '/founder/rohan-sahu', title: 'Rohan Sahu | Founder, Software Developer & Technical Lead',
-    description: 'Meet Rohan Sahu, founder of SCS Softwares in Indore and technical management lead for the Mr Bike Doctor digital platform.',
+  {
+    path: FOUNDER.profilePath,
+    title: 'Rohan Sahu – Founder of SCS Softwares | Software Developer & Entrepreneur',
+    description: 'Meet Rohan Sahu, founder of SCS Softwares, an Indore-based software development company specializing in mobile applications, websites, custom software and digital technology solutions.',
+    imagePath: FOUNDER.imagePath,
+    imageAlt: FOUNDER.imageAlt,
+    ogType: 'profile',
+    profile: { firstName: 'Rohan', lastName: 'Sahu' },
+    twitterCreator: null,
     jsonLd: [
-      { ...page('/founder/rohan-sahu', 'Rohan Sahu', 'Founder, software developer and technical lead at SCS Softwares.'), '@type': 'ProfilePage', mainEntity: { '@id': FOUNDER_ID } },
-      breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }, { name: 'Rohan Sahu', path: '/founder/rohan-sahu' }]),
-    ] },
+      {
+        ...page(FOUNDER.profilePath, FOUNDER.name, 'Founder, software developer, entrepreneur and technical lead at SCS Softwares in Indore, India.'),
+        '@type': ['ProfilePage', 'WebPage'],
+        mainEntity: { '@id': FOUNDER_ID },
+      },
+      personJsonLd(),
+      breadcrumbJsonLd([
+        { name: 'Home', path: '/' },
+        { name: 'About', path: '/about' },
+        { name: FOUNDER.name, path: FOUNDER.profilePath },
+      ]),
+    ],
+  },
   { path: '/locations/indore', title: 'Software & Website Development in Indore | SCS Softwares',
     description: 'Indore-based website, mobile app and custom software development for shops, service businesses and startups. Discuss your scope with SCS Softwares.',
     jsonLd: [

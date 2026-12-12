@@ -28,6 +28,7 @@ import Reveal from '../components/Reveal';
 import { LOCATIONS_HUB } from '@/data/locationNav';
 import { aboutRemoteDeliverySection } from '@/content/locations';
 import { founderSection } from '@/content/founder';
+import { FOUNDER } from '@/seo/site';
 
 const primaryBtn =
   'inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-pink-400/40 transition-transform hover:scale-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-400';
@@ -144,10 +145,8 @@ const About = () => {
           The section that answers "who founded SCS Softwares". Everything
           rendered here is real HTML text, not baked into the photograph, and
           every sentence comes from `@/content/founder` — the single owner-
-          verified source the Person JSON-LD and the tests also read. The `id`
-          is the fragment the Person node's @id and url point at, so the
-          identifier a crawler follows lands on this story. */}
-      <section id="founder" className="border-t border-gray-200 py-20 scroll-mt-24">
+          verified source shared with the dedicated founder profile. */}
+      <section id={FOUNDER.sectionId} className="border-t border-gray-200 py-20 scroll-mt-24">
         <div className="container mx-auto px-4">
           <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
             <Reveal>
@@ -217,6 +216,9 @@ const About = () => {
                   </Link>
                   <Link to={founderSection.secondaryCta.path} className={secondaryBtn}>
                     {founderSection.secondaryCta.label}
+                  </Link>
+                  <Link to={FOUNDER.profilePath} className={secondaryBtn}>
+                    Rohan Sahu — Founder of SCS Softwares
                   </Link>
                 </div>
               </div>

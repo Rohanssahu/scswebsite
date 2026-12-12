@@ -75,6 +75,8 @@ export const FOUNDING_LOCATION = {
 export const FOUNDER = {
   name: 'Rohan Sahu',
   jobTitle: 'Founder & CEO',
+  profilePath: '/founder/rohan-sahu',
+  personIdFragment: 'person',
   /**
    * The owner-supplied founder photograph, shipped from `public/images` so the
    * path is stable and `assetUrl()` can turn it into the absolute URL the
@@ -85,8 +87,8 @@ export const FOUNDER = {
   imagePath: '/images/rohan-sahu-founder-scs-softwares.jpg',
   imageWidth: 768,
   imageHeight: 768,
-  imageAlt: 'Rohan Sahu, Founder and CEO of SCS Softwares',
-  /** The `/about` section that carries the founder story, used as the URL. */
+  imageAlt: 'Rohan Sahu, founder of SCS Softwares',
+  /** The `/about` anchor that carries the company founder story. */
   sectionId: 'founder',
   sameAs: [] as readonly string[],
 } as const;

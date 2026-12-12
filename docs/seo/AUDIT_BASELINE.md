@@ -203,9 +203,9 @@ visible prerendered copy, `<head>` metadata, and JSON-LD.
 |---|---|---|---|---|---|
 | Company name | `SITE_NAME = 'SCS Softwares'` | "SCS Softwares" everywhere | `og:site_name`, `author` | `Organization.name`, `legalName` | ✅ |
 | Canonical domain | `SITE_ORIGIN = 'https://scssoftwares.com'` | n/a | canonical + `og:url` on all 36 | `Organization.url`, all `Service.url`, all breadcrumb `item` | ✅ — `verify-dist.mjs` fails the build on any `www.`, `github.io` or `localhost` URL in `dist` |
-| Founder | `FOUNDER.name = 'Rohan Sahu'` | `/about` H2, photo, story | `/about` `<title>` | `Person.name` @ `…/about#founder`; `Organization.founder` → that `@id`; `Person.worksFor` → Organization `@id` | ✅ bidirectional |
-| Job title | `FOUNDER.jobTitle = 'Founder & CEO'` | `/about` | — | `Person.jobTitle` | ✅ |
-| Founding year | `FOUNDING_YEAR = 2022` | `/about` story + track-record tile + homepage pointer | `/about` description | `Organization.foundingDate = "2022"` | ✅ |
+| Founder | `FOUNDER.name = 'Rohan Sahu'` | `/founder/rohan-sahu` profile, photo, story | `/founder/rohan-sahu` `<title>` | `Person.name` @ `…/founder/rohan-sahu#person`; `Organization.founder` → that `@id`; `Person.worksFor` → Organization `@id` | ✅ bidirectional |
+| Job title | `FOUNDER.jobTitle = 'Founder & CEO'` | `/about` and `/founder/rohan-sahu` | profile title and page copy | `Person.jobTitle` | ✅ |
+| Founding year | `FOUNDING_YEAR = 2022` | `/about`, `/founder/rohan-sahu` and homepage pointer | About metadata | `Organization.foundingDate = "2022"` | ✅ |
 | Founding location | Indore, Madhya Pradesh, India | `/about`, `/locations` hub | — | `Organization.foundingLocation` (Place + PostalAddress, `addressCountry: IN`) | ✅ |
 | Address | `CONTACT` — 9th Floor, Shekhar Central, Palasia Square, Indore, MP 452001, IN | Footer + `/contact` | — | `Organization.address` | ✅ one company, one address |
 | Telephone | Not public | Not displayed | Not included | Not included | ✅ |
@@ -259,10 +259,11 @@ visible prerendered copy, `<head>` metadata, and JSON-LD.
 | 22 | Team members Raju Burde, Sachin Basaiye, Priyanka Dalwani | `/about` team grid | Names + photos present in the repo; roles from translations | ✅ Yes (already published) | ❌ No — no `Person` node is emitted for them, and none should be without owner confirmation of title and consent |
 | 23 | App-store / live deployment URLs for delivered products | *nowhere* | **None supplied** | ❌ No | ❌ No — blocks portfolio `WorkExample`/`SoftwareApplication` markup |
 
-**Evidence conclusion:** the site's factual base is narrow but clean. Everything
-publishable is already published. Every remaining authority gain — case studies,
-reviews, founder profile links, app-store proof — is blocked on owner-supplied
-evidence, not on code. That list is carried forward as
+**Evidence conclusion:** the site's factual base is narrow but clean. The
+dedicated founder profile and its verified internal links are now published.
+Remaining authority gains — education, personal social profiles, reviews,
+app-store proof and additional attributed project evidence — still require
+owner-supplied evidence, not code. That list is carried forward as
 `docs/seo/OWNER_EVIDENCE_REQUIRED.md`.
 
 ---

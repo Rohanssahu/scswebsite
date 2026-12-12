@@ -61,6 +61,12 @@ export function buildHeadTags(route: RouteSeo, canonicalOverride?: string | null
     meta('property', 'og:locale', route.og.locale),
     meta('property', 'og:image', route.og.image),
     meta('property', 'og:image:alt', route.og.imageAlt),
+    ...(route.og.profile
+      ? [
+          meta('property', 'profile:first_name', route.og.profile.firstName),
+          meta('property', 'profile:last_name', route.og.profile.lastName),
+        ]
+      : []),
 
     meta('name', 'twitter:card', route.twitter.card),
     meta('name', 'twitter:title', route.twitter.title),
@@ -68,7 +74,7 @@ export function buildHeadTags(route: RouteSeo, canonicalOverride?: string | null
     meta('name', 'twitter:image', route.twitter.image),
     meta('name', 'twitter:image:alt', route.twitter.imageAlt),
     meta('name', 'twitter:site', route.twitter.site),
-    meta('name', 'twitter:creator', route.twitter.creator),
+    ...(route.twitter.creator ? [meta('name', 'twitter:creator', route.twitter.creator)] : []),
   ];
 
   route.jsonLd.forEach((node, index) => {

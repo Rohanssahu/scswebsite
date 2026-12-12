@@ -11,20 +11,20 @@ Ordered by value per unit of effort.
 
 ## 1. Rohan Sahu's personal LinkedIn URL — *highest value, lowest effort*
 
-**Blocks:** `Person.sameAs` on the founder node.
+**Blocks:** cross-site `Person.sameAs` links for the founder.
 
-**Why it matters more than it looks.** The founder `Person` node currently has a
-name, a job title, an image and a `worksFor` link, and no external anchor at
-all. `sameAs` is the property that lets a search engine or an assistant decide
-that the "Rohan Sahu" on this site is the same Rohan Sahu it has seen elsewhere.
-Without it, the entity is unresolvable — which is the core difficulty behind the
-"Rohan Sahu / SCS Softwares founder" queries in the brief.
+**Why it matters more than it looks.** The founder `Person` node has a stable
+profile URL, visible professional background, image, verified areas of work and
+a `worksFor` link. A verified personal profile would add an external identity
+cross-reference; it must not be guessed because many professionals share this
+name.
 
 **What is needed:** the URL. Nothing else.
 
-**How to apply it:** add it to `FOUNDER.sameAs` in `src/seo/site.ts`. The
-`Person` node picks it up automatically; the field is already conditional.
-Add a GitHub profile URL the same way if one exists.
+**How to apply it:** after the owner supplies a link, confirm it identifies the
+same person, then add it to `FOUNDER.sameAs` in `src/seo/site.ts`. The `Person`
+node picks it up automatically; the field is already conditional. Add a GitHub
+profile URL the same way if one exists.
 
 **What must not happen:** the company LinkedIn page
 (`linkedin.com/company/105694530`) is already in `Organization.sameAs`. It is

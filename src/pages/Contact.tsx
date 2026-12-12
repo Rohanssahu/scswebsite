@@ -329,6 +329,13 @@ const Contact = () => {
                         <br />
                         Indore, Madhya Pradesh 452001
                       </p>
+                      <p className="mt-3 text-sm text-gray-600">
+                        Founded by{' '}
+                        <Link to="/founder/rohan-sahu" className="font-semibold text-pink-700 underline underline-offset-4">
+                          Rohan Sahu, Founder of SCS Softwares
+                        </Link>
+                        .
+                      </p>
                     </div>
                   </div>
                 </Reveal>

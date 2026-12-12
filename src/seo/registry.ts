@@ -35,7 +35,6 @@ import {
   contactPageJsonLd,
   insightsHubJsonLd,
   organizationJsonLd,
-  personJsonLd,
   regionalServiceJsonLd,
   serviceJsonLd,
   webSiteJsonLd,
@@ -87,6 +86,7 @@ export interface OpenGraphMeta {
   image: string;
   imageAlt: string;
   locale: string;
+  profile?: { firstName: string; lastName: string };
 }
 
 export interface TwitterMeta {
@@ -96,7 +96,7 @@ export interface TwitterMeta {
   image: string;
   imageAlt: string;
   site: string;
-  creator: string;
+  creator: string | null;
 }
 
 export interface RouteSeo {
@@ -131,6 +131,8 @@ export interface RouteSeo {
 interface RouteSpec {
   imagePath?: string;
   imageAlt?: string;
+  profile?: { firstName: string; lastName: string };
+  twitterCreator?: string | null;
   path: string;
   title: string;
   description: string;
@@ -174,6 +176,7 @@ function buildRoute(spec: RouteSpec): RouteSeo {
       image: spec.imagePath ? assetUrl(spec.imagePath) : DEFAULT_SHARE_IMAGE,
       imageAlt: spec.imageAlt ?? DEFAULT_SHARE_IMAGE_ALT,
       locale: 'en_IN',
+      ...(spec.profile ? { profile: spec.profile } : {}),
     },
     twitter: {
       card: 'summary_large_image',
@@ -182,7 +185,7 @@ function buildRoute(spec: RouteSpec): RouteSeo {
       image: spec.imagePath ? assetUrl(spec.imagePath) : DEFAULT_SHARE_IMAGE,
       imageAlt: spec.imageAlt ?? DEFAULT_SHARE_IMAGE_ALT,
       site: TWITTER_HANDLE,
-      creator: TWITTER_HANDLE,
+      creator: spec.twitterCreator === undefined ? TWITTER_HANDLE : spec.twitterCreator,
     },
     jsonLd: spec.jsonLd ?? [],
     ...(spec.redirectTo ? { redirectTo: normalizeCanonicalPath(spec.redirectTo) } : {}),
@@ -434,10 +437,8 @@ const ROUTE_SPECS: RouteSpec[] = [
     jsonLd: [organizationJsonLd(), webSiteJsonLd()],
   },
   {
-    // The page that answers "who founded SCS Softwares". The title names the
-    // company and the founder because both are what people search for, and the
-    // page really does carry his name, designation, photograph and story as
-    // visible text — which is also what licenses the Person node below.
+    // The company story links to Rohan's dedicated profile. The Person node is
+    // defined there so there is one entity URL and one visible profile source.
     path: '/about',
     title: 'About SCS Softwares & Founder Rohan Sahu',
     description:
@@ -446,9 +447,7 @@ const ROUTE_SPECS: RouteSpec[] = [
     indexability: 'indexable',
     prerender: true,
     priority: 0.8,
-    // A `profile` card would be wrong: /about is about the company and its
-    // founder, not a personal profile page.
-    jsonLd: [personJsonLd()],
+    jsonLd: [],
   },
   {
     path: '/contact',

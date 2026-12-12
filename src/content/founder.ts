@@ -1,9 +1,9 @@
 /**
  * The founder and company story rendered on `/about`.
  *
- * Every sentence here is owner-verified. It is the only place the story exists,
- * so the visible copy, the `Person` structured data and the tests all read the
- * same words and cannot drift apart.
+ * Every sentence here is owner-verified. The company story is written once so
+ * the About page and the dedicated founder profile can share its verified
+ * facts without inventing a second version.
  *
  * The prose is English-only, the way `@/content/locations/siteBlocks` and the
  * service and location copy already are. It is deliberately not duplicated per
@@ -21,9 +21,9 @@
  *     product.
  *
  * Deliberately absent, and never to be added without evidence: education,
- * awards, certifications, revenue, headcount, offices outside Indore, media
- * coverage, personal profiles or any personal detail beyond the professional
- * record above.
+ * awards, certifications, headcount, offices outside Indore, media coverage,
+ * or personal profiles. Founder-provided financial estimates live only in
+ * `public/llms.txt`, not in visible page copy or Person structured data.
  */
 
 import { FOUNDER, FOUNDING_LOCATION, FOUNDING_YEAR } from '@/seo/site';
@@ -37,6 +37,25 @@ export interface FounderReason {
   title: string;
   body: string;
 }
+
+export const founderExpertise = [
+  {
+    title: 'Mobile application development',
+    body: 'Planning and delivering mobile product experiences connected to APIs, administrative tools and real operating workflows.',
+  },
+  {
+    title: 'Full-stack software development',
+    body: 'Connecting user interfaces, backend services and the integrations required to make a complete product usable.',
+  },
+  {
+    title: 'Software architecture and technical leadership',
+    body: 'Turning requirements into an implementation plan and coordinating engineering, deployment, maintenance and product improvement.',
+  },
+  {
+    title: 'Business and technology consulting',
+    body: 'Clarifying users, constraints and priorities so software work can be scoped around an agreed business outcome.',
+  },
+] as const;
 
 export const founderSection = {
   eyebrow: 'Founder & company story',
@@ -120,8 +139,8 @@ export const founderSection = {
  */
 export const homeFounderLink = {
   sentence: `${founderSection.name} founded SCS Softwares in ${FOUNDING_LOCATION.city} in ${FOUNDING_YEAR}, and still leads delivery here.`,
-  linkLabel: 'Read our story',
-  path: '/about',
+  linkLabel: 'Rohan Sahu — Founder of SCS Softwares',
+  path: FOUNDER.profilePath,
 } as const;
 
 /** The two owner-verified counts, for the build-time honesty scan. */
