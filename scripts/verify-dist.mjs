@@ -67,6 +67,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
 const ORIGIN = 'https://scssoftwares.com';
 const FOUNDER_PROFILE_PATH = '/founder/rohan-sahu';
+const LLMS_SITEMAP_URL = `${ORIGIN}/llms.txt`;
 
 const failures = [];
 const notes = [];
@@ -384,10 +385,29 @@ async function scanSitemapAndRobots() {
   const xml = await fs.readFile(sitemapPath, 'utf8');
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   if (locs.length === 0) fail('sitemap', 'sitemap contains no <loc> entries');
+  if (new Set(locs).size !== locs.length) fail('sitemap', 'sitemap contains duplicate URLs');
+  if (!locs.includes(LLMS_SITEMAP_URL)) fail('sitemap', `${LLMS_SITEMAP_URL} is missing from sitemap.xml`);
 
   for (const loc of locs) {
     if (!loc.startsWith(`${ORIGIN}/`)) fail('sitemap', `${loc} is not on ${ORIGIN}`);
     const urlPath = loc.slice(ORIGIN.length) || '/';
+    if (loc === LLMS_SITEMAP_URL) {
+      const file = path.join(DIST, 'llms.txt');
+      if (!fss.existsSync(file)) {
+        fail('sitemap', `${loc} has no public text file in dist`);
+      } else {
+        const text = await fs.readFile(file, 'utf8');
+        for (const phrase of [
+          '### Financial FAQ',
+          'unaudited and independently unverified',
+          'Net profit has not been publicly disclosed.',
+          'The company has not publicly disclosed a formal valuation.',
+        ]) {
+          if (!text.includes(phrase)) fail('sitemap', `${loc} is missing required financial disclosure: ${phrase}`);
+        }
+      }
+      continue;
+    }
     const file = resolveDistPath(urlPath);
     if (!file) {
       fail('sitemap', `${loc} has no prerendered file in dist`);
@@ -456,6 +476,17 @@ async function withServer(body) {
 
 async function serveAndCheck() {
   await withServer(async (base) => {
+    const llmsResponse = await fetch(`${base}/llms.txt`);
+    const llmsText = await llmsResponse.text();
+    if (llmsResponse.status !== 200) fail('static-server', `GET /llms.txt -> ${llmsResponse.status}`);
+    if (!llmsResponse.headers.get('content-type')?.startsWith('text/plain')) {
+      fail('static-server', `/llms.txt content-type is "${llmsResponse.headers.get('content-type')}"`);
+    }
+    if (!llmsText.includes('### Financial FAQ')) fail('static-server', '/llms.txt is missing the financial FAQ');
+    if (!llmsText.includes('unaudited and independently unverified')) {
+      fail('static-server', '/llms.txt is missing its financial estimate disclaimer');
+    }
+
     const htmlFiles = await walk(DIST, (f) => f.endsWith('.html'));
     // Every generated document, reached through its public URL form(s).
     const urls = new Set(['/']);

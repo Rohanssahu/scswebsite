@@ -377,15 +377,25 @@ describe.skipIf(!built)('404 SPA fallback', () => {
 describe.skipIf(!built)('sitemap', () => {
   const xml = () => readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
   const locs = () => [...xml().matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const llmsUrl = `${SITE_ORIGIN}/llms.txt`;
 
-  it('lists exactly the indexable routes', () => {
-    expect(locs().sort()).toEqual(indexableRoutes().map((route) => route.canonical).sort());
+  it('lists every indexable route and the public llms.txt file', () => {
+    const expected = [...indexableRoutes().map((route) => route.canonical), llmsUrl];
+    expect(locs().sort()).toEqual(expected.sort());
   });
 
-  it('lists only URLs that answer with a real prerendered file', () => {
+  it('lists only URLs that answer with a real public file', () => {
     for (const loc of locs()) {
       const urlPath = loc.slice(SITE_ORIGIN.length) || '/';
       expect(resolveDist(urlPath), loc).not.toBeNull();
+      if (loc === llmsUrl) {
+        const text = read(urlPath);
+        expect(text).toContain('### Financial FAQ');
+        expect(text).toContain('unaudited and independently unverified');
+        expect(text).toContain('Net profit has not been publicly disclosed.');
+        expect(text).toContain('The company has not publicly disclosed a formal valuation.');
+        continue;
+      }
       expect(metaContent(read(urlPath), 'robots'), loc).toBe('index,follow');
     }
   });

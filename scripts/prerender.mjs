@@ -11,7 +11,8 @@
  *   4. writes the result to disk as a physical HTML file.
  *
  * It then writes the SPA fallback (`dist/404.html`) for the dynamic routes, and
- * `dist/sitemap.xml` from the routes that are indexable AND actually rendered.
+ * `dist/sitemap.xml` from the routes that are indexable AND actually rendered,
+ * plus the public plain-text `/llms.txt` resource.
  *
  * Why two files per route: GitHub Pages resolves `/about` from `about.html` and
  * `/about/` from `about/index.html`. Emitting both means the URL in the sitemap
@@ -114,13 +115,16 @@ function redirectDocument(route, head) {
 
 const SITEMAP_NS = 'http://www.sitemaps.org/schemas/sitemap/0.9';
 
-function sitemapXml(routes) {
-  const entries = routes
+function sitemapXml(routes, staticUrls = []) {
+  const routeEntries = routes
     .map(
       (route) =>
         `  <url>\n    <loc>${route.canonical}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>${route.priority.toFixed(1)}</priority>\n  </url>`,
     )
-    .join('\n');
+  const staticEntries = staticUrls.map(
+    (url) => `  <url>\n    <loc>${url}</loc>\n  </url>`,
+  );
+  const entries = [...routeEntries, ...staticEntries].join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="${SITEMAP_NS}">\n${entries}\n</urlset>\n`;
 }
 
@@ -187,8 +191,14 @@ async function main() {
     const sitemapRoutes = entry
       .indexableRoutes()
       .filter((route) => renderedPaths.has(route.canonicalPath));
-    await fs.writeFile(path.join(DIST, 'sitemap.xml'), sitemapXml(sitemapRoutes), 'utf8');
-    console.log(`  ✓ sitemap.xml (${sitemapRoutes.length} URLs)`);
+    const { SITE_ORIGIN } = await vite.ssrLoadModule('/src/seo/site.ts');
+    const staticSitemapUrls = [`${SITE_ORIGIN}/llms.txt`];
+    await fs.writeFile(
+      path.join(DIST, 'sitemap.xml'),
+      sitemapXml(sitemapRoutes, staticSitemapUrls),
+      'utf8',
+    );
+    console.log(`  ✓ sitemap.xml (${sitemapRoutes.length + staticSitemapUrls.length} URLs)`);
 
     // ---- CNAME: the custom domain must survive every build ----------------
     const cnamePath = path.join(DIST, 'CNAME');

@@ -122,6 +122,17 @@ describe('robots.txt — search and answer-engine access', () => {
       }
     }
   });
+
+  it('keeps llms.txt crawlable for Googlebot and OAI-SearchBot', () => {
+    for (const token of ['Googlebot', 'OAI-SearchBot']) {
+      const group = groupFor(parsed, token);
+      expect(group, `no group matches ${token}`).toBeDefined();
+      expect(grantsPublicAccess(group), `${token} is not granted public access`).toBe(true);
+      for (const disallowed of group?.disallow ?? []) {
+        expect('/llms.txt'.startsWith(disallowed), `${token} is disallowed from /llms.txt`).toBe(false);
+      }
+    }
+  });
 });
 
 describe('robots.txt — training access is a separate, deliberate choice', () => {
