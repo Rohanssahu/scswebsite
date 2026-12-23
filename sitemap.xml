@@ -101,6 +101,31 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://scssoftwares.com/software-outsourcing</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://scssoftwares.com/vendor-partnership</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://scssoftwares.com/hire-developers</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://scssoftwares.com/hire-react-native-developers</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://scssoftwares.com/case-studies</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://scssoftwares.com/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
