@@ -1,3 +1,5 @@
+import { CONTACT_EMAIL } from '../_shared/contact.ts';
+import { deliverNotification } from '../_shared/notify.ts';
 // =============================================================================
 // consultation-agent — server-to-server endpoint for the Buddy agent worker
 // while it runs an AI consultation meeting.
@@ -358,6 +360,19 @@ Deno.serve(async (req) => {
           return clientError(500, 'storage_failed', 'Could not finalize the consultation.');
         }
         const result = data as Record<string, unknown>;
+        const { error: ledgerError } = await supabase.from('lead_notifications').insert({
+          lead_id: result.lead_id, recipient: 'admin', email_to: CONTACT_EMAIL, status: 'pending',
+        });
+        if (ledgerError) console.error('consultation-agent: notification ledger insert failed', result.reference_code);
+        const notification = await deliverNotification({
+          replyTo: payload.lead.email,
+          subject: `[Project Lead] AI consultation ${result.reference_code}`,
+          text: `Name: ${payload.lead.name}\nEmail: ${payload.lead.email}\nReference: ${result.reference_code}\nRequirements: ${d.requirementSummary}\nThe proposal and enquiry are stored in the admin dashboard.`,
+        }, { apiKey: Deno.env.get('RESEND_API_KEY'), from: Deno.env.get('EMAIL_FROM_ADDRESS') ?? 'SCS Softwares <onboarding@resend.dev>' });
+        const { error: notificationError } = await supabase.from('lead_notifications').update({ ...notification, attempts: 1 })
+          .eq('lead_id', result.lead_id).eq('recipient', 'admin');
+        if (notificationError || notification.status === 'failed') console.error('consultation-agent: saved lead requires email follow-up', result.reference_code, notification.last_error);
+
         await supabase.from('consultation_events').insert({
           meeting_id: d.meetingId,
           event_type: 'finalized',

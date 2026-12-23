@@ -1,7 +1,9 @@
-# Case Studies — Owner Evidence Required
+# Additional Case Studies — Owner Evidence Required
 
-**Status: no case studies are published, and none can be written from anything
-currently in this repository.**
+**Status: Mr Bike Doctor is already published at `/products/mr-bike-doctor` from
+public client project materials. The evidence-gated `CaseStudy` drafts below
+are additional projects and cannot be published until their listed evidence is
+supplied.**
 
 The content model exists (`src/content/caseStudies/types.ts`), two drafts exist
 (`src/content/caseStudies/drafts.ts`), and a build gate
@@ -12,9 +14,10 @@ published until the evidence below arrives.
 
 ## Why there is a gate rather than a page
 
-Every fact that turns a project description into a case study — a client, a
-result, a date, a screenshot, a live URL — has to come from the owner, with the
-client's permission. None of it is in the codebase.
+Every fact that turns an additional project description into a case study — a
+client, a result, a date, a screenshot or a live URL — has to come from the
+owner, with the client's permission. The Mr Bike Doctor page is a separate
+existing project reference and publishes no client-confirmed outcome metrics.
 
 That gap is normally filled dishonestly. "A leading UK fintech saw a 40% uplift
 in conversions" is easy to write, reads well, and nobody checks. It is also
@@ -36,11 +39,13 @@ So the drafts are **structurally** unpublishable rather than merely marked
 This is a stronger guarantee than a `noindex` page, which still ships, is still
 fetched, and still depends on a crawler honouring a directive.
 
-## A case-studies hub will not be created until there are two complete studies
+## Structured draft model and the public hub
 
-`CASE_STUDY_HUB_THRESHOLD = 2`. A hub listing one study is a worse page than the
-study itself; a hub listing none is an empty section crawled as thin content —
-exactly what `/BlogPage` was before it was replaced.
+The `/case-studies` index lists the existing public Mr Bike Doctor project.
+`CASE_STUDY_HUB_THRESHOLD = 2` applies to the separate evidence-gated list of
+additional structured studies; draft entries cannot flow into that list. The
+public hub itself remains useful because it links to the existing project,
+screenshots, client website and similar-project enquiry path.
 
 ---
 

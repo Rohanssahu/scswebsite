@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from '../../supabase/functions/_shared/contact';
 // i18next setup — the single source of translation state for the website and
 // Buddy. Bundled JSON resources only; no online translation API is called.
 //
@@ -77,7 +78,7 @@ i18n.use(initReactI18next).init({
   },
   lng: initialLanguage,
   fallbackLng: 'en', // unsupported / missing strings safely fall back to English
-  interpolation: { escapeValue: false },
+  interpolation: { escapeValue: false, defaultVariables: { contactEmail: CONTACT_EMAIL } },
   returnEmptyString: false,
 });
 

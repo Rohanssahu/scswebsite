@@ -1,0 +1,10 @@
+{
+  "service_id": "service_fz97kyb",
+  "template_id": "template_shbutfo",
+  "to_email": "ScsSoftwaressales@gmail.com",
+  "reply_to": "{{reply_to}}",
+  "subject": "{{subject}}",
+  "body_text": "Name: {{name}}\nEmail: {{email}}\nCompany: {{company}}\nService: {{service}}\n\n{{message}}",
+  "cc": "",
+  "bcc": ""
+}

@@ -21,6 +21,7 @@ import {
   ArrowRight,
   CheckCircle,
   Sparkles,
+  Handshake,
   Globe2,
   MapPin,
   ClipboardList,
@@ -41,7 +42,6 @@ import {
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import Reveal from '../components/Reveal';
-import VisualPlaceholder from '../components/VisualPlaceholder';
 import MrBikeDoctorFeatured from '@/components/projects/MrBikeDoctorFeatured';
 import { AI_SERVICE_NAV, CORE_SERVICE_NAV, OTHER_SERVICE_NAV, SERVICES_HUB } from '@/data/serviceNav';
 import { LOCATION_NAV, LOCATIONS_HUB } from '@/data/locationNav';
@@ -49,6 +49,7 @@ import { homeInternationalSection } from '@/content/locations';
 import { homeFounderLink } from '@/content/founder';
 import { FOUNDING_YEAR } from '@/seo/site';
 import { LIVE_ASSISTANCE_ENABLED } from '@/config/publicExperience';
+import { trackConversion } from '@/utils/conversionAnalytics';
 
 const DEMO_TEAM = [
   { slug: 'requirement-analyst', rate: 5 },
@@ -103,38 +104,6 @@ const OTHER_SERVICES = OTHER_SERVICE_NAV.map((service) => ({
   path: service.path,
 }));
 
-// Category tiles instead of the stock photos that used to be hotlinked from
-// Unsplash and another company's blog CDN — none of them showed our work.
-const PORTFOLIO: {
-  titleKey: string;
-  categoryKey: string;
-  icon: React.ElementType;
-  gradient: string;
-  descKey: string;
-}[] = [
-  {
-    titleKey: 'home.portfolio.p1Title',
-    categoryKey: 'services.names.web-development',
-    icon: Code,
-    gradient: 'from-pink-500 to-purple-600',
-    descKey: 'home.portfolio.p1Desc',
-  },
-  {
-    titleKey: 'home.portfolio.p2Title',
-    categoryKey: 'services.names.mobile-apps',
-    icon: Smartphone,
-    gradient: 'from-orange-400 to-pink-500',
-    descKey: 'home.portfolio.p2Desc',
-  },
-  {
-    titleKey: 'home.portfolio.p3Title',
-    categoryKey: 'services.names.web-development',
-    icon: Gauge,
-    gradient: 'from-purple-500 to-pink-500',
-    descKey: 'home.portfolio.p3Desc',
-  },
-];
-
 const primaryBtn =
   'inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-pink-400/40 transition-transform hover:scale-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-400';
 const secondaryBtn =
@@ -179,15 +148,16 @@ const Index = () => {
             </p>
           </Reveal>
           <Reveal delay={0.3}>
-            <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Link to="/contact" className={primaryBtn}>
-                <Sparkles className="h-4 w-4" aria-hidden="true" /> {t('common.analyzeMyProject')}
+            <div className="mx-auto mt-9 grid w-full max-w-5xl gap-3 sm:grid-cols-3">
+              <Link to="/contact?intent=quote" onClick={() => trackConversion('quote_cta_clicked')} className={`${primaryBtn} w-full`}>
+                <Sparkles className="h-4 w-4" aria-hidden="true" /> {t('home.consultationCta')}
               </Link>
-              <Link to="/products" className={secondaryBtn}>
-                <ClipboardList className="h-4 w-4" aria-hidden="true" /> {t('nav.products')}
+              <Link to="/hire-developers" className={`${secondaryBtn} w-full`}>
+                <Users className="h-4 w-4" aria-hidden="true" /> {t('home.hireCta')}
               </Link>
-              {/* Visitors who would rather talk it through start here — instantly */}
-              {/* Live meeting entry paused. */}
+              <Link to="/vendor-partnership" className={`${secondaryBtn} w-full`}>
+                <Handshake className="h-4 w-4" aria-hidden="true" /> {t('home.vendorCta')}
+              </Link>
             </div>
           </Reveal>
           <Reveal delay={0.4}>
@@ -555,26 +525,32 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ===== Portfolio ===== */}
+      {/* ===== Public project proof ===== */}
       <MrBikeDoctorFeatured />
-      <section data-guide-id="home-portfolio" className="py-20">
+      <section data-guide-id="home-delivery" className="border-y border-gray-200 bg-white py-20">
         <div className="container mx-auto px-4">
-          <SectionHeading eyebrow={t('home.portfolio.eyebrow')} title={t('home.portfolio.title')} />
-          <div className="grid gap-6 md:grid-cols-3">
-            {PORTFOLIO.map((item, i) => (
-              <Reveal key={item.titleKey} delay={i * 0.08}>
-                <article className="group h-full overflow-hidden rounded-2xl border border-gray-200 bg-white">
-                  <VisualPlaceholder icon={item.icon} gradient={item.gradient} />
-                  <div className="p-6">
-                    <span className="text-xs font-semibold uppercase tracking-wide text-pink-600">
-                      {t(item.categoryKey)}
-                    </span>
-                    <h3 className="mt-1 text-lg font-bold text-gray-900">{t(item.titleKey)}</h3>
-                    <p className="mt-2 text-sm text-gray-600">{t(item.descKey)}</p>
-                  </div>
+          <SectionHeading eyebrow="How we work" title="A delivery process shaped around your team." sub="Start with the business requirement, agree the delivery model, review working software and document ownership and handover." />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { icon: FileSearch, title: 'Understand the requirement', text: 'Review the product goal, users, current systems, integrations and constraints.' },
+              { icon: ClipboardList, title: 'Agree scope and model', text: 'Choose a fixed scope, hourly contract, dedicated developer, staff augmentation or partner arrangement.' },
+              { icon: Code, title: 'Build and review', text: 'Set responsibilities, communication and review points around the work your team needs.' },
+              { icon: ShieldCheck, title: 'Handover with context', text: 'Confirm source code, documentation, infrastructure access and the next support arrangement.' },
+            ].map((step, index) => (
+              <Reveal key={step.title} delay={index * 0.06}>
+                <article className="h-full rounded-2xl border border-gray-200 bg-gray-50 p-6">
+                  <step.icon className="h-6 w-6 text-pink-600" aria-hidden="true" />
+                  <h3 className="mt-4 font-semibold text-gray-900">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-gray-600">{step.text}</p>
                 </article>
               </Reveal>
             ))}
+          </div>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-sm font-semibold">
+            <Link to="/software-outsourcing" className="text-pink-700 hover:underline">Software outsourcing <ArrowRight className="inline h-4 w-4" aria-hidden="true" /></Link>
+            <Link to="/vendor-partnership" className="text-pink-700 hover:underline">Vendor partnerships <ArrowRight className="inline h-4 w-4" aria-hidden="true" /></Link>
+            <Link to="/hire-developers" className="text-pink-700 hover:underline">Dedicated developers <ArrowRight className="inline h-4 w-4" aria-hidden="true" /></Link>
+            <Link to="/case-studies" className="text-pink-700 hover:underline">All case studies <ArrowRight className="inline h-4 w-4" aria-hidden="true" /></Link>
           </div>
         </div>
       </section>
@@ -609,11 +585,11 @@ const Index = () => {
               {t('home.finalCta.sub')}
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Link to="/contact" className={primaryBtn}>
-                <Sparkles className="h-4 w-4" aria-hidden="true" /> {t('common.analyzeMyProject')}
+              <Link to="/contact?intent=quote" className={primaryBtn}>
+                <Sparkles className="h-4 w-4" aria-hidden="true" /> {t('home.consultationCta')}
               </Link>
-              <Link to="/products" className={secondaryBtn}>
-                {t('nav.products')}
+              <Link to="/vendor-partnership" className={secondaryBtn}>
+                {t('home.vendorCta')}
               </Link>
             </div>
           </Reveal>

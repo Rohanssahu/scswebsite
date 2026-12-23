@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from '../../supabase/functions/_shared/contact';
 /**
  * Single source of truth for the production host, brand positioning and the
  * canonical-URL rules used by every other SEO module.
@@ -95,8 +96,8 @@ export const FOUNDER = {
 
 /** Public contact details, identical to the ones rendered in the footer. */
 export const CONTACT = {
-  email: 'scssofwares@gmail.com',
-  supportEmail: 'scssofwares@gmail.com',
+  email: CONTACT_EMAIL,
+  supportEmail: CONTACT_EMAIL,
   street: '9th Floor, Shekhar Central, Palasia Square',
   city: 'Indore',
   region: 'MP',

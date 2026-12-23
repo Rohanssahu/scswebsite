@@ -76,6 +76,34 @@ describe('buildContactRequest', () => {
     expect(req.lead.project_summary).toBe('A shop website with delivery tracking.');
     expect(req.context).toEqual(context);
   });
+
+  it('carries only the selected business engagement and safe campaign context', () => {
+    const req = buildContactRequest(
+      {
+        name: 'Jane Doe',
+        email: 'jane@example.com',
+        company: 'Example Studio',
+        country: 'United Kingdom',
+        service: 'White-label engineering capacity',
+        budgetRange: 'US$5,000–15,000',
+        message: 'Engagement type: White-label software development. Add capacity for a mobile release.',
+      },
+      'tok-123',
+      {
+        route: '/vendor-partnership',
+        language: 'en',
+        engagementType: 'White-label software development',
+        attribution: { landingPath: '/vendor-partnership', utmSource: 'google', utmCampaign: 'agency-partners' },
+      },
+    );
+    expect(req.context).toEqual({
+      route: '/vendor-partnership',
+      language: 'en',
+      engagementType: 'White-label software development',
+      attribution: { landingPath: '/vendor-partnership', utmSource: 'google', utmCampaign: 'agency-partners' },
+    });
+    expect(req.lead).not.toHaveProperty('metadata');
+  });
 });
 
 describe('honeypot mapping regression', () => {

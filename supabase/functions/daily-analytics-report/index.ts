@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from '../_shared/contact.ts';
 // =============================================================================
 // daily-analytics-report — consent-based GA4 daily digest sent to the owner.
 //
@@ -96,7 +97,7 @@ function reportText(summary: GaResponse, breakdown: GaResponse): string {
 
 async function sendDigest(text: string): Promise<void> {
   const apiKey = Deno.env.get('RESEND_API_KEY') ?? '';
-  const recipient = Deno.env.get('LEAD_ADMIN_EMAIL') ?? '';
+  const recipient = CONTACT_EMAIL;
   if (!apiKey || !recipient) throw new Error('Resend or lead recipient secret is missing');
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',

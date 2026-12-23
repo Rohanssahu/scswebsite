@@ -130,10 +130,13 @@
     "copyright": "© {{year}} Scs Softwares. All rights reserved. Built with passion and innovation."
   },
   "home": {
-    "heroBadge": "Software development, led by your requirements",
-    "heroTitle1": "Tell Us What You",
-    "heroTitle2": "Want to Build",
-    "heroSub": "Share your app, website or software requirements with SCS Softwares. Our team in Indore will review your project and help define the next step.",
+    "heroBadge": "Technology partner for product teams and businesses",
+    "heroTitle1": "Your Reliable Software Development &",
+    "heroTitle2": "Technology Partner",
+    "heroSub": "Build, scale, and accelerate your business with dedicated developers, custom software solutions, mobile applications, and AI technology services.",
+    "consultationCta": "Get a Free Project Consultation",
+    "hireCta": "Hire Developers",
+    "vendorCta": "Discuss Vendor Partnership",
     "stats": {
       "founded": "Founded in Indore, India",
       "services": "Service lines",
@@ -209,15 +212,15 @@
     },
     "why": {
       "eyebrow": "Why SCS Softwares",
-      "title": "Built to be the safest way to hire developers",
-      "estimateTitle": "Estimate before commitment",
-      "estimateText": "See team, cost and timeline before you spend a rupee.",
-      "ownTitle": "You own everything",
-      "ownText": "Source code, designs and infrastructure are yours from day one.",
-      "teamTitle": "Dedicated team",
-      "teamText": "A project manager plus named developers — not a rotating pool.",
-      "demosTitle": "Weekly demos",
-      "demosText": "Progress you can click every week, not status reports."
+      "title": "A clear way to work together",
+      "estimateTitle": "Written scope first",
+      "estimateText": "Discuss scope, assumptions, budget and timeline before a proposal.",
+      "ownTitle": "Plan ownership early",
+      "ownText": "Agree code, design, infrastructure access and handover expectations in the engagement.",
+      "teamTitle": "Project-fit team",
+      "teamText": "Discuss roles and responsibilities around the work you need done.",
+      "demosTitle": "Regular progress reviews",
+      "demosText": "Choose review points and working demos that fit the scope and engagement."
     },
     "servicesSection": {
       "eyebrow": "Services",
@@ -611,7 +614,7 @@
   "leadForm": {
     "consentLabel": "I agree that SCS Softwares stores this information to respond to my request.",
     "consentNote": "By submitting, you agree that SCS Softwares stores this information to respond to your request.",
-    "unavailable": "Online submissions are temporarily unavailable. Please reach us on WhatsApp or email scssofwares@gmail.com.",
+    "unavailable": "Online submissions are temporarily unavailable. Please reach us on WhatsApp or email {{contactEmail}}.",
     "turnstileRequired": "Please complete the human verification check before submitting.",
     "turnstileError": "Human verification could not load. Please refresh the page and try again.",
     "genericError": "Something went wrong while submitting. Please try again.",

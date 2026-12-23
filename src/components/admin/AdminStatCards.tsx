@@ -35,7 +35,7 @@ const TILES: Array<{
   {
     key: 'qualified_leads',
     label: 'Qualified / converted',
-    hint: 'Qualified, proposal sent or hired',
+    hint: 'Qualified, proposal sent or won',
     Icon: UserCheck,
     ring: 'from-orange-500 to-purple-600',
   },

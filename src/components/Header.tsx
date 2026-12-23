@@ -35,6 +35,10 @@ const navLinks = [
 // dropdown now — same pattern as Services — so the bar stays short. The list
 // is shared by the desktop menu and the mobile drawer so they cannot drift.
 const COMPANY_NAV = [
+  { key: 'Software outsourcing', path: '/software-outsourcing' },
+  { key: 'Vendor partnerships', path: '/vendor-partnership' },
+  { key: 'Hire developers', path: '/hire-developers' },
+  { key: 'Case studies', path: '/case-studies' },
   { key: 'nav.about', path: '/about' },
   { key: 'Rohan Sahu — Founder of SCS Softwares', path: '/founder/rohan-sahu' },
   { key: 'Industry solutions', path: '/industries' },
@@ -237,7 +241,7 @@ const Header = () => {
                         className={menuItemCls(item.path)}
                         onClick={() => setIsCompanyOpen(false)}
                       >
-                        {t(item.key)}
+                        {t(item.key, { defaultValue: item.key })}
                       </Link>
                     ))}
                   </div>

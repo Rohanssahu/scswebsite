@@ -77,7 +77,20 @@ export interface SubmitLeadRequest {
   lead: LeadDetails;
   requirement?: RequirementPayload;
   review?: ReviewPayload;
-  context?: { route?: string; language?: string };
+  context?: {
+    route?: string;
+    language?: string;
+    engagementType?: string;
+    attribution?: {
+      landingPath?: string;
+      referrerHost?: string;
+      utmSource?: string;
+      utmMedium?: string;
+      utmCampaign?: string;
+      utmContent?: string;
+      utmTerm?: string;
+    };
+  };
 }
 
 export interface SubmitLeadSuccess {

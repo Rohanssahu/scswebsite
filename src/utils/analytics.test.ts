@@ -133,7 +133,16 @@ describe('conversion and consultation events', () => {
     expect(CONVERSION_EVENTS).toContain('requirement_submitted');
     expect(CONVERSION_EVENTS).toContain('project_analysis_completed');
     expect(CONSULTATION_EVENTS).toContain('consultation_scheduled');
+    expect(CONSULTATION_EVENTS).toContain('consultation_booking');
     expect(CONSULTATION_EVENTS).toContain('consultation_completed');
+    for (const event of [
+      'generate_lead',
+      'quote_request',
+      'vendor_enquiry',
+      'hire_developer_enquiry',
+      'whatsapp_click',
+      'contact_form_submit',
+    ]) expect(CONVERSION_EVENTS).toContain(event);
   });
 
   it('drops an event name or a kind that is not on the allowlist', () => {

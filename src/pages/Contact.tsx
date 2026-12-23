@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Mail, MapPin, Send, Loader2, Sparkles, ArrowRight, Bot } from 'lucide-react';
-import emailjs from 'emailjs-com';
+import { sendEnquiryEmail } from '@/services/enquiryEmail';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import Reveal from '../components/Reveal';
@@ -11,6 +11,7 @@ import HoneypotField from '../components/forms/HoneypotField';
 import { validateContactForm, validatePhone } from '@/lib/leadValidation';
 import { buildContactRequest, submitLead, LeadSubmissionError } from '@/services/leadService';
 import { trackConversion } from '@/utils/conversionAnalytics';
+import { captureLeadAttribution } from '@/utils/leadAttribution';
 import { isLeadCaptureReady } from '@/services/supabaseClient';
 import { CONTACT } from '@/seo/site';
 import { LIVE_ASSISTANCE_ENABLED } from '@/config/publicExperience';
@@ -21,6 +22,13 @@ const primaryBtn =
 const inputClass =
   'w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 transition-colors focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-200';
 const labelClass = 'mb-2 block text-sm font-medium text-gray-700';
+
+function trackContactSuccess(isQuote: boolean) {
+  trackConversion('contact_form_submit');
+  trackConversion('generate_lead');
+  trackConversion('contact_submitted');
+  if (isQuote) trackConversion('quote_request');
+}
 
 const Contact = () => {
   const { t, i18n } = useTranslation();
@@ -101,13 +109,17 @@ const Contact = () => {
         const request = buildContactRequest(
           { ...formData, name, email, message },
           turnstileToken,
-          { route: '/contact', language: i18n.language },
+          {
+            route: '/contact',
+            language: i18n.language,
+            attribution: captureLeadAttribution(window.location.pathname) ?? undefined,
+          },
           honeypot,
         );
         const result = await submitLead(request);
         // The Edge Function stores the lead and sends the owner alert through
         // Resend. Do not also send EmailJS here or the owner gets duplicates.
-        trackConversion('contact_submitted');
+        trackContactSuccess(new URLSearchParams(window.location.search).get('intent') === 'quote');
         setDialog({
           open: true,
           type: 'success',
@@ -137,8 +149,8 @@ const Contact = () => {
     // Legacy path (Supabase not configured): EmailJS only, as before.
     setLoading(true);
     try {
-      await emailjs.send('service_fz97kyb', 'template_shbutfo', { ...formData, message: `${message}\n\nPhone / WhatsApp: ${formData.phone || 'Not supplied'}\nBusiness location: ${formData.country || 'Not supplied'}\nBudget: ${formData.budgetRange || 'Not supplied'}\nTimeline: ${formData.timeline || 'Not supplied'}` }, 'np--atCig3crdyD1t');
-      trackConversion('contact_submitted');
+      await sendEnquiryEmail({ ...formData, message: `${message}\n\nPhone / WhatsApp: ${formData.phone || 'Not supplied'}\nBusiness location: ${formData.country || 'Not supplied'}\nBudget: ${formData.budgetRange || 'Not supplied'}\nTimeline: ${formData.timeline || 'Not supplied'}` }, new URLSearchParams(window.location.search).get('source') || window.location.pathname + window.location.search);
+      trackContactSuccess(new URLSearchParams(window.location.search).get('intent') === 'quote');
       setDialog({ open: true, type: 'success', message: t('contact.successMessage', { name }), reference: '', note: '' });
       setFormData(emptyForm);
     } catch {
@@ -347,7 +359,7 @@ const Contact = () => {
                     </div>
                     <div>
                       <h3 className="font-semibold text-gray-900">{t('contact.emailLabel')}</h3>
-                      <a className="mt-1 block text-sm text-gray-600 hover:text-pink-600" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+                      <a className="mt-1 block break-words text-sm text-gray-600 hover:text-pink-600" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
                       <p className="mt-1 text-xs text-gray-500">{t('contact.emailNote')}</p>
                     </div>
                   </div>

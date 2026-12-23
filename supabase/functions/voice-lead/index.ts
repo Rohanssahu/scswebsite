@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from '../_shared/contact.ts';
 // =============================================================================
 // voice-lead — server-to-server endpoint for the Buddy agent worker.
 //
@@ -16,7 +17,7 @@
 // Secrets (Supabase Edge Function secrets):
 //   VOICE_AGENT_SECRET   shared secret the agent worker must present
 //   RESEND_API_KEY       Resend API key
-//   LEAD_ADMIN_EMAIL     internal notification recipient
+//   Notification recipient is fixed in ../_shared/contact.ts
 //   EMAIL_FROM_ADDRESS   verified sender, e.g. "SCS Softwares <hello@scssoftwares.com>"
 //   PUBLIC_SITE_URL      e.g. https://scssoftwares.com
 //   SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY are injected by the platform.
@@ -113,6 +114,7 @@ async function recordNotification(
       attempts,
       last_error: result.ok ? null : (result.error ?? 'unknown').slice(0, 300),
       provider_id: result.id ?? null,
+      ...(recipient === 'admin' ? { email_to: CONTACT_EMAIL } : {}),
     })
     .eq('lead_id', leadId)
     .eq('recipient', recipient);
@@ -122,13 +124,9 @@ async function recordNotification(
 async function sendLeadEmails(input: NotificationInput, leadId: string): Promise<{ client: boolean; admin: boolean }> {
   const clientResult = await sendViaResend(buildClientEmail(input));
   await recordNotification(leadId, 'client', clientResult);
-  let adminOk = false;
-  if (input.adminEmail) {
-    const adminResult = await sendViaResend(buildAdminEmail(input));
-    await recordNotification(leadId, 'admin', adminResult);
-    adminOk = adminResult.ok;
-  }
-  return { client: clientResult.ok, admin: adminOk };
+  const adminResult = await sendViaResend(buildAdminEmail(input));
+  await recordNotification(leadId, 'admin', adminResult);
+  return { client: clientResult.ok, admin: adminResult.ok };
 }
 
 // --- actions ----------------------------------------------------------------------
@@ -138,7 +136,7 @@ async function handleSubmitLead(body: unknown): Promise<Response> {
   if (!validated.ok) return clientError(422, validated.error, validated.message);
   const s = validated.data;
 
-  const adminEmail = Deno.env.get('LEAD_ADMIN_EMAIL') ?? '';
+  const adminEmail = CONTACT_EMAIL;
   const { data, error } = await supabase.rpc('submit_voice_lead_tx', {
     payload: {
       session_id: s.session_id,
@@ -196,7 +194,6 @@ async function handleSubmitLead(body: unknown): Promise<Response> {
       submission: s,
       referenceCode,
       fromAddress: Deno.env.get('EMAIL_FROM_ADDRESS') ?? 'SCS Softwares <onboarding@resend.dev>',
-      adminEmail,
       siteUrl: (Deno.env.get('PUBLIC_SITE_URL') ?? 'https://scssoftwares.com').replace(/\/+$/, ''),
     },
     leadId,
@@ -288,12 +285,11 @@ async function handleRetryNotifications(body: unknown): Promise<Response> {
     return clientError(404, 'not_found', 'No notifications recorded for this lead.');
   }
 
-  const adminEmail = Deno.env.get('LEAD_ADMIN_EMAIL') ?? '';
+  const adminEmail = CONTACT_EMAIL;
   const input: NotificationInput = {
     submission: s,
     referenceCode: lead.reference_code as string,
     fromAddress: Deno.env.get('EMAIL_FROM_ADDRESS') ?? 'SCS Softwares <onboarding@resend.dev>',
-    adminEmail,
     siteUrl: (Deno.env.get('PUBLIC_SITE_URL') ?? 'https://scssoftwares.com').replace(/\/+$/, ''),
   };
 

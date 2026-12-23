@@ -201,6 +201,82 @@ describe('validateSubmission — lead fields', () => {
   });
 });
 
+describe('validateSubmission — business enquiries', () => {
+  const vendorLead = {
+    name: 'Jane Doe',
+    email: 'jane@example.com',
+    company: 'Example Studio',
+    country: 'United Kingdom',
+    service: 'White-label engineering capacity',
+    budget_range: 'US$5,000–15,000',
+    project_summary: 'Engagement type: White-label software development\nProject description: Add capacity for a mobile app release.',
+  };
+
+  it('requires the business qualification fields and stores allowlisted engagement attribution', () => {
+    const result = validateSubmission(base({
+      lead: vendorLead,
+      context: {
+        route: '/vendor-partnership/',
+        language: 'en',
+        engagementType: 'White-label software development',
+        attribution: {
+          landingPath: '/vendor-partnership',
+          referrerHost: 'www.google.com',
+          utmSource: 'google',
+          utmMedium: 'cpc',
+          utmCampaign: 'agency-partners-2026',
+          utmTerm: 'studio-partnership',
+        },
+      },
+    }));
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.data.lead.metadata).toEqual({
+        consent: true,
+        submitted_language: 'en',
+        engagement_type: 'White-label software development',
+        attribution: {
+          landing_path: '/vendor-partnership',
+          referrer_host: 'www.google.com',
+          utm_source: 'google',
+          utm_medium: 'cpc',
+          utm_campaign: 'agency-partners-2026',
+          utm_term: 'studio-partnership',
+        },
+      });
+      expect(result.data.lead.source).toBe('/vendor-partnership');
+    }
+  });
+
+  it('rejects a B2B enquiry that omits required qualification data or uses an unknown engagement type', () => {
+    const missingCompany = validateSubmission(base({
+      lead: { ...vendorLead, company: '' },
+      context: { route: '/vendor-partnership', language: 'en', engagementType: 'White-label software development' },
+    }));
+    expect(missingCompany).toMatchObject({ ok: false, error: 'invalid_request' });
+
+    const invalidType = validateSubmission(base({
+      lead: vendorLead,
+      context: { route: '/vendor-partnership', language: 'en', engagementType: 'Whatever the client sends' },
+    }));
+    expect(invalidType).toMatchObject({ ok: false, error: 'invalid_request' });
+  });
+
+  it('drops invalid campaign values rather than storing an email or phone-like UTM', () => {
+    const result = validateSubmission(base({
+      lead: vendorLead,
+      context: {
+        route: '/vendor-partnership',
+        language: 'en',
+        engagementType: 'White-label software development',
+        attribution: { landingPath: '/vendor-partnership?email=bad', utmSource: 'person@example.com', utmTerm: '9876543210' },
+      },
+    }));
+    expect(result.ok).toBe(true);
+    if (result.ok) expect(result.data.lead.metadata.attribution).toBeUndefined();
+  });
+});
+
 describe('validateSubmission — requirement & review', () => {
   const reqBase = () =>
     base({

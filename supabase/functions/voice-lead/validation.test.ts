@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from '../_shared/contact';
 import { describe, expect, it } from 'vitest';
 import { buildAdminEmail, buildClientEmail, type NotificationInput } from './emails';
 import {
@@ -362,7 +363,6 @@ function notificationInput(overrides: Partial<NotificationInput> = {}): Notifica
     submission: validated.data as ValidatedVoiceSubmission,
     referenceCode: 'SCS-ABC23456',
     fromAddress: 'SCS Softwares <hello@scssoftwares.com>',
-    adminEmail: 'leads@scssoftwares.com',
     siteUrl: 'https://scssoftwares.com',
     ...overrides,
   };
@@ -381,7 +381,8 @@ describe('email notification mapping and recipient restrictions', () => {
 
   it('admin email goes only to the configured admin address', () => {
     const email = buildAdminEmail(notificationInput());
-    expect(email.to).toEqual(['leads@scssoftwares.com']);
+    expect(email.to).toEqual([CONTACT_EMAIL]);
+    expect(email.reply_to).toBe('asha@example.com');
     expect(email.text).toContain('SCS-ABC23456');
     expect(email.text).toContain('+919876543210');
     expect(email.text).toContain('Risks:');
@@ -395,7 +396,7 @@ describe('email notification mapping and recipient restrictions', () => {
     if (!validated.ok) throw new Error('fixture invalid');
     const input = notificationInput({ submission: validated.data });
     expect(buildClientEmail(input).to).toEqual(['asha@example.com']);
-    expect(buildAdminEmail(input).to).toEqual(['leads@scssoftwares.com']);
+    expect(buildAdminEmail(input).to).toEqual([CONTACT_EMAIL]);
   });
 
   it('every payload has exactly one recipient', () => {

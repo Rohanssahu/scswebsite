@@ -44,7 +44,7 @@ const TermsAndConditions = () => {
 
         <h2 className="text-xl font-semibold">{t('legal.terms.contactTitle')}</h2>
         <p>
-          {t('legal.terms.contactText')} <a className="text-blue-600" href={`mailto:${CONTACT.supportEmail}`}>{CONTACT.supportEmail}</a>.
+          {t('legal.terms.contactText')} <a className="break-words text-blue-600" href={`mailto:${CONTACT.supportEmail}`}>{CONTACT.supportEmail}</a>.
         </p>
       </div>
     </div>

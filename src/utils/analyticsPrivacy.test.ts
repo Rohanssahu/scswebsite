@@ -90,6 +90,13 @@ describe('every reportable value comes from a closed list', () => {
     expect(CONVERSION_EVENTS).toContain('project_analysis_completed');
     expect(CONVERSION_EVENTS).toContain('human_review_requested');
     expect(CONVERSION_EVENTS).toContain('requirement_submitted');
+    expect(CONVERSION_EVENTS).toContain('generate_lead');
+    expect(CONVERSION_EVENTS).toContain('quote_request');
+    expect(CONVERSION_EVENTS).toContain('vendor_enquiry');
+    expect(CONVERSION_EVENTS).toContain('hire_developer_enquiry');
+    expect(CONVERSION_EVENTS).toContain('whatsapp_click');
+    expect(CONVERSION_EVENTS).toContain('contact_form_submit');
+    expect(CONSULTATION_EVENTS).toContain('consultation_booking');
     expect(CONSULTATION_EVENTS).toContain('consultation_schedule_started');
     expect(CONSULTATION_EVENTS).toContain('consultation_completed');
   });

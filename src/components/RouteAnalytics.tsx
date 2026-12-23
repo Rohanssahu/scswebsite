@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { initializeAnalytics, logPageView } from '@/utils/analytics';
 import { trackAcquisition } from '@/utils/acquisitionAnalytics';
+import { captureLeadAttribution } from '@/utils/leadAttribution';
 
 /**
  * One GA4 page view per real route navigation, and never more than one.
@@ -38,6 +39,7 @@ const RouteAnalytics = () => {
     lastReported.current = pathname;
     initializeAnalytics();
     logPageView(pathname);
+    captureLeadAttribution(pathname);
     // After the page view, so the session's first hit is still the page view.
     if (first) trackAcquisition(pathname);
   }, [pathname]);

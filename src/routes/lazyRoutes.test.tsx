@@ -48,7 +48,7 @@ const routerContentPaths = (): string[] =>
 
 const render = (path: string) =>
   renderToStaticMarkup(
-    <MemoryRouter>
+    <MemoryRouter initialEntries={[path]}>
       <ContentRoute route={path} />
     </MemoryRouter>,
   );
@@ -65,7 +65,7 @@ describe('split content routes', () => {
       [INSIGHTS_HUB_PATH, ...INSIGHT_META.map((insight) => insight.path)].sort(),
     );
     expect(Object.keys(CONTENT_ROUTES)).toHaveLength(
-      SERVICE_META.length + LOCATION_META.length + INSIGHT_META.length + 4 + COMPANY_ROUTES.length,
+      SERVICE_META.length + LOCATION_META.length + INSIGHT_META.length + 9 + COMPANY_ROUTES.length,
     );
   });
 
@@ -107,19 +107,40 @@ describe('prerender completeness', () => {
     // This is precisely what `scripts/prerender.mjs` does: preload, then render
     // synchronously. If this ever produced the fallback, every generated
     // /services and /locations HTML file would be an empty shell.
-    for (const path of ['/services/saas-development', '/locations/singapore', '/locations', '/services']) {
+    for (const path of [
+      '/services/saas-development',
+      '/locations/singapore',
+      '/locations',
+      '/services',
+      '/software-outsourcing',
+      '/vendor-partnership',
+      '/hire-developers',
+      '/hire-react-native-developers',
+    ]) {
       await preloadRoute(path);
       const html = render(path);
       expect(html, `${path} rendered the loading fallback`).not.toContain('data-route-fallback');
       expect(html.match(/<h1[\s>]/g) ?? [], `${path} has no H1`).toHaveLength(1);
       expect(html, `${path} has no main landmark`).toContain('id="main-content"');
       expect(html, `${path} has no breadcrumb`).toContain('aria-label="Breadcrumb"');
-      for (const cta of ['/project-analysis', '/contact']) {
+      const requiredCtas = path.startsWith('/services/') || path === '/services' || path.startsWith('/locations')
+        ? ['/project-analysis', '/contact']
+        : ['/contact'];
+      for (const cta of requiredCtas) {
         expect(html, `${path} has no link to ${cta}`).toContain(`href="${cta}"`);
       }
       const words = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().split(' ').length;
       expect(words, `${path} rendered only ${words} words`).toBeGreaterThan(400);
     }
+  });
+
+  it('renders the case-study index with one real client project', async () => {
+    await preloadRoute('/case-studies');
+    const html = render('/case-studies');
+    expect(html).toContain('Mr Bike Doctor');
+    expect(html).toContain('No client-confirmed metrics published');
+    expect(html).toContain('href="/products/mr-bike-doctor"');
+    expect(html.match(/<h1[\s>]/g) ?? []).toHaveLength(1);
   });
 
   it('renders the fallback when a route chunk has not arrived', () => {

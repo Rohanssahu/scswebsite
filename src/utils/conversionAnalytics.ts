@@ -1,11 +1,10 @@
 // =============================================================================
 // Site-wide conversion events — privacy-safe ONLY.
 //
-// Same discipline as `consultationAnalytics.ts`, applied to the three
-// conversions that happen outside a consultation: the contact form, the
-// requirement/human-review submission on the estimate, and a completed project
-// analysis. Consultation scheduling and completion already report themselves
-// through `trackConsultation`, so they are deliberately absent here.
+// Same discipline as `consultationAnalytics.ts`, applied to conversions outside
+// a consultation: contact, quote, vendor and developer enquiries, plus the
+// requirement / estimate flows. Consultation booking and completion use the
+// separate consultation allowlist.
 //
 // The signature is the whole safety argument: a caller can pass an event name
 // from a closed list and, at most, one enum-valued property. There is no
@@ -23,6 +22,11 @@ export const CONVERSION_EVENTS = [
   'requirement_submitted',
   'human_review_requested',
   'project_analysis_completed',
+  'generate_lead',
+  'quote_request',
+  'vendor_enquiry',
+  'hire_developer_enquiry',
+  'contact_form_submit',
 ] as const;
 
 export type ConversionEvent = (typeof CONVERSION_EVENTS)[number];

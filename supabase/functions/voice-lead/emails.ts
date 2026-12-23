@@ -1,9 +1,10 @@
+import { CONTACT_EMAIL, validatedReplyTo } from '../_shared/contact.ts';
 // =============================================================================
 // voice-lead — pure email builders (Resend payloads).
 //
 // Recipients are STRUCTURALLY restricted: the client email always comes from
 // the validated lead record and the admin email always comes from the
-// server-side LEAD_ADMIN_EMAIL configuration. There is no code path by which
+// shared public contact configuration. There is no code path by which
 // visitor speech, model output or request fields can choose a recipient.
 //
 // Dependency-free so vitest unit-tests the exact code the function runs.
@@ -15,6 +16,7 @@ export interface EmailPayload {
   from: string;
   to: [string]; // exactly one recipient per message, by construction
   subject: string;
+  reply_to: string;
   text: string;
 }
 
@@ -37,7 +39,6 @@ export interface NotificationInput {
   submission: ValidatedVoiceSubmission;
   referenceCode: string;
   fromAddress: string;
-  adminEmail: string;
   siteUrl: string;
 }
 
@@ -72,14 +73,15 @@ export function buildClientEmail(input: NotificationInput): EmailPayload {
   return {
     from: fromAddress,
     to: [submission.lead.email],
+    reply_to: CONTACT_EMAIL,
     subject: `SCS Softwares — your preliminary estimate (${referenceCode})`,
     text: lines.join('\n'),
   };
 }
 
-/** Internal notification. Recipient = configured LEAD_ADMIN_EMAIL only. */
+/** Internal notification. Recipient = the official contact inbox only. */
 export function buildAdminEmail(input: NotificationInput): EmailPayload {
-  const { submission, referenceCode, fromAddress, adminEmail, siteUrl } = input;
+  const { submission, referenceCode, fromAddress, siteUrl } = input;
   const e = submission.estimate;
   const lead = submission.lead;
   const lines = [
@@ -108,8 +110,9 @@ export function buildAdminEmail(input: NotificationInput): EmailPayload {
   ];
   return {
     from: fromAddress,
-    to: [adminEmail],
-    subject: `[Buddy lead] ${referenceCode} — ${esc(lead.name)}${lead.human_review_requested ? ' (review requested)' : ''}`,
+    to: [CONTACT_EMAIL],
+    reply_to: validatedReplyTo(lead.email),
+    subject: `[Project Lead] ${referenceCode} — ${esc(lead.name)}${lead.human_review_requested ? ' (review requested)' : ''}`,
     text: lines.join('\n'),
   };
 }

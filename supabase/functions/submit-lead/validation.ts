@@ -74,6 +74,48 @@ export const CONTACT_METHODS = ['email', 'phone', 'whatsapp'] as const;
 export const PROJECT_MODES = ['new', 'existing'] as const;
 export const RISK_LEVELS = ['Low', 'Medium', 'High'] as const;
 
+const BUSINESS_ENQUIRY_ROUTES = new Set([
+  '/software-outsourcing',
+  '/vendor-partnership',
+  '/hire-developers',
+  '/hire-react-native-developers',
+]);
+const BUSINESS_ENGAGEMENT_TYPES = new Set([
+  'Fixed-price project development',
+  'Hourly development contract',
+  'Monthly dedicated developer hiring',
+  'Long-term outsourcing partnership',
+  'White-label software development',
+  'Staff augmentation',
+  'Dedicated development team',
+  'Contract developer',
+]);
+
+function sanitizedAttribution(raw: unknown): Record<string, string> | undefined {
+  if (!isDict(raw)) return undefined;
+  const fields: Array<[string, string, number]> = [
+    ['landing_path', 'landingPath', 180],
+    ['referrer_host', 'referrerHost', 253],
+    ['utm_source', 'utmSource', 120],
+    ['utm_medium', 'utmMedium', 120],
+    ['utm_campaign', 'utmCampaign', 120],
+    ['utm_content', 'utmContent', 120],
+    ['utm_term', 'utmTerm', 120],
+  ];
+  const result: Record<string, string> = {};
+  for (const [storedKey, inputKey, max] of fields) {
+    const value = asTrimmed(raw[inputKey]);
+    if (!value || value.length > max) continue;
+    const valid = storedKey === 'landing_path'
+      ? /^\/[a-z\d/_-]*$/i.test(value)
+      : storedKey === 'referrer_host'
+        ? /^(?=.{1,253}$)[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?(?:\.[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?)*$/i.test(value)
+        : /^[a-z\d._-]+$/i.test(value) && !/@/.test(value) && value.replace(/\D/g, '').length < 7;
+    if (valid) result[storedKey] = value;
+  }
+  return Object.keys(result).length ? result : undefined;
+}
+
 // Origins allowed to call the function. Production origins are fixed;
 // localhost entries cover Vite dev (5173/8080) and vite preview (4173).
 // Extra origins (e.g. https://<user>.github.io) come from the
@@ -608,14 +650,30 @@ export function validateSubmission(body: unknown): ValidationResult {
   const context = isDict(body.context) ? body.context : {};
   const sourceRoute = optionalText(context.route, 'context.route', LIMITS.route.max);
   const contextLanguage = optionalText(context.language, 'context.language', LIMITS.language.max);
+  const normalizedSourceRoute = sourceRoute.value?.replace(/\/+$/, '') || sourceRoute.value;
+  const engagementType = optionalText(context.engagementType, 'context.engagementType', 80);
+  if (engagementType.error) return fail(engagementType.error.message);
+  if (normalizedSourceRoute && BUSINESS_ENQUIRY_ROUTES.has(normalizedSourceRoute)) {
+    if (!company.value || !country.value || !service.value || !budgetRange.value) {
+      return fail('Business enquiries require a company, country, service requirement and budget range.');
+    }
+    if (!engagementType.value || !BUSINESS_ENGAGEMENT_TYPES.has(engagementType.value)) {
+      return fail('Please choose a valid engagement type.');
+    }
+  }
   const metadata: Record<string, unknown> = {
     consent: true,
     submitted_language: contextLanguage.value ?? preferredLanguage.value ?? null,
   };
+  if (engagementType.value && BUSINESS_ENGAGEMENT_TYPES.has(engagementType.value)) {
+    metadata.engagement_type = engagementType.value;
+  }
+  const attribution = sanitizedAttribution(context.attribution);
+  if (attribution) metadata.attribution = attribution;
 
   const lead: ValidatedLead = {
     lead_type: action,
-    source: sourceRoute.value,
+    source: normalizedSourceRoute ?? null,
     name,
     email,
     phone,

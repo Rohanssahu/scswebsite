@@ -2,7 +2,8 @@ import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import emailjs from "emailjs-com";
+import { sendEnquiryEmail } from '@/services/enquiryEmail';
+import { validatedReplyTo } from '../../supabase/functions/_shared/contact';
 import { reportNetworkFailure } from "@/services/networkStatus";
 import TurnstileWidget, { TurnstileWidgetHandle } from '@/components/forms/TurnstileWidget';
 import HoneypotField from '@/components/forms/HoneypotField';
@@ -42,9 +43,11 @@ const ApplicationForm = () => {
   });
 const handleSubmit = async (e) => {
   e.preventDefault();
+  if (isSubmitting) return;
   setIsSubmitting(true);
 
   try {
+    validatedReplyTo(formData.email);
     let resume1Url = "";
   
 
@@ -77,9 +80,7 @@ const handleSubmit = async (e) => {
       ));
     } else {
       // Legacy fallback for environments that have not configured Supabase.
-      await emailjs.send(
-        "service_fz97kyb",
-        "template_shbutfo",
+      await sendEnquiryEmail(
         {
           name: formData.name,
           email: formData.email,
@@ -88,8 +89,9 @@ const handleSubmit = async (e) => {
           gender: formData.gender,
           cover_note: formData.cover_note,
           resume1: resume1Url,
+          message: `Job application: ${formData.position}\n${formData.cover_note}\nResume: ${resume1Url}\nPhone: ${formData.contact}`,
         },
-        "np--atCig3crdyD1t"
+        "/ApplicationForm"
       );
     }
 
@@ -142,7 +144,9 @@ const uploadFile = async (file) => {
   );
 
   const result = await res.json();
-  console.log("Cloudinary response:", result); // 🔥 debug
+  if (!res.ok || typeof result.secure_url !== "string") {
+    throw new Error("Resume upload failed. Please try again.");
+  }
 
   return result.secure_url;
 };

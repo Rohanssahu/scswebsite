@@ -17,6 +17,7 @@ import { logEvent } from '@/utils/analytics';
 export const CONSULTATION_EVENTS = [
   'consultation_schedule_started',
   'consultation_scheduled',
+  'consultation_booking',
   'consultation_lobby_opened',
   'consultation_joined',
   'agent_joined',

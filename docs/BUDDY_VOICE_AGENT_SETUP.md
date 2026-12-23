@@ -34,7 +34,7 @@ Secret placement (never violate):
 | `TURNSTILE_SECRET_KEY`, `ALLOWED_ORIGINS`, `RATE_LIMIT_SALT` | Supabase function secrets | browser |
 | `VOICE_AGENT_ENABLED`, `VOICE_RATE_LIMITS` | Supabase function secrets | browser |
 | `VOICE_AGENT_SECRET` | Supabase function secrets **and** agent worker env (same value) | browser |
-| `RESEND_API_KEY`, `LEAD_ADMIN_EMAIL`, `EMAIL_FROM_ADDRESS`, `PUBLIC_SITE_URL` | Supabase function secrets | browser |
+| `RESEND_API_KEY`, `EMAIL_FROM_ADDRESS`, `PUBLIC_SITE_URL` | Supabase function secrets | browser |
 | `GOOGLE_API_KEY` (LLM reasoning) | Agent worker env / LiveKit Cloud agent secrets **and** the `ai-estimate` Supabase function secret | browser |
 | `OPENAI_API_KEY` (optional — **speech-to-text only**, if `BUDDY_STT_PROVIDER=openai`; see §1b) | Agent worker env / LiveKit Cloud agent secrets | browser / Supabase |
 | `ELEVENLABS_API_KEY` (+ voice id, model, limits) | Agent worker env / LiveKit Cloud agent secrets | browser / Supabase |
@@ -156,7 +156,7 @@ supabase secrets set BUDDY_AGENT_NAME="buddy-it-manager"
 # voice-lead (worker → Supabase)
 supabase secrets set VOICE_AGENT_SECRET="$(openssl rand -hex 32)"   # keep a copy for the worker
 supabase secrets set RESEND_API_KEY="re_..."
-supabase secrets set LEAD_ADMIN_EMAIL="leads@scssoftwares.com"
+# Recipient is fixed by supabase/functions/_shared/contact.ts
 supabase secrets set EMAIL_FROM_ADDRESS="SCS Softwares <hello@scssoftwares.com>"
 
 # ai-estimate (Project Analysis document extract/analyze — Gemini)

@@ -191,7 +191,9 @@ async function main() {
     const sitemapRoutes = entry
       .indexableRoutes()
       .filter((route) => renderedPaths.has(route.canonicalPath));
-    const { SITE_ORIGIN } = await vite.ssrLoadModule('/src/seo/site.ts');
+    const { SITE_ORIGIN, CONTACT } = await vite.ssrLoadModule('/src/seo/site.ts');
+    const llms = await fs.readFile(path.join(ROOT, 'public/llms.txt'), 'utf8');
+    await fs.writeFile(path.join(DIST, 'llms.txt'), llms.replace(/Public contact and all enquiries: .*/, `Public contact and all enquiries: ${CONTACT.email}`));
     const staticSitemapUrls = [`${SITE_ORIGIN}/llms.txt`];
     await fs.writeFile(
       path.join(DIST, 'sitemap.xml'),

@@ -30,8 +30,8 @@ const LEAD_STATUS_LABELS: Record<LeadStatus, string> = {
   contacted: 'Contacted',
   qualified: 'Qualified',
   proposal_sent: 'Proposal sent',
-  hired: 'Hired',
-  closed: 'Closed',
+  hired: 'Won',
+  closed: 'Lost',
   // Legacy values still present on rows written before the dashboard existed.
   in_review: 'In review',
   spam: 'Spam',

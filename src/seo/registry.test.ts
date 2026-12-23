@@ -157,6 +157,31 @@ describe('canonical discipline', () => {
     }
   });
 
+  it('keeps commercial landing pages focused and sends overlapping labels to one canonical page', () => {
+    const aliases: [string, string][] = [
+      ['/request-a-quote', '/contact'],
+      ['/staff-augmentation', '/hire-developers'],
+      ['/dedicated-development-team', '/hire-developers'],
+      ['/white-label-development', '/vendor-partnership'],
+      ['/startup-mvp-development', '/services/saas-development'],
+    ];
+    for (const [from, to] of aliases) {
+      expect(ROUTE_SEO[from].indexability, from).toBe('redirect');
+      expect(ROUTE_SEO[from].robots, from).toBe('noindex,follow');
+      expect(ROUTE_SEO[from].canonical, from).toBe(`${SITE_ORIGIN}${to}`);
+    }
+    for (const path of [
+      '/software-outsourcing',
+      '/vendor-partnership',
+      '/hire-developers',
+      '/hire-react-native-developers',
+      '/case-studies',
+    ]) {
+      expect(ROUTE_SEO[path].indexability, path).toBe('indexable');
+      expect(ROUTE_SEO[path].canonical, path).toBe(`${SITE_ORIGIN}${path}`);
+    }
+  });
+
   it('emits no canonical where a single document answers many URLs', () => {
     for (const pattern of ['*', '/ai-consultation/:meetingReference', '/admin', '/admin/login', '/admin/leads/:id']) {
       expect(ROUTE_SEO[pattern].canonical, pattern).toBeNull();
@@ -267,7 +292,10 @@ describe('sitemap route matching', () => {
         '/TermsAndConditions',
         '/about',
         '/careers',
+        '/case-studies',
         '/contact',
+        '/hire-developers',
+        '/hire-react-native-developers',
         '/insights',
         '/insights/ai-voice-agent-production-checklist',
         '/insights/how-to-estimate-an-ai-app-project',
@@ -290,6 +318,8 @@ describe('sitemap route matching', () => {
         '/services/software-modernization',
         '/services/ui-ux-design',
         '/services/web-application-development',
+        '/software-outsourcing',
+        '/vendor-partnership',
         '/locations',
         '/locations/united-states',
         '/locations/united-kingdom',
@@ -396,6 +426,11 @@ describe('structured data', () => {
         route.canonicalPath === '/locations' ||
         route.canonicalPath.startsWith('/locations/') ||
         route.canonicalPath === '/insights' ||
+        route.canonicalPath === '/case-studies' ||
+        route.canonicalPath === '/software-outsourcing' ||
+        route.canonicalPath === '/vendor-partnership' ||
+        route.canonicalPath === '/hire-developers' ||
+        route.canonicalPath === '/hire-react-native-developers' ||
         route.canonicalPath === '/products/mr-bike-doctor' ||
         route.canonicalPath.startsWith('/insights/');
       expect(hasBreadcrumb, route.routePattern).toBe(rendersTrail);

@@ -13,7 +13,7 @@ Job Application forms. Buddy voice leads already use the same settings.
 In Supabase Dashboard → Project Settings → Edge Function Secrets, set:
 
 ```bash
-LEAD_ADMIN_EMAIL="scssofwares@gmail.com"
+# Recipient is fixed by supabase/functions/_shared/contact.ts
 RESEND_API_KEY="re_..."
 EMAIL_FROM_ADDRESS="SCS Softwares <hello@scssoftwares.com>"
 ```
@@ -30,7 +30,7 @@ supabase functions deploy voice-lead --no-verify-jwt
 ```
 
 Submit one test contact form and one project estimate. Each stored submission
-should produce a `[SCS lead]` email at `scssofwares@gmail.com`.
+should produce a `[Project Lead]` email at `ScsSoftwaressales@gmail.com`.
 
 ## 2. Configure the daily visitor report
 

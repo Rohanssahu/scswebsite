@@ -2,10 +2,10 @@ import { fileURLToPath } from 'node:url';
 /**
  * The evidence gate.
  *
- * There are no published case studies. These tests exist so that stays true
- * until real evidence arrives, and so that the moment someone marks a draft as
- * published, the build tells them exactly what is still missing rather than
- * shipping a fabricated page.
+ * The evidence-gated CaseStudy drafts are not publishable without additional
+ * client evidence. Mr Bike Doctor has a separate public project page based on
+ * existing client materials; these tests keep unsupported draft claims out of
+ * that page and the build.
  *
  * The last test is the important one: it asserts that nothing anywhere in
  * `src/` imports the drafts module. A draft that reaches a component reaches a
@@ -92,10 +92,10 @@ describe('the case-studies hub', () => {
     expect(CASE_STUDY_HUB_THRESHOLD).toBe(2);
   });
 
-  it('has no route, so nothing can be crawled or indexed', () => {
-    for (const route of ALL_ROUTES) {
-      expect(route.canonicalPath.startsWith('/case-studies')).toBe(false);
-    }
+  it('uses the existing public Mr Bike Doctor project as its only listed reference', () => {
+    const hub = ALL_ROUTES.find((route) => route.canonicalPath === '/case-studies');
+    expect(hub?.indexability).toBe('indexable');
+    expect(ALL_ROUTES.filter((route) => route.canonicalPath.startsWith('/case-studies/'))).toEqual([]);
   });
 });
 

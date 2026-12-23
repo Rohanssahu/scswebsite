@@ -216,6 +216,7 @@ const ConsultationScheduler: React.FC<ConsultationSchedulerProps> = ({ leadingSt
         kind: isScheduled ? 'scheduled' : 'instant',
         hasAnalysis: Boolean(snapshot),
       });
+      trackConsultation('consultation_booking', { kind: isScheduled ? 'scheduled' : 'instant' });
       if (choice === 'human_followup') {
         // A human follow-up is a REQUEST attached to the AI consultation — it
         // is never presented as a confirmed employee meeting.

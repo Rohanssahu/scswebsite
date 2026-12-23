@@ -209,7 +209,7 @@ visible prerendered copy, `<head>` metadata, and JSON-LD.
 | Founding location | Indore, Madhya Pradesh, India | `/about`, `/locations` hub | — | `Organization.foundingLocation` (Place + PostalAddress, `addressCountry: IN`) | ✅ |
 | Address | `CONTACT` — 9th Floor, Shekhar Central, Palasia Square, Indore, MP 452001, IN | Footer + `/contact` | — | `Organization.address` | ✅ one company, one address |
 | Telephone | Not public | Not displayed | Not included | Not included | ✅ |
-| Email | `info@scssoftwares.com` | Footer + `/contact` | `/contact` description | `Organization.email`, `contactPoint` | ✅ |
+| Email | `ScsSoftwaressales@gmail.com` | Footer + `/contact` | `/contact` description | `Organization.email`, `contactPoint` | ✅ |
 | Logo | `/images/logo.png` (500×500) | Header + footer | — | `Organization.logo` (ImageObject) | ✅ |
 | Founder image | `/images/rohan-sahu-founder-scs-softwares.jpg` (768×768) | `/about` founder card | — | `Person.image` | ✅ |
 | Share image | `/images/og-cover.png` (1200×630) | — | `og:image`, `twitter:image` on all routes | `Organization.image` | ✅ real 1200×630 file, matches the declared `summary_large_image` card |

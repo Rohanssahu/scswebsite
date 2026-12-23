@@ -1,3 +1,4 @@
+import { deliverNotification } from '../_shared/notify.ts';
 // =============================================================================
 // consultation-meeting — browser-facing API for SCS AI Consultation Meetings.
 //
@@ -356,10 +357,19 @@ Deno.serve(async (req) => {
           return clientError(500, 'storage_failed', 'Could not create the consultation. Please try again.', origin);
         }
         const row = data as MeetingRow;
-        logEvent(row.id, 'meeting_created', {
+        const notification = await deliverNotification({
+          replyTo: validated.email,
+          subject: `[Consultation] Booking ${reference}`,
+          text: `Name: ${validated.name}\nEmail: ${validated.email}\nPhone: ${validated.phone}\nScheduled (UTC): ${validated.scheduledAtUtc}\nTimezone: ${validated.clientTimezone}\nReference: ${reference}\nThe booking is stored in consultation_meetings.`,
+        }, { apiKey: Deno.env.get('RESEND_API_KEY'), from: Deno.env.get('EMAIL_FROM_ADDRESS') ?? 'SCS Softwares <onboarding@resend.dev>' });
+        if (notification.status === 'failed') console.error('consultation-meeting: saved booking requires email follow-up', reference, notification.last_error);
+
+        const { error: eventError } = await supabase.from('consultation_events').insert({ meeting_id: row.id, event_type: 'meeting_created', data: {
+          notification,
           kind: validated.meetingKind,
           has_analysis: Boolean(validated.analysisSnapshot),
-        });
+        } });
+        if (eventError) console.error('consultation-meeting: booking notification audit failed', reference);
         return json(200, { ok: true, accessToken, meeting: meetingView(row, null) }, origin);
       }
 

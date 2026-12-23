@@ -95,6 +95,8 @@ describe('safe column mapping', () => {
       'closed',
     ]);
     expect(leadStatusLabel('proposal_sent')).toBe('Proposal sent');
+    expect(leadStatusLabel('hired')).toBe('Won');
+    expect(leadStatusLabel('closed')).toBe('Lost');
     expect(leadStatusLabel('in_review')).toBe('In review');
     expect(leadStatusLabel('spam')).toBe('Spam');
   });

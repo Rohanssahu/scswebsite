@@ -6,12 +6,12 @@
  * Why this file exists before any case study does
  * ---------------------------------------------------------------------------
  *
- * There are no case studies on this site, and there is no honest way to write
- * one today: the repository contains no client name, no testimonial, no metric,
- * no app-store link and no deployment URL. Every one of those has to come from
- * the owner, with the client's permission.
+ * The public Mr Bike Doctor project page predates this model and is based on
+ * material the client publishes about its platform. This model gates additional
+ * structured case studies (currently drafts) where a project description,
+ * attribution, screenshots or outcomes need separate client approval.
  *
- * The pressure to fill that gap is real, and it is always resolved the same
+ * The pressure to fill evidence gaps is real, and it is often resolved the same
  * dishonest way — a plausible "leading UK fintech" who "saw a 40% uplift",
  * invented because it reads well and nobody checks. That page then gets cited
  * by an assistant, and the fabrication is laundered into an answer.

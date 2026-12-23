@@ -40,7 +40,7 @@ const PrivacyPolicy = () => {
 
         <h2 className="text-xl font-semibold">{t('legal.privacy.contactTitle')}</h2>
         <p>
-          {t('legal.privacy.contactText')} <a className="text-blue-600" href={`mailto:${CONTACT.supportEmail}`}>{CONTACT.supportEmail}</a>.
+          {t('legal.privacy.contactText')} <a className="break-words text-blue-600" href={`mailto:${CONTACT.supportEmail}`}>{CONTACT.supportEmail}</a>.
         </p>
       </div>
     </div>

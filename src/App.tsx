@@ -258,6 +258,16 @@ const RoutesComponent = () => {
       <Route path="/locations/turkey" element={<ContentRoute route="/locations/turkey" />} />
       <Route path="/products" element={<ProductShowcase />} />
       <Route path="/products/mr-bike-doctor" element={<ContentRoute route="/products/mr-bike-doctor" />} />
+      <Route path="/case-studies" element={<ContentRoute route="/case-studies" />} />
+      <Route path="/software-outsourcing" element={<ContentRoute route="/software-outsourcing" />} />
+      <Route path="/vendor-partnership" element={<ContentRoute route="/vendor-partnership" />} />
+      <Route path="/hire-developers" element={<ContentRoute route="/hire-developers" />} />
+      <Route path="/hire-react-native-developers" element={<ContentRoute route="/hire-react-native-developers" />} />
+      <Route path="/request-a-quote" element={<Navigate to="/contact?intent=quote" replace />} />
+      <Route path="/staff-augmentation" element={<Navigate to="/hire-developers" replace />} />
+      <Route path="/dedicated-development-team" element={<Navigate to="/hire-developers" replace />} />
+      <Route path="/white-label-development" element={<Navigate to="/vendor-partnership" replace />} />
+      <Route path="/startup-mvp-development" element={<Navigate to="/services/saas-development" replace />} />
       <Route path="/project-analysis" element={LIVE_ASSISTANCE_ENABLED ? <ProjectAnalysis /> : <Contact />} />
       <Route
         path="/project-analysis/result"

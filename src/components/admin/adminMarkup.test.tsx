@@ -335,7 +335,7 @@ describe('lead detail', () => {
 
   it('offers status and notes but never a delete action', () => {
     const html = routed(<LeadDetailView {...detailProps(detail())} />);
-    for (const status of ['New', 'Contacted', 'Qualified', 'Proposal sent', 'Hired', 'Closed']) {
+    for (const status of ['New', 'Contacted', 'Qualified', 'Proposal sent', 'Won', 'Lost']) {
       expect(html, status).toContain(`>${status}</option>`);
     }
     expect(html).toContain('Internal notes');

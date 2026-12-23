@@ -64,7 +64,7 @@ export interface ContactInput {
 export function buildContactRequest(
   input: ContactInput,
   turnstileToken: string,
-  context: { route: string; language: string },
+  context: SubmitLeadRequest['context'] & { route: string; language: string },
   honeypot = '',
 ): SubmitLeadRequest {
   return {

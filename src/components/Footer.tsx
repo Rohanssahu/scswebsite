@@ -13,6 +13,10 @@ import { LOCATION_NAV, LOCATIONS_HUB } from '@/data/locationNav';
 import { CONTACT } from '@/seo/site';
 
 const quickLinks = [
+  { key: 'Software outsourcing', path: '/software-outsourcing' },
+  { key: 'Vendor partnerships', path: '/vendor-partnership' },
+  { key: 'Hire developers', path: '/hire-developers' },
+  { key: 'Case studies', path: '/case-studies' },
   { key: 'nav.home', path: '/' },
   { key: 'nav.aboutUs', path: '/about' },
   { key: 'Rohan Sahu — Founder of SCS Softwares', path: '/founder/rohan-sahu' },
@@ -102,7 +106,7 @@ const Footer = () => {
               {quickLinks.map((link) => (
                 <li key={link.path}>
                   <Link to={link.path} className={footerLinkCls}>
-                    {t(link.key)}
+                    {t(link.key, { defaultValue: link.key })}
                   </Link>
                 </li>
               ))}
@@ -122,7 +126,7 @@ const Footer = () => {
                 <Mail className="h-4 w-4 shrink-0 text-pink-500" aria-hidden="true" />
                 <a
                   href={`mailto:${CONTACT.email}`}
-                  className="transition-colors hover:text-pink-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-400 rounded"
+                  className="min-w-0 break-words transition-colors hover:text-pink-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-400 rounded"
                 >
                   {CONTACT.email}
                 </a>
