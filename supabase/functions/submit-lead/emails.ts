@@ -19,6 +19,8 @@ function leadLabel(lead: ValidatedLead): string {
     project_requirement: 'Project estimate',
     human_review: 'Human review request',
   } as Record<string, string>)[lead.lead_type] ?? 'Website lead';
+}
+
 /** Recipient is fixed in shared public configuration, never supplied by a visitor. */
 export function buildAdminLeadEmail(
   lead: ValidatedLead,

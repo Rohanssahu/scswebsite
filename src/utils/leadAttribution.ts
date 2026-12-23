@@ -12,6 +12,8 @@ export interface LeadAttribution {
   utmCampaign?: string;
   utmContent?: string;
   utmTerm?: string;
+}
+
 const STORAGE_KEY = 'scs-lead-attribution-v1';
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const;
 
