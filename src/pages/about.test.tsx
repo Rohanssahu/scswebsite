@@ -64,18 +64,18 @@ describe('/about page structure', () => {
 });
 
 describe('founder identity as visible text', () => {
-  it('shows the visible H2 "Meet Rohan Sahu, Founder & CEO"', () => {
-    expect(founderSection.heading).toBe('Meet Rohan Sahu, Founder & CEO');
-    expect(text).toContain('Meet Rohan Sahu, Founder & CEO');
+  it('shows the visible H2 "Meet Rohan Sahu, Founder & Owner"', () => {
+    expect(founderSection.heading).toBe('Meet Rohan Sahu, Founder & Owner');
+    expect(text).toContain('Meet Rohan Sahu, Founder & Owner');
   });
 
   it('renders the name and designation as real HTML text, not only in the image', () => {
     // Strip every tag first: if the name survives, it was page text.
     expect(text).toContain('Rohan Sahu');
-    expect(text).toContain('Founder & CEO');
+    expect(text).toContain('Founder & Owner');
     // And specifically as their own text nodes in the founder card.
     expect(html).toContain('>Rohan Sahu</p>');
-    expect(html).toContain('>Founder &amp; CEO</p>');
+    expect(html).toContain('>Founder &amp; Owner</p>');
   });
 
   it('states the company origin: founded in Indore in 2022', () => {
@@ -200,10 +200,8 @@ describe('/about claims nothing the owner did not verify', () => {
     for (const credential of founderSection.credentials) expect(text).toContain(credential);
   });
 
-  it('shows no unsupported social profile for the founder', () => {
-    expect(FOUNDER.sameAs).toHaveLength(0);
-    // The footer's company LinkedIn page is the only one on the page, and it is
-    // the company's — the founder card links to no personal profile.
+  it('links the founder to a verified client-operated professional reference, not company social profiles', () => {
+    expect(FOUNDER.sameAs).toEqual(['https://www.mrbikedoctor.com/technology-partner']);
     const founderCard = html.slice(html.indexOf('id="founder"'), html.indexOf('Why SCS Softwares was founded'));
     for (const host of ['linkedin.com', 'twitter.com', 'x.com', 'github.com', 'instagram.com', 'facebook.com']) {
       expect(founderCard, host).not.toContain(host);

@@ -67,14 +67,14 @@ export const FOUNDING_LOCATION = {
  * been supplied, so none of it may be rendered or marked up. `imagePath` points
  * at the real photograph already shipped in `public/images`.
  *
- * `sameAs` is empty on purpose. The repository contains a company LinkedIn page
- * (see `SOCIAL_PROFILES`) but no personal profile for Rohan, and a company URL
- * is not a `sameAs` for a person. Add entries here only when a real, verified
- * personal profile URL is supplied.
+ * Mr Bike Doctor's client-operated technology-partner page is the one verified
+ * external professional reference currently available. It identifies this
+ * Rohan Sahu as SCS Softwares' founder and technical lead. Company social
+ * accounts are not personal profiles and are not included here.
  */
 export const FOUNDER = {
   name: 'Rohan Sahu',
-  jobTitle: 'Founder & CEO',
+  jobTitle: 'Founder & Owner',
   profilePath: '/founder/rohan-sahu',
   personIdFragment: 'person',
   /**
@@ -87,10 +87,10 @@ export const FOUNDER = {
   imagePath: '/images/rohan-sahu-founder-scs-softwares.jpg',
   imageWidth: 768,
   imageHeight: 768,
-  imageAlt: 'Rohan Sahu, founder of SCS Softwares',
+  imageAlt: 'Rohan Sahu, technology entrepreneur and founder of SCS Softwares in Indore',
   /** The `/about` anchor that carries the company founder story. */
   sectionId: 'founder',
-  sameAs: [] as readonly string[],
+  sameAs: ['https://www.mrbikedoctor.com/technology-partner'] as readonly string[],
 } as const;
 
 /** Public contact details, identical to the ones rendered in the footer. */

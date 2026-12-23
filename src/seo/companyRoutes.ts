@@ -1,6 +1,7 @@
 import { industries, industryCrumbs } from '@/content/industries';
 import { breadcrumbJsonLd, FOUNDER_ID, ORGANIZATION_ID, WEBSITE_ID, personJsonLd } from './jsonld';
 import { FOUNDER, canonicalUrl } from './site';
+import { COMPANY_FINANCIAL_FAQ } from '@/content/financialDisclosure';
 
 const page = (path: string, name: string, description: string) => ({
   '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${canonicalUrl(path)}#webpage`,
@@ -10,17 +11,28 @@ const page = (path: string, name: string, description: string) => ({
 export const COMPANY_ROUTES = [
   {
     path: '/company/financial-overview',
-    title: 'SCS Softwares Revenue, Turnover & Company Financial Overview',
-    description: "Explore SCS Softwares' founder-provided revenue estimates, projected annual turnover, business growth and company financial overview. Founded by Rohan Sahu in Indore, India.",
+    title: 'SCS Softwares Investor Relations, Revenue & Valuation',
+    description: 'SCS Softwares Indore revenue and annual turnover estimates, FY 2026–27 projection, indicative company valuation, net worth disclosure and financial FAQs.',
     jsonLd: [
       {
         ...page(
           '/company/financial-overview',
-          'SCS Softwares financial overview',
-          "Founder-provided revenue estimates and projections for SCS Softwares, the company founded by Rohan Sahu in Indore, India.",
+          'SCS Softwares financial overview and investor information',
+          'Company-reported annual revenue estimates, a FY 2026–27 revenue projection and a qualified indicative valuation for the Indore-based software development and IT services company established in 2022.',
         ),
         mainEntity: { '@id': ORGANIZATION_ID },
         about: { '@id': FOUNDER_ID },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        '@id': `${canonicalUrl('/company/financial-overview')}#financial-faq`,
+        url: canonicalUrl('/company/financial-overview'),
+        mainEntity: COMPANY_FINANCIAL_FAQ.map(({ question, answer }) => ({
+          '@type': 'Question',
+          name: question,
+          acceptedAnswer: { '@type': 'Answer', text: answer },
+        })),
       },
       breadcrumbJsonLd([
         { name: 'Home', path: '/' },
@@ -31,16 +43,16 @@ export const COMPANY_ROUTES = [
   },
   {
     path: FOUNDER.profilePath,
-    title: 'Rohan Sahu – Founder of SCS Softwares | Software Developer & Entrepreneur',
-    description: 'Meet Rohan Sahu, founder of SCS Softwares, an Indore-based software development company specializing in mobile applications, websites, custom software and digital technology solutions.',
+    title: 'Rohan Sahu – Founder of SCS Softwares | Indore',
+    description: 'Meet Rohan Sahu, founder of SCS Softwares and technology entrepreneur from Indore, Madhya Pradesh, specializing in software development, mobile applications and AI solutions.',
     imagePath: FOUNDER.imagePath,
     imageAlt: FOUNDER.imageAlt,
-    ogType: 'profile',
+    ogType: 'profile' as const,
     profile: { firstName: 'Rohan', lastName: 'Sahu' },
     twitterCreator: null,
     jsonLd: [
       {
-        ...page(FOUNDER.profilePath, FOUNDER.name, 'Founder, software developer, entrepreneur and technical lead at SCS Softwares in Indore, India.'),
+        ...page(FOUNDER.profilePath, FOUNDER.name, 'Founder and owner of SCS Softwares, software developer and technology entrepreneur based in Indore, Madhya Pradesh, India.'),
         '@type': ['ProfilePage', 'WebPage'],
         mainEntity: { '@id': FOUNDER_ID },
       },

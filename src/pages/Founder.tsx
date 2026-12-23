@@ -13,8 +13,8 @@ export default function Founder() {
   return (
     <CompanyLayout
       eyebrow="Founder / SCS Softwares"
-      title={FOUNDER.name}
-      intro="Founder of SCS Softwares. Software developer, entrepreneur and technical lead based in Indore, Madhya Pradesh, India."
+      title="Rohan Sahu – Technology Entrepreneur in Indore"
+      intro="Founder and owner of SCS Softwares, software developer and technology entrepreneur based in Indore, Madhya Pradesh, India, with a documented technical role for Mr Bike Doctor."
       crumbs={crumbs}
     >
       <section id={FOUNDER.personIdFragment} className="company-section" aria-labelledby="founder-intro-heading">
@@ -30,9 +30,9 @@ export default function Founder() {
           />
           <div>
             <p className="company-eyebrow">Based in {FOUNDING_LOCATION.label}</p>
-            <h2 id="founder-intro-heading">Software developer, entrepreneur and technical lead.</h2>
+            <h2 id="founder-intro-heading">Founder and owner. Technology entrepreneur and software developer.</h2>
             <p>
-              Rohan Sahu founded SCS Softwares in {FOUNDING_YEAR} in {FOUNDING_LOCATION.label}. He works
+              Rohan Sahu founded and owns SCS Softwares, established in {FOUNDING_YEAR} in {FOUNDING_LOCATION.label}. He works
               across mobile application development, full-stack software, software architecture and
               business and technology consulting.
             </p>
@@ -42,15 +42,21 @@ export default function Founder() {
               translate business requirements into an implementation plan and leads development,
               deployment, maintenance and product improvements.
             </p>
+            <p>
+              His work at SCS Softwares spans software development, mobile applications and AI solutions,
+              with delivery based in Indore and projects supported for clients in India and overseas.
+            </p>
             <div className="company-actions">
               <Link to="/contact" className={companySecondary}>Discuss a project ↗</Link>
               <Link to="/about" className="text-sm font-semibold">Read the SCS Softwares company story ↗</Link>
-              <Link to="/company/financial-overview" className="text-sm font-semibold">Company financial overview ↗</Link>
+              <Link to="/company/financial-overview" className="text-sm font-semibold">Company revenue estimates and valuation ↗</Link>
+              <Link to="/locations/indore" className="text-sm font-semibold">SCS Softwares in Indore ↗</Link>
+              <Link to="/insights" className="text-sm font-semibold">Technical writing by Rohan Sahu ↗</Link>
             </div>
           </div>
         </div>
 
-        <dl className="company-wrap company-cards mt-10" aria-label="Verified professional experience">
+        <dl className="company-wrap company-cards mt-10" aria-label="Professional experience and company-reported portfolio">
           {founderSection.trackRecord.map((fact) => (
             <div className="company-card" key={fact.label}>
               <dt>{fact.label}</dt>
@@ -58,6 +64,12 @@ export default function Founder() {
             </div>
           ))}
         </dl>
+        <p className="company-wrap mt-6 text-sm text-gray-600">
+          SCS Softwares reports the founder’s experience and portfolio figures shown here. The client-operated{' '}
+          <a className="font-semibold underline underline-offset-4" href="https://www.mrbikedoctor.com/technology-partner" rel="noopener noreferrer" target="_blank">
+            Mr Bike Doctor technology-partner page
+          </a>{' '}independently confirms the project relationship and Rohan Sahu’s technical role.
+        </p>
       </section>
 
       <section className="company-section border-t border-gray-200" aria-labelledby="founder-expertise-heading">
@@ -93,6 +105,26 @@ export default function Founder() {
             </p>
             <Link to="/about#founder" className="font-semibold text-pink-700 underline underline-offset-4">
               Read why Rohan Sahu founded SCS Softwares ↗
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="company-section border-t border-gray-200" aria-labelledby="founder-financial-heading">
+        <div className="company-wrap company-two-col">
+          <div>
+            <p className="company-eyebrow">Public information</p>
+            <h2 id="founder-financial-heading">Personal financial information.</h2>
+          </div>
+          <div>
+            <p>
+              No documented assessment supports publishing an estimate of Rohan Sahu’s personal annual
+              income. His actual personal earnings and net worth have not been publicly disclosed or
+              independently verified. Company revenue and valuation are separate business figures and
+              do not establish his personal finances.
+            </p>
+            <Link to="/company/financial-overview" className="mt-4 inline-block font-semibold text-pink-700 underline underline-offset-4">
+              Read the company financial disclosures ↗
             </Link>
           </div>
         </div>

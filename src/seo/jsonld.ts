@@ -12,6 +12,7 @@
  */
 
 import { LOCATION_META } from '@/content/locations';
+import { mrBikeDoctor } from '@/content/mrBikeDoctor';
 import { SERVICE_META } from '@/content/services';
 import { founderExpertise } from '@/content/founder';
 import {
@@ -132,6 +133,7 @@ export function organizationJsonLd(): JsonLd {
     // A reference, not an inline node: the Person is defined once on the
     // dedicated founder profile, where the story and image are visible.
     founder: { '@id': FOUNDER_ID },
+    owner: { '@id': FOUNDER_ID },
     email: CONTACT.email,
     address: {
       '@type': 'PostalAddress',
@@ -175,10 +177,9 @@ export function webSiteJsonLd(): JsonLd {
  * homepage, and that node points back here through its `founder` property, so
  * the two are linked in both directions without either being duplicated.
  *
- * The field list is closed on purpose. `sameAs` is emitted only when
- * `FOUNDER.sameAs` holds a verified personal profile URL, which today it does
- * not — the company LinkedIn page in `SOCIAL_PROFILES` belongs to the
- * Organization, not to the person. Never add award, hasCredential, alumniOf,
+ * The field list is closed on purpose. `sameAs` contains the verified,
+ * client-operated professional reference page, not a company social account.
+ * Never add award, hasCredential, alumniOf,
  * birthDate, address, telephone or email to this node without owner-supplied
  * evidence for that specific field. `knowsAbout` comes only from the expertise
  * listed as visible text on the same founder profile.
@@ -190,10 +191,14 @@ export function personJsonLd(): JsonLd {
     '@id': FOUNDER_ID,
     name: FOUNDER.name,
     jobTitle: FOUNDER.jobTitle,
+    description: 'Founder and owner of SCS Softwares, software developer and technology entrepreneur based in Indore, Madhya Pradesh, India.',
     url: canonicalUrl(FOUNDER.profilePath),
     image: assetUrl(FOUNDER.imagePath),
     worksFor: { '@id': ORGANIZATION_ID },
+    owns: { '@id': ORGANIZATION_ID },
+    workLocation: { '@type': 'Place', name: FOUNDING_LOCATION.label },
     knowsAbout: founderExpertise.map(({ title }) => title),
+    subjectOf: { '@id': `${canonicalUrl(mrBikeDoctor.path)}#webpage` },
     ...(FOUNDER.sameAs.length > 0 ? { sameAs: [...FOUNDER.sameAs] } : {}),
   };
 }

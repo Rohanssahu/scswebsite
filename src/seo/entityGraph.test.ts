@@ -204,12 +204,12 @@ describe('nothing in the graph contradicts the one company', () => {
     }
   });
 
-  it('emits no FAQPage, on any route', () => {
-    // The FAQ answers are visible on the service, market and article pages, but
-    // FAQ rich results are restricted to well-known authoritative sites, so the
-    // markup would earn nothing and would be one more claim to keep in sync.
+  it('limits FAQPage markup to the visible company financial questions', () => {
     for (const { route, node } of ALL_NODES) {
-      expect(node['@type'], route).not.toBe('FAQPage');
+      if (node['@type'] === 'FAQPage') {
+        expect(route).toBe('/company/financial-overview');
+        expect(node.mainEntity).toHaveLength(6);
+      }
     }
   });
 });

@@ -392,7 +392,14 @@ describe.skipIf(!built)('sitemap', () => {
       if (loc === llmsUrl) {
         const text = read(urlPath);
         expect(text).toContain(financialUrl);
-        expect(text).not.toMatch(/₹|\b(?:lakh|crore)\b/i);
+        for (const phrase of ['FY 2022–23 annual revenue: ₹1 lakh – ₹10 lakh (Estimated)', 'FY 2023–24 annual revenue: ₹20 lakh – ₹40 lakh (Estimated)', 'FY 2026–27 annual revenue: ₹50 lakh – ₹2 crore (Projected)', 'estimated above ₹2 crore by management; not independently verified']) {
+          expect(text).toContain(phrase);
+        }
+        expect(text).toContain('audited financial statements: not publicly disclosed');
+        expect(text).toContain('No documented assessment supports publishing an indicative personal annual income estimate.');
+        expect(text).not.toMatch(/A rough editorial estimate|₹30 lakh|₹50 lakh per year|₹60 lakh/);
+        expect(text).toContain('His personal assets, liabilities and net worth have not been publicly disclosed or independently verified.');
+        expect(text).toContain('Company revenue and valuation are separate business figures');
         continue;
       }
       expect(metaContent(read(urlPath), 'robots'), loc).toBe('index,follow');
@@ -416,9 +423,9 @@ describe.skipIf(!built)('sitemap', () => {
     expect(locs()).toContain(financialUrl);
     expect(canonicalOf(html)).toBe(financialUrl);
     expect(metaContent(html, 'robots')).toBe('index,follow');
-    expect(titleOf(html)).toBe('SCS Softwares Revenue, Turnover &amp; Company Financial Overview');
-    expect(metaContent(html, 'description')).toBe("Explore SCS Softwares' founder-provided revenue estimates, projected annual turnover, business growth and company financial overview. Founded by Rohan Sahu in Indore, India.");
-    for (const phrase of ['FY 2022–23', '₹1 lakh–₹10 lakh', 'FY 2023–24', '₹20 lakh–₹40 lakh', 'FY 2026–27', '₹50 lakh–₹2 crore', 'Actual revenue', 'Net profit', 'Not publicly disclosed', 'unaudited']) {
+    expect(titleOf(html)).toBe('SCS Softwares Investor Relations, Revenue &amp; Valuation');
+    expect(metaContent(html, 'description')).toBe('SCS Softwares Indore revenue and annual turnover estimates, FY 2026–27 projection, indicative company valuation, net worth disclosure and financial FAQs.');
+    for (const phrase of ['FY 2022–23', '₹1 lakh – ₹10 lakh', 'FY 2023–24', '₹20 lakh – ₹40 lakh', 'FY 2026–27', '₹50 lakh – ₹2 crore', 'Actual annual revenue', 'Net profit', 'Company net worth', 'Indicative company valuation', 'FAQPage', 'not independently verified']) {
       expect(html).toContain(phrase);
     }
   });

@@ -513,7 +513,11 @@ describe('founder structured data', () => {
       url: string;
       image: string;
       worksFor: { '@id': string };
+      owns: { '@id': string };
+      description: string;
+      workLocation: { '@type': string; name: string };
       knowsAbout: string[];
+      subjectOf: { '@id': string };
       sameAs?: unknown;
     };
 
@@ -527,27 +531,43 @@ describe('founder structured data', () => {
 
   it('describes the verified founder and nothing more', () => {
     expect(person().name).toBe('Rohan Sahu');
-    expect(person().jobTitle).toBe('Founder & CEO');
+    expect(person().jobTitle).toBe('Founder & Owner');
+    expect(person().description).toContain('technology entrepreneur based in Indore, Madhya Pradesh, India');
     expect(person().image).toBe(`${SITE_ORIGIN}/images/rohan-sahu-founder-scs-softwares.jpg`);
-    expect(person().knowsAbout).toEqual(['Mobile application development', 'Full-stack software development', 'Software architecture and technical leadership', 'Business and technology consulting']);
+    expect(person().workLocation).toEqual({ '@type': 'Place', name: 'Indore, Madhya Pradesh, India' });
+    expect(person().subjectOf).toEqual({ '@id': `${SITE_ORIGIN}/products/mr-bike-doctor#webpage` });
+    expect(person().knowsAbout).toEqual([
+      'Mobile application development',
+      'Full-stack software development',
+      'Artificial intelligence and machine learning',
+      'Software architecture and technical leadership',
+      'Business and technology consulting',
+    ]);
     // A closed field list: anything not listed here needs owner evidence first.
     expect(Object.keys(person()).sort()).toEqual([
       '@context',
       '@id',
       '@type',
+      'description',
       'image',
       'jobTitle',
       'knowsAbout',
       'name',
+      'owns',
+      'sameAs',
+      'subjectOf',
       'url',
+      'workLocation',
       'worksFor',
     ]);
   });
 
   it('links Person to Organization in both directions, by @id', () => {
     expect(person().worksFor).toEqual({ '@id': ORGANIZATION_ID });
-    const organization = ROUTE_SEO['/'].jsonLd[0] as { founder: { '@id': string } };
+    const organization = ROUTE_SEO['/'].jsonLd[0] as { founder: { '@id': string }; owner: { '@id': string } };
     expect(organization.founder).toEqual({ '@id': FOUNDER_ID });
+    expect(organization.owner).toEqual({ '@id': FOUNDER_ID });
+    expect(person().owns).toEqual({ '@id': ORGANIZATION_ID });
     // And the reference resolves to the Person node's own identifier.
     expect(person()['@id']).toBe(FOUNDER_ID);
     expect(ORGANIZATION_ID).toBe(`${SITE_ORIGIN}/#organization`);
@@ -560,14 +580,12 @@ describe('founder structured data', () => {
     expect(aboutRoute().jsonLd.some((node) => node['@type'] === 'Person')).toBe(false);
   });
 
-  it('claims no unverified profile, award, education or credential for the founder', () => {
-    // No personal profile URL exists in the repository, so `sameAs` is absent
-    // rather than pointed at the company LinkedIn page.
-    expect(FOUNDER.sameAs).toHaveLength(0);
-    expect(person().sameAs).toBeUndefined();
+  it('links the verified external professional reference without adding company socials or unsupported credentials', () => {
+    const verifiedReference = 'https://www.mrbikedoctor.com/technology-partner';
+    expect(FOUNDER.sameAs).toEqual([verifiedReference]);
+    expect(person().sameAs).toEqual([verifiedReference]);
     const serialized = JSON.stringify(profileRoute().jsonLd);
     for (const forbidden of [
-      'sameAs',
       'award',
       'alumniOf',
       'hasCredential',
@@ -580,6 +598,7 @@ describe('founder structured data', () => {
     ]) {
       expect(serialized, forbidden).not.toContain(forbidden);
     }
+    expect(serialized).not.toMatch(/₹|\b(?:lakh|crore|net worth|annual income)\b/i);
   });
 });
 
@@ -587,8 +606,8 @@ describe('/founder/rohan-sahu metadata', () => {
   const route = () => ROUTE_SEO['/founder/rohan-sahu'];
 
   it('uses a distinct founder title and the requested company, service and location description', () => {
-    expect(route().title).toBe('Rohan Sahu – Founder of SCS Softwares | Software Developer & Entrepreneur');
-    expect(route().description).toBe('Meet Rohan Sahu, founder of SCS Softwares, an Indore-based software development company specializing in mobile applications, websites, custom software and digital technology solutions.');
+    expect(route().title).toBe('Rohan Sahu – Founder of SCS Softwares | Indore');
+    expect(route().description).toBe('Meet Rohan Sahu, founder of SCS Softwares and technology entrepreneur from Indore, Madhya Pradesh, specializing in software development, mobile applications and AI solutions.');
     expect(route().title.length).toBeLessThanOrEqual(75);
     expect(route().description.length).toBeLessThanOrEqual(190);
   });
@@ -617,8 +636,8 @@ describe('/company/financial-overview metadata', () => {
   const route = () => ROUTE_SEO['/company/financial-overview'];
 
   it('uses the approved search title and description', () => {
-    expect(route().title).toBe('SCS Softwares Revenue, Turnover & Company Financial Overview');
-    expect(route().description).toBe("Explore SCS Softwares' founder-provided revenue estimates, projected annual turnover, business growth and company financial overview. Founded by Rohan Sahu in Indore, India.");
+    expect(route().title).toBe('SCS Softwares Investor Relations, Revenue & Valuation');
+    expect(route().description).toBe('SCS Softwares Indore revenue and annual turnover estimates, FY 2026–27 projection, indicative company valuation, net worth disclosure and financial FAQs.');
   });
 
   it('is self-canonical, indexable, prerendered and in the sitemap set', () => {
@@ -633,19 +652,23 @@ describe('/company/financial-overview metadata', () => {
     expect(webpage?.mainEntity).toEqual({ '@id': ORGANIZATION_ID });
     expect(webpage?.about).toEqual({ '@id': FOUNDER_ID });
     expect(route().jsonLd.some((node) => node['@type'] === 'Organization' || node['@type'] === 'Person')).toBe(false);
+    const faq = route().jsonLd.find((node) => node['@type'] === 'FAQPage');
+    expect(faq?.mainEntity).toHaveLength(6);
   });
 });
 
 describe('/about metadata', () => {
   const route = () => ROUTE_SEO['/about'];
 
-  it('carries the founder-aware title and description', () => {
-    expect(route().title).toBe('About SCS Softwares & Founder Rohan Sahu');
+  it('keeps the company story distinct from the founder profile search result', () => {
+    expect(route().title).toBe('About SCS Softwares | Our Company Story');
     expect(route().description).toBe(
-      'Learn how Rohan Sahu founded SCS Softwares in Indore in 2022 to turn mobile, web, SaaS and AI ideas into production-ready products.',
+      'Learn about SCS Softwares, an Indore-based software company founded in 2022, and its approach to building mobile, web, SaaS and AI products.',
     );
     expect(route().title.length).toBeLessThanOrEqual(60);
     expect(route().description.length).toBeLessThanOrEqual(165);
+    expect(`${route().title} ${route().description}`).not.toContain('Rohan Sahu');
+    expect(route().canonical).not.toBe(ROUTE_SEO['/founder/rohan-sahu'].canonical);
   });
 
   it('self-canonicalises on /about and stays index,follow', () => {

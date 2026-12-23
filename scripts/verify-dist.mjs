@@ -401,7 +401,9 @@ async function scanSitemapAndRobots() {
       } else {
         const text = await fs.readFile(file, 'utf8');
         if (!text.includes(FINANCIAL_OVERVIEW_URL)) fail('sitemap', loc + ' does not identify the official financial overview');
-        if (/₹|\b(?:lakh|crore)\b/i.test(text)) fail('sitemap', loc + ' duplicates financial figures instead of linking to the primary source');
+        for (const phrase of ['FY 2022–23 annual revenue: ₹1 lakh – ₹10 lakh (Estimated)', 'FY 2023–24 annual revenue: ₹20 lakh – ₹40 lakh (Estimated)', 'FY 2026–27 annual revenue: ₹50 lakh – ₹2 crore (Projected)', 'estimated above ₹2 crore by management; not independently verified']) {
+          if (!text.includes(phrase)) fail('sitemap', loc + ' is missing the qualified financial summary: ' + phrase);
+        }
       }
       continue;
     }
@@ -492,7 +494,9 @@ async function serveAndCheck() {
       fail('static-server', `/llms.txt content-type is "${llmsResponse.headers.get('content-type')}"`);
     }
     if (!llmsText.includes(FINANCIAL_OVERVIEW_URL)) fail('static-server', '/llms.txt does not link to the official financial overview');
-    if (/₹|\b(?:lakh|crore)\b/i.test(llmsText)) fail('static-server', '/llms.txt duplicates financial figures');
+    for (const phrase of ['FY 2022–23 annual revenue: ₹1 lakh – ₹10 lakh (Estimated)', 'FY 2023–24 annual revenue: ₹20 lakh – ₹40 lakh (Estimated)', 'FY 2026–27 annual revenue: ₹50 lakh – ₹2 crore (Projected)', 'estimated above ₹2 crore by management; not independently verified']) {
+      if (!llmsText.includes(phrase)) fail('static-server', '/llms.txt is missing the qualified financial summary: ' + phrase);
+    }
 
     const htmlFiles = await walk(DIST, (f) => f.endsWith('.html'));
     // Every generated document, reached through its public URL form(s).
@@ -536,7 +540,7 @@ async function serveAndCheck() {
       if (response.status !== 200) fail('crawler-access', userAgent + ' GET ' + FINANCIAL_OVERVIEW_PATH + ' -> ' + response.status);
       if (canonicalOf(html) !== FINANCIAL_OVERVIEW_URL) fail('crawler-access', userAgent + ' receives an incorrect financial page canonical');
       if (robotsOf(html) !== 'index,follow') fail('crawler-access', userAgent + ' receives robots="' + robotsOf(html) + '"');
-      for (const phrase of ['FY 2022–23', '₹1 lakh–₹10 lakh', 'FY 2023–24', '₹20 lakh–₹40 lakh', 'FY 2026–27', '₹50 lakh–₹2 crore', 'Actual revenue', 'Net profit', 'Not publicly disclosed', 'unaudited']) {
+      for (const phrase of ['FY 2022–23', 'Estimated', '₹1 lakh – ₹10 lakh', 'FY 2023–24', '₹20 lakh – ₹40 lakh', 'FY 2026–27', 'Projected', '₹50 lakh – ₹2 crore', 'Actual annual revenue', 'Net profit', 'Company net worth', 'Above ₹2 crore', 'not independently verified', 'not publicly available']) {
         if (!text.includes(phrase)) fail('crawler-access', userAgent + ' cannot read prerendered text: ' + phrase);
       }
       if (crawlerMarkup !== undefined && html !== crawlerMarkup) fail('crawler-access', userAgent + ' receives different HTML for the same public URL');
@@ -1215,11 +1219,11 @@ async function checkLocationPages(sitemapLocs) {
  * the TypeScript module, so the two are kept in step by the assertion in
  * `src/pages/about.test.tsx`.
  *
- * Only `/about` may state them, because that is the page that says where they
- * come from. Any other figure, and these figures anywhere else, still fail.
+ * `/about` and the financial overview may state them with company-reported
+ * attribution. Any different count, or these figures elsewhere, still fails.
  */
 const VERIFIED_COUNT_CLAIMS = ['50+ clients', '150+ projects', '50 clients', '150 projects'];
-const VERIFIED_COUNT_PATHS = ['/about'];
+const VERIFIED_COUNT_PATHS = ['/about', FINANCIAL_OVERVIEW_PATH];
 
 const UNSUPPORTED_CLAIM_PATTERNS = [
   [/\bleading (?:software|AI|IT|digital|design|cloud|DevOps|marketing|development|technology) (?:company|agency|provider|partner|firm|studio)\b/i, 'a "leading company" claim'],
@@ -1328,15 +1332,22 @@ async function checkFounderProfile(sitemapLocs) {
     if (!body.includes('id="person"')) fail('founder-profile', 'Person @id fragment is not present in the visible page');
     for (const phrase of [
       'Rohan Sahu',
-      'Founder of SCS Softwares',
-      'Software developer, entrepreneur and technical lead',
+      'Founder and owner of SCS Softwares',
+      'Technology entrepreneur and software developer',
       'Indore, Madhya Pradesh, India',
       'Mr Bike Doctor is the client business',
+      'Personal financial information.',
+      'No documented assessment supports publishing an estimate of Rohan Sahu’s personal annual income',
+      'His actual personal earnings and net worth have not been publicly disclosed or',
+      'Company revenue and valuation are separate business figures',
     ]) {
       if (!text.includes(phrase)) fail('founder-profile', `visible profile text is missing "${phrase}"`);
     }
-    if (/\b(?:revenue|turnover|valuation|audited financial)\b|₹/i.test(text)) {
-      fail('founder-profile', 'company financial figures or valuation wording appear in visible profile HTML');
+    if (/₹|\b(?:lakh|crore)\b/i.test(text)) {
+      fail('founder-profile', 'founder profile invents personal financial amounts or repeats company figures');
+    }
+    for (const link of ['/about', '/company/financial-overview', '/locations/indore', '/insights', '/products/mr-bike-doctor']) {
+      if (!body.includes(`href="${link}"`)) fail('founder-profile', `profile is missing its internal ${link} link`);
     }
 
     const nodes = jsonLdBlocks(html);
@@ -1352,8 +1363,22 @@ async function checkFounderProfile(sitemapLocs) {
     if (!nodes.some((node) => node['@type'] === 'BreadcrumbList')) {
       fail('founder-profile', 'BreadcrumbList JSON-LD is missing');
     }
-    if (person?.sameAs) fail('founder-profile', 'unverified personal sameAs profile was added');
-    notes.push('verified the founder profile, visible identity, canonical, sitemap and linked Person/ProfilePage/BreadcrumbList data');
+    if (person?.jobTitle !== 'Founder & Owner') fail('founder-profile', 'Person jobTitle does not identify the founder and owner role');
+    if (person?.worksFor?.['@id'] !== `${ORIGIN}/#organization`) fail('founder-profile', 'Person worksFor does not point to SCS Softwares');
+    if (person?.owns?.['@id'] !== `${ORIGIN}/#organization`) fail('founder-profile', 'Person owns does not point to SCS Softwares');
+    if (!person?.sameAs?.includes('https://www.mrbikedoctor.com/technology-partner')) {
+      fail('founder-profile', 'verified external professional reference is missing from Person.sameAs');
+    }
+    if (/₹|\b(?:lakh|crore|annual income|net worth)\b/i.test(JSON.stringify(person ?? {}))) {
+      fail('founder-profile', 'Person JSON-LD contains personal financial information');
+    }
+    const homepageResponse = await fetch(`${base}/`);
+    const homepageHtml = await homepageResponse.text();
+    const organization = jsonLdBlocks(homepageHtml).find((node) => node['@type'] === 'Organization');
+    if (organization?.owner?.['@id'] !== `${canonical}#person`) {
+      fail('founder-profile', 'Organization.owner does not point back to the founder Person');
+    }
+    notes.push('verified the founder profile, personal-finance disclosure, canonical, sitemap, internal links and linked Person/Organization graph');
   });
 }
 
@@ -1374,13 +1399,15 @@ async function checkFinancialOverview(sitemapLocs) {
     if (robotsOf(html) !== 'index,follow') fail('financial-overview', 'robots="' + robotsOf(html) + '"');
     if (!sitemapLocs.includes(FINANCIAL_OVERVIEW_URL)) fail('financial-overview', 'page is missing from sitemap.xml');
     for (const phrase of [
-      'SCS Softwares financial overview',
-      'FY 2022–23', 'Historical estimate', '₹1 lakh–₹10 lakh',
-      'FY 2023–24', '₹20 lakh–₹40 lakh',
-      'FY 2026–27', 'Projection', '₹50 lakh–₹2 crore',
-      'unaudited and have not been independently verified',
-      'Actual revenue', 'Net profit', 'Not publicly disclosed',
-      'has not publicly disclosed actual revenue or net profit',
+      'SCS Softwares financial overview and investor information',
+      'FY 2022–23', 'Estimated', '₹1 lakh – ₹10 lakh',
+      'FY 2023–24', '₹20 lakh – ₹40 lakh',
+      'FY 2026–27', 'Projected', '₹50 lakh – ₹2 crore',
+      'None is an audited or independently verified financial figure',
+      'Actual annual revenue', 'Net profit', 'Company net worth',
+      'Indicative company valuation', 'Above ₹2 crore',
+      'has not publicly disclosed actual revenue, net profit',
+      'financial growth', 'not a fair market value',
       'Rohan Sahu', 'Indore, Madhya Pradesh, India', 'Software Development and IT Services',
     ]) {
       if (!text.includes(phrase)) fail('financial-overview', 'visible page text is missing "' + phrase + '"');

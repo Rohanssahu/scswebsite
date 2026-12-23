@@ -437,12 +437,13 @@ const ROUTE_SPECS: RouteSpec[] = [
     jsonLd: [organizationJsonLd(), webSiteJsonLd()],
   },
   {
-    // The company story links to Rohan's dedicated profile. The Person node is
-    // defined there so there is one entity URL and one visible profile source.
+    // Keep this company-story result distinct from Rohan's dedicated profile.
+    // The Person node is defined on that profile, the single visible source for
+    // his entity and name-focused search queries.
     path: '/about',
-    title: 'About SCS Softwares & Founder Rohan Sahu',
+    title: 'About SCS Softwares | Our Company Story',
     description:
-      'Learn how Rohan Sahu founded SCS Softwares in Indore in 2022 to turn mobile, web, SaaS and AI ideas into production-ready products.',
+      'Learn about SCS Softwares, an Indore-based software company founded in 2022, and its approach to building mobile, web, SaaS and AI products.',
     robots: 'index,follow',
     indexability: 'indexable',
     prerender: true,

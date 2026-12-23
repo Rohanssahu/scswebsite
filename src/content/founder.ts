@@ -22,7 +22,7 @@
  *
  * Deliberately absent, and never to be added without evidence: education,
  * awards, certifications, headcount, offices outside Indore, media coverage,
- * or personal profiles. Founder-provided financial estimates live on the
+ * or personal profiles. Company-reported financial estimates live on the
  * official company financial overview page, not in About copy or Person data.
  */
 
@@ -46,6 +46,10 @@ export const founderExpertise = [
   {
     title: 'Full-stack software development',
     body: 'Connecting user interfaces, backend services and the integrations required to make a complete product usable.',
+  },
+  {
+    title: 'Artificial intelligence and machine learning',
+    body: 'Working on AI and machine-learning capabilities as part of software products, assistants and business workflows.',
   },
   {
     title: 'Software architecture and technical leadership',

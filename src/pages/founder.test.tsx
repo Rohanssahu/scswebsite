@@ -11,7 +11,7 @@ const text = html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp
 describe('/founder/rohan-sahu profile', () => {
   it('renders one crawlable profile heading, person fragment and optimized founder photograph', () => {
     expect(html.match(/<h1[\s>]/g) ?? []).toHaveLength(1);
-    expect(html).toContain('<h1>Rohan Sahu</h1>');
+    expect(html).toContain('<h1>Rohan Sahu – Technology Entrepreneur in Indore</h1>');
     expect(html).toContain(`id="${FOUNDER.personIdFragment}"`);
     expect(html).toContain(`src="${FOUNDER.imagePath}"`);
     expect(html).toContain(`alt="${FOUNDER.imageAlt}"`);
@@ -19,15 +19,16 @@ describe('/founder/rohan-sahu profile', () => {
     expect(html).toContain('height="768"');
   });
 
-  it('states the owner-confirmed professional identity, location and experience', () => {
+  it('states the founder identity, location and professional experience with clear source context', () => {
     for (const phrase of [
       'Rohan Sahu',
-      'Founder of SCS Softwares',
-      'software developer, entrepreneur and technical lead',
+      'Founder and owner of SCS Softwares',
+      'software developer and technology entrepreneur',
       FOUNDING_LOCATION.label,
       `in ${FOUNDING_YEAR}`,
       'more than eight years of experience in software development',
       'over four years working directly with freelance and international clients',
+      'SCS Softwares reports the founder’s experience and portfolio figures shown here',
     ]) {
       expect(text.toLowerCase()).toContain(phrase.toLowerCase());
     }
@@ -37,6 +38,7 @@ describe('/founder/rohan-sahu profile', () => {
     for (const fact of founderSection.trackRecord) expect(text).toContain(fact.value);
     for (const area of founderExpertise) expect(text).toContain(area.title);
     expect(text).toContain('business and technology consulting');
+    expect(text).toContain('Artificial intelligence and machine learning');
   });
 
   it('describes the documented Mr Bike Doctor contribution without claiming business ownership', () => {
@@ -48,11 +50,20 @@ describe('/founder/rohan-sahu profile', () => {
     expect(html).toContain('href="https://www.mrbikedoctor.com/technology-partner"');
   });
 
-  it('links to the company story and contact page, with no visible company financial data', () => {
+  it('answers personal financial questions without inventing figures or conflating company disclosures', () => {
+    expect(text).toContain('Personal financial information.');
+    expect(text).toContain('No documented assessment supports publishing an estimate of Rohan Sahu’s personal annual income');
+    expect(text).toContain('His actual personal earnings and net worth have not been publicly disclosed or independently verified');
+    expect(text).toContain('Company revenue and valuation are separate business figures');
+    expect(text).not.toMatch(/₹|\b(?:lakh|crore)\b/i);
+  });
+
+  it('links to the company story, local profile, writing and contact pages', () => {
     expect(html).toContain('href="/about"');
     expect(html).toContain('href="/about#founder"');
     expect(html).toContain('href="/contact"');
     expect(html).toContain('href="/company/financial-overview"');
-    expect(text).not.toMatch(/\b(?:revenue|turnover|valuation|audited financial)\b|₹/i);
+    expect(html).toContain('href="/locations/indore"');
+    expect(html).toContain('href="/insights"');
   });
 });
