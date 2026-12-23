@@ -111,6 +111,9 @@ export function organizationJsonLd(): JsonLd {
     },
     image: DEFAULT_SHARE_IMAGE,
     description: POSITIONING,
+    disambiguatingDescription:
+      'Software development and IT services company founded by Rohan Sahu in Indore, Madhya Pradesh, India, in 2022. Official website: https://scssoftwares.com/.',
+    knowsAbout: ['Software development', 'IT services'],
     // What we offer, and where we say we offer it. Both are derived from the
     // pages that exist, so neither can describe something the site does not.
     hasOfferCatalog: serviceCatalog(),

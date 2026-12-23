@@ -220,6 +220,9 @@ const About = () => {
                   <Link to={FOUNDER.profilePath} className={secondaryBtn}>
                     Rohan Sahu — Founder of SCS Softwares
                   </Link>
+                  <Link to="/company/financial-overview" className={secondaryBtn}>
+                    Company financial overview
+                  </Link>
                 </div>
               </div>
             </Reveal>

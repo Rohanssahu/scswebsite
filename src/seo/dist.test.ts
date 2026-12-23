@@ -378,6 +378,7 @@ describe.skipIf(!built)('sitemap', () => {
   const xml = () => readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
   const locs = () => [...xml().matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   const llmsUrl = `${SITE_ORIGIN}/llms.txt`;
+  const financialUrl = `${SITE_ORIGIN}/company/financial-overview`;
 
   it('lists every indexable route and the public llms.txt file', () => {
     const expected = [...indexableRoutes().map((route) => route.canonical), llmsUrl];
@@ -390,10 +391,8 @@ describe.skipIf(!built)('sitemap', () => {
       expect(resolveDist(urlPath), loc).not.toBeNull();
       if (loc === llmsUrl) {
         const text = read(urlPath);
-        expect(text).toContain('### Financial FAQ');
-        expect(text).toContain('unaudited and independently unverified');
-        expect(text).toContain('Net profit has not been publicly disclosed.');
-        expect(text).toContain('The company has not publicly disclosed a formal valuation.');
+        expect(text).toContain(financialUrl);
+        expect(text).not.toMatch(/₹|\b(?:lakh|crore)\b/i);
         continue;
       }
       expect(metaContent(read(urlPath), 'robots'), loc).toBe('index,follow');
@@ -410,6 +409,25 @@ describe.skipIf(!built)('sitemap', () => {
     expect(xml()).toContain('<?xml version="1.0" encoding="UTF-8"?>');
     expect(xml()).toContain('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"');
     for (const loc of locs()) expect(loc.startsWith(`${SITE_ORIGIN}/`)).toBe(true);
+  });
+
+  it('prerenders the official financial overview as the qualified primary source', () => {
+    const html = read('/company/financial-overview');
+    expect(locs()).toContain(financialUrl);
+    expect(canonicalOf(html)).toBe(financialUrl);
+    expect(metaContent(html, 'robots')).toBe('index,follow');
+    expect(titleOf(html)).toBe('SCS Softwares Revenue, Turnover &amp; Company Financial Overview');
+    expect(metaContent(html, 'description')).toBe("Explore SCS Softwares' founder-provided revenue estimates, projected annual turnover, business growth and company financial overview. Founded by Rohan Sahu in Indore, India.");
+    for (const phrase of ['FY 2022–23', '₹1 lakh–₹10 lakh', 'FY 2023–24', '₹20 lakh–₹40 lakh', 'FY 2026–27', '₹50 lakh–₹2 crore', 'Actual revenue', 'Net profit', 'Not publicly disclosed', 'unaudited']) {
+      expect(html).toContain(phrase);
+    }
+  });
+
+  it('keeps revenue figures off the homepage and primary service pages', () => {
+    const publicPages = indexableRoutes().filter((route) => route.canonicalPath === '/' || route.canonicalPath.startsWith('/services'));
+    for (const route of publicPages) {
+      expect(read(route.canonicalPath), route.canonicalPath).not.toMatch(/₹|\b(?:lakh|crore)\b/i);
+    }
   });
 });
 

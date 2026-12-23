@@ -98,6 +98,7 @@ export const INSIGHT_ROUTES: Record<string, LoadableRoute> = {
 
 /** Every split content route, keyed by its canonical path. */
 export const CONTENT_ROUTES: Record<string, LoadableRoute> = {
+  '/company/financial-overview': loadable(() => import('@/pages/FinancialOverview')),
   '/founder/rohan-sahu': loadable(() => import('@/pages/Founder')),
   '/locations/indore': loadable(() => import('@/pages/Indore')),
   '/industries': loadable(() => import('@/pages/Industries')),

@@ -45,6 +45,7 @@ export default function Founder() {
             <div className="company-actions">
               <Link to="/contact" className={companySecondary}>Discuss a project ↗</Link>
               <Link to="/about" className="text-sm font-semibold">Read the SCS Softwares company story ↗</Link>
+              <Link to="/company/financial-overview" className="text-sm font-semibold">Company financial overview ↗</Link>
             </div>
           </div>
         </div>

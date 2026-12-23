@@ -133,6 +133,16 @@ describe('robots.txt — search and answer-engine access', () => {
       }
     }
   });
+
+  it('keeps the official financial overview crawlable for Googlebot and OAI-SearchBot', () => {
+    for (const token of ['Googlebot', 'OAI-SearchBot']) {
+      const group = groupFor(parsed, token);
+      expect(group, `no group matches ${token}`).toBeDefined();
+      for (const disallowed of group?.disallow ?? []) {
+        expect('/company/financial-overview'.startsWith(disallowed), `${token} is disallowed from the financial overview`).toBe(false);
+      }
+    }
+  });
 });
 
 describe('robots.txt — training access is a separate, deliberate choice', () => {

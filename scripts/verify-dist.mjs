@@ -67,6 +67,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
 const ORIGIN = 'https://scssoftwares.com';
 const FOUNDER_PROFILE_PATH = '/founder/rohan-sahu';
+const FINANCIAL_OVERVIEW_PATH = '/company/financial-overview';
+const FINANCIAL_OVERVIEW_URL = ORIGIN + FINANCIAL_OVERVIEW_PATH;
 const LLMS_SITEMAP_URL = `${ORIGIN}/llms.txt`;
 
 const failures = [];
@@ -387,6 +389,7 @@ async function scanSitemapAndRobots() {
   if (locs.length === 0) fail('sitemap', 'sitemap contains no <loc> entries');
   if (new Set(locs).size !== locs.length) fail('sitemap', 'sitemap contains duplicate URLs');
   if (!locs.includes(LLMS_SITEMAP_URL)) fail('sitemap', `${LLMS_SITEMAP_URL} is missing from sitemap.xml`);
+  if (!locs.includes(FINANCIAL_OVERVIEW_URL)) fail('sitemap', FINANCIAL_OVERVIEW_URL + ' is missing from sitemap.xml');
 
   for (const loc of locs) {
     if (!loc.startsWith(`${ORIGIN}/`)) fail('sitemap', `${loc} is not on ${ORIGIN}`);
@@ -397,14 +400,8 @@ async function scanSitemapAndRobots() {
         fail('sitemap', `${loc} has no public text file in dist`);
       } else {
         const text = await fs.readFile(file, 'utf8');
-        for (const phrase of [
-          '### Financial FAQ',
-          'unaudited and independently unverified',
-          'Net profit has not been publicly disclosed.',
-          'The company has not publicly disclosed a formal valuation.',
-        ]) {
-          if (!text.includes(phrase)) fail('sitemap', `${loc} is missing required financial disclosure: ${phrase}`);
-        }
+        if (!text.includes(FINANCIAL_OVERVIEW_URL)) fail('sitemap', loc + ' does not identify the official financial overview');
+        if (/₹|\b(?:lakh|crore)\b/i.test(text)) fail('sitemap', loc + ' duplicates financial figures instead of linking to the primary source');
       }
       continue;
     }
@@ -426,6 +423,18 @@ async function scanSitemapAndRobots() {
     const robots = await fs.readFile(robotsPath, 'utf8');
     if (!robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`)) {
       fail('robots', 'robots.txt does not declare the sitemap URL');
+    }
+    for (const token of ['Googlebot', 'OAI-SearchBot']) {
+      const groups = robots.split(/(?=^User-agent:)/im).filter((group) => new RegExp('^User-agent: \\s*' + token + '\\s*$', 'im').test(group));
+      if (groups.length !== 1) {
+        fail('robots', 'robots.txt does not define exactly one ' + token + ' group');
+        continue;
+      }
+      if (!/^Allow:\s*\//im.test(groups[0])) fail('robots', token + ' is not allowed to crawl public pages');
+      const disallowedPrefixes = [...groups[0].matchAll(/^Disallow:\s*(\S*)/gim)].map((match) => match[1]);
+      if (disallowedPrefixes.some((prefix) => prefix && FINANCIAL_OVERVIEW_PATH.startsWith(prefix))) {
+        fail('robots', token + ' is blocked from ' + FINANCIAL_OVERVIEW_PATH);
+      }
     }
   }
 
@@ -482,10 +491,8 @@ async function serveAndCheck() {
     if (!llmsResponse.headers.get('content-type')?.startsWith('text/plain')) {
       fail('static-server', `/llms.txt content-type is "${llmsResponse.headers.get('content-type')}"`);
     }
-    if (!llmsText.includes('### Financial FAQ')) fail('static-server', '/llms.txt is missing the financial FAQ');
-    if (!llmsText.includes('unaudited and independently unverified')) {
-      fail('static-server', '/llms.txt is missing its financial estimate disclaimer');
-    }
+    if (!llmsText.includes(FINANCIAL_OVERVIEW_URL)) fail('static-server', '/llms.txt does not link to the official financial overview');
+    if (/₹|\b(?:lakh|crore)\b/i.test(llmsText)) fail('static-server', '/llms.txt duplicates financial figures');
 
     const htmlFiles = await walk(DIST, (f) => f.endsWith('.html'));
     // Every generated document, reached through its public URL form(s).
@@ -519,7 +526,23 @@ async function serveAndCheck() {
         fail('static-server', `GET ${url}: no <h1> in the prerendered markup`);
       }
     }
-    notes.push(`served and checked ${urls.size} routes`);
+    notes.push('served and checked ' + urls.size + ' routes');
+
+    let crawlerMarkup;
+    for (const userAgent of ['Googlebot', 'OAI-SearchBot']) {
+      const response = await fetch(base + FINANCIAL_OVERVIEW_PATH, { headers: { 'User-Agent': userAgent } });
+      const html = await response.text();
+      const { text } = prerenderedBody(html);
+      if (response.status !== 200) fail('crawler-access', userAgent + ' GET ' + FINANCIAL_OVERVIEW_PATH + ' -> ' + response.status);
+      if (canonicalOf(html) !== FINANCIAL_OVERVIEW_URL) fail('crawler-access', userAgent + ' receives an incorrect financial page canonical');
+      if (robotsOf(html) !== 'index,follow') fail('crawler-access', userAgent + ' receives robots="' + robotsOf(html) + '"');
+      for (const phrase of ['FY 2022–23', '₹1 lakh–₹10 lakh', 'FY 2023–24', '₹20 lakh–₹40 lakh', 'FY 2026–27', '₹50 lakh–₹2 crore', 'Actual revenue', 'Net profit', 'Not publicly disclosed', 'unaudited']) {
+        if (!text.includes(phrase)) fail('crawler-access', userAgent + ' cannot read prerendered text: ' + phrase);
+      }
+      if (crawlerMarkup !== undefined && html !== crawlerMarkup) fail('crawler-access', userAgent + ' receives different HTML for the same public URL');
+      crawlerMarkup = html;
+    }
+    notes.push('served the indexable financial overview to Googlebot and OAI-SearchBot user agents');
 
     // Dynamic routes must fall through to the noindex SPA shell, not a real page.
     for (const url of ['/ai-consultation/ABC123', '/admin', '/admin/leads/42', '/no-such-page']) {
@@ -1229,6 +1252,7 @@ const UNSUPPORTED_CLAIM_PATTERNS = [
 const HONESTY_SCAN_PATHS = [
   '/',
   '/about',
+  FINANCIAL_OVERVIEW_PATH,
   '/contact',
   '/products',
   '/careers',
@@ -1330,6 +1354,50 @@ async function checkFounderProfile(sitemapLocs) {
     }
     if (person?.sameAs) fail('founder-profile', 'unverified personal sameAs profile was added');
     notes.push('verified the founder profile, visible identity, canonical, sitemap and linked Person/ProfilePage/BreadcrumbList data');
+  });
+}
+
+// ---------------------------------------------------------------------------
+// 9c: official financial overview — source, disclosure and internal links
+// ---------------------------------------------------------------------------
+
+async function checkFinancialOverview(sitemapLocs) {
+  await withServer(async (base) => {
+    const response = await fetch(base + FINANCIAL_OVERVIEW_PATH);
+    const html = await response.text();
+    if (response.status !== 200) {
+      fail('financial-overview', 'GET ' + FINANCIAL_OVERVIEW_PATH + ' -> ' + response.status);
+      return;
+    }
+    const { body, text } = prerenderedBody(html);
+    if (canonicalOf(html) !== FINANCIAL_OVERVIEW_URL) fail('financial-overview', 'incorrect canonical: ' + canonicalOf(html));
+    if (robotsOf(html) !== 'index,follow') fail('financial-overview', 'robots="' + robotsOf(html) + '"');
+    if (!sitemapLocs.includes(FINANCIAL_OVERVIEW_URL)) fail('financial-overview', 'page is missing from sitemap.xml');
+    for (const phrase of [
+      'SCS Softwares financial overview',
+      'FY 2022–23', 'Historical estimate', '₹1 lakh–₹10 lakh',
+      'FY 2023–24', '₹20 lakh–₹40 lakh',
+      'FY 2026–27', 'Projection', '₹50 lakh–₹2 crore',
+      'unaudited and have not been independently verified',
+      'Actual revenue', 'Net profit', 'Not publicly disclosed',
+      'has not publicly disclosed actual revenue or net profit',
+      'Rohan Sahu', 'Indore, Madhya Pradesh, India', 'Software Development and IT Services',
+    ]) {
+      if (!text.includes(phrase)) fail('financial-overview', 'visible page text is missing "' + phrase + '"');
+    }
+    if (!body.includes('href="/about"')) fail('financial-overview', 'page does not link back to About');
+    for (const sourcePath of ['/about', FOUNDER_PROFILE_PATH]) {
+      const sourceResponse = await fetch(base + sourcePath);
+      const sourceHtml = await sourceResponse.text();
+      if (sourceResponse.status !== 200) {
+        fail('financial-overview-links', 'GET ' + sourcePath + ' -> ' + sourceResponse.status);
+        continue;
+      }
+      if (!sourceHtml.includes('href="' + FINANCIAL_OVERVIEW_PATH + '"')) {
+        fail('financial-overview-links', sourcePath + ' does not link to the official financial overview');
+      }
+    }
+    notes.push('verified financial disclosure, identity, canonical, sitemap and About/founder links');
   });
 }
 
@@ -1743,6 +1811,7 @@ async function main() {
   await checkLocationPages(sitemapLocs);
   await checkInsightPages(sitemapLocs);
   await checkFounderProfile(sitemapLocs);
+  await checkFinancialOverview(sitemapLocs);
   await checkSiteHonesty();
   await checkPrerenderCompleteness();
   await checkBundleBudget();

@@ -22,8 +22,8 @@
  *
  * Deliberately absent, and never to be added without evidence: education,
  * awards, certifications, headcount, offices outside Indore, media coverage,
- * or personal profiles. Founder-provided financial estimates live only in
- * `public/llms.txt`, not in visible page copy or Person structured data.
+ * or personal profiles. Founder-provided financial estimates live on the
+ * official company financial overview page, not in About copy or Person data.
  */
 
 import { FOUNDER, FOUNDING_LOCATION, FOUNDING_YEAR } from '@/seo/site';

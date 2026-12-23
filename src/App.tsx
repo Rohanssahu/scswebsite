@@ -160,6 +160,7 @@ const RoutesComponent = () => {
       <Route path="/industries/manufacturing" element={<ContentRoute route="/industries/manufacturing" />} />
       <Route path="/industries/professional-services" element={<ContentRoute route="/industries/professional-services" />} />
       <Route path="/about" element={<About />} />
+      <Route path="/company/financial-overview" element={<ContentRoute route="/company/financial-overview" />} />
       <Route path="/contact" element={<Contact />} />
       <Route path="/careers" element={<CareersPage />} />
       <Route path="/PrivacyPolicy" element={<PrivacyPolicy />} />

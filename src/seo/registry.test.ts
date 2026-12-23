@@ -613,6 +613,29 @@ describe('/founder/rohan-sahu metadata', () => {
   });
 });
 
+describe('/company/financial-overview metadata', () => {
+  const route = () => ROUTE_SEO['/company/financial-overview'];
+
+  it('uses the approved search title and description', () => {
+    expect(route().title).toBe('SCS Softwares Revenue, Turnover & Company Financial Overview');
+    expect(route().description).toBe("Explore SCS Softwares' founder-provided revenue estimates, projected annual turnover, business growth and company financial overview. Founded by Rohan Sahu in Indore, India.");
+  });
+
+  it('is self-canonical, indexable, prerendered and in the sitemap set', () => {
+    expect(route().canonical).toBe(`${SITE_ORIGIN}/company/financial-overview`);
+    expect(route().robots).toBe('index,follow');
+    expect(route().prerender).toBe(true);
+    expect(indexableRoutes().map((entry) => entry.canonicalPath)).toContain('/company/financial-overview');
+  });
+
+  it('identifies the existing Organization and Person entities without repeating either node', () => {
+    const webpage = route().jsonLd.find((node) => node['@type'] === 'WebPage');
+    expect(webpage?.mainEntity).toEqual({ '@id': ORGANIZATION_ID });
+    expect(webpage?.about).toEqual({ '@id': FOUNDER_ID });
+    expect(route().jsonLd.some((node) => node['@type'] === 'Organization' || node['@type'] === 'Person')).toBe(false);
+  });
+});
+
 describe('/about metadata', () => {
   const route = () => ROUTE_SEO['/about'];
 

@@ -118,6 +118,14 @@ describe('the Organization describes only what exists', () => {
     });
   });
 
+  it('disambiguates the company with its founder, location, year and industry', () => {
+    expect(organization.disambiguatingDescription).toContain('Rohan Sahu');
+    expect(organization.disambiguatingDescription).toContain('Indore, Madhya Pradesh, India');
+    expect(organization.disambiguatingDescription).toContain('2022');
+    expect(organization.disambiguatingDescription).toContain('https://scssoftwares.com/');
+    expect(organization.knowsAbout).toEqual(['Software development', 'IT services']);
+  });
+
   it('offers exactly the services that have a page', () => {
     const catalog = organization.hasOfferCatalog as Node;
     const offered = (catalog.itemListElement as Node[]).map(

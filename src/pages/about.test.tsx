@@ -110,6 +110,11 @@ describe('founder identity as visible text', () => {
     expect(founderSection.primaryCta.path).toBe('/project-analysis');
     expect(founderSection.secondaryCta.path).toBe('/contact');
   });
+
+  it('links to the official financial overview without displaying financial figures', () => {
+    expect(html).toContain('href="/company/financial-overview"');
+    expect(mainText).not.toMatch(/₹|\b(?:lakh|crore)\b/i);
+  });
 });
 
 describe('the founding story', () => {

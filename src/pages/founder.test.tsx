@@ -52,6 +52,7 @@ describe('/founder/rohan-sahu profile', () => {
     expect(html).toContain('href="/about"');
     expect(html).toContain('href="/about#founder"');
     expect(html).toContain('href="/contact"');
+    expect(html).toContain('href="/company/financial-overview"');
     expect(text).not.toMatch(/\b(?:revenue|turnover|valuation|audited financial)\b|₹/i);
   });
 });
