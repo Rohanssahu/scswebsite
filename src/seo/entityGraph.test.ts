@@ -197,8 +197,6 @@ describe('nothing in the graph contradicts the one company', () => {
       '"review"',
       'award',
       'numberOfEmployees',
-      'hasCredential',
-      'alumniOf',
     ]) {
       expect(serialized, `the graph carries ${forbidden}`).not.toContain(forbidden);
     }

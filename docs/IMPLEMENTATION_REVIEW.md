@@ -24,7 +24,7 @@ The repository already had pre-rendering, sitemap generation, legacy forwarding 
 
 ## Publication and indexing
 
-1. Confirm the public contact information and pending evidence in the private owner-review file. Founder-provided financial estimates remain only in the public `llms.txt`, not in visible website pages.
+1. Confirm the public contact information and pending evidence in the private owner-review file. Company-reported estimates are presented on the financial overview page and in `llms.txt`; they are separate from the founder’s personal finances. No personal income or net-worth estimate is published without founder-specific documentation.
 2. Configure the existing public Supabase/Turnstile/GA4 settings and server-side secrets using the setup documents. A GitHub Pages build serves static output; environment values must be available when building.
 3. Verify the apex domain `scssoftwares.com` in Search Console, preferably through DNS. If using HTML verification, set the supplied public verification token and rebuild. Verify Bing with its supplied token or DNS.
 4. Submit `https://scssoftwares.com/sitemap.xml`. Inspect the homepage, Indore page, founder profile, main service pages and Mr Bike Doctor case study. Request indexing after confirming crawlable HTML and canonical URLs. Submission does not guarantee indexing or ranking.

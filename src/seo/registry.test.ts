@@ -551,6 +551,8 @@ describe('founder structured data', () => {
       owns: { '@id': string };
       description: string;
       workLocation: { '@type': string; name: string };
+      alumniOf: { '@type': string; name: string; alternateName?: string }[];
+      hasCredential: { '@type': string; name: string; credentialCategory: string; recognizedBy: { name: string; alternateName: string } };
       knowsAbout: string[];
       subjectOf: { '@id': string };
       sameAs?: unknown;
@@ -564,12 +566,33 @@ describe('founder structured data', () => {
     }
   });
 
-  it('describes the verified founder and nothing more', () => {
+  it('describes the founder and includes the supplied education record', () => {
     expect(person().name).toBe('Rohan Sahu');
     expect(person().jobTitle).toBe('Founder & Owner');
     expect(person().description).toContain('technology entrepreneur based in Indore, Madhya Pradesh, India');
     expect(person().image).toBe(`${SITE_ORIGIN}/images/rohan-sahu-founder-scs-softwares.jpg`);
     expect(person().workLocation).toEqual({ '@type': 'Place', name: 'Indore, Madhya Pradesh, India' });
+    expect(person().alumniOf).toEqual([
+      { '@type': 'CollegeOrUniversity', name: 'Shreejee Institute of Technology and Management', address: {
+        '@type': 'PostalAddress', addressLocality: 'Khargone', addressRegion: 'Madhya Pradesh', addressCountry: 'IN',
+      } },
+      { '@type': 'HighSchool', name: 'HSS Boys Ojhar', alternateName: 'Government Higher Secondary School for Boys', address: {
+        '@type': 'PostalAddress', addressLocality: 'Ojhar, Barwani', addressRegion: 'Madhya Pradesh', addressCountry: 'IN',
+      } },
+    ]);
+    expect(person().hasCredential).toEqual({
+      '@type': 'EducationalOccupationalCredential',
+      name: 'B.Tech in Computer Science and Engineering (CSE)',
+      credentialCategory: "Bachelor's degree",
+      recognizedBy: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Rajiv Gandhi Proudyogiki Vishwavidyalaya',
+        alternateName: 'RGPV',
+        address: {
+          '@type': 'PostalAddress', addressLocality: 'Bhopal', addressRegion: 'Madhya Pradesh', addressCountry: 'IN',
+        },
+      },
+    });
     expect(person().subjectOf).toEqual({ '@id': `${SITE_ORIGIN}/products/mr-bike-doctor#webpage` });
     expect(person().knowsAbout).toEqual([
       'Mobile application development',
@@ -583,7 +606,9 @@ describe('founder structured data', () => {
       '@context',
       '@id',
       '@type',
+      'alumniOf',
       'description',
+      'hasCredential',
       'image',
       'jobTitle',
       'knowsAbout',
@@ -615,16 +640,13 @@ describe('founder structured data', () => {
     expect(aboutRoute().jsonLd.some((node) => node['@type'] === 'Person')).toBe(false);
   });
 
-  it('links the verified external professional reference without adding company socials or unsupported credentials', () => {
+  it('links the verified professional reference and excludes unsupported personal details', () => {
     const verifiedReference = 'https://www.mrbikedoctor.com/technology-partner';
     expect(FOUNDER.sameAs).toEqual([verifiedReference]);
     expect(person().sameAs).toEqual([verifiedReference]);
     const serialized = JSON.stringify(profileRoute().jsonLd);
     for (const forbidden of [
       'award',
-      'alumniOf',
-      'hasCredential',
-      'educationalCredentialAwarded',
       'aggregateRating',
       'review',
       'birthDate',
@@ -642,7 +664,7 @@ describe('/founder/rohan-sahu metadata', () => {
 
   it('uses a distinct founder title and the requested company, service and location description', () => {
     expect(route().title).toBe('Rohan Sahu – Founder of SCS Softwares | Indore');
-    expect(route().description).toBe('Meet Rohan Sahu, founder of SCS Softwares and technology entrepreneur from Indore, Madhya Pradesh, specializing in software development, mobile applications and AI solutions.');
+    expect(route().description).toBe('Rohan Sahu is founder of SCS Softwares in Indore, a software engineer and technology entrepreneur with a B.Tech in CSE from Shreejee Institute, RGPV.');
     expect(route().title.length).toBeLessThanOrEqual(75);
     expect(route().description.length).toBeLessThanOrEqual(190);
   });
@@ -654,6 +676,7 @@ describe('/founder/rohan-sahu metadata', () => {
     const profile = route().jsonLd.find((node) => Array.isArray(node['@type']) && node['@type'].includes('ProfilePage'));
     expect(profile?.['@type']).toEqual(['ProfilePage', 'WebPage']);
     expect(profile?.mainEntity).toEqual({ '@id': FOUNDER_ID });
+    expect(profile?.about).toEqual({ '@id': FOUNDER_ID });
     expect(route().jsonLd.some((node) => node['@type'] === 'BreadcrumbList')).toBe(true);
   });
 

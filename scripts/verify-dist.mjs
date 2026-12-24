@@ -1335,19 +1335,39 @@ async function checkFounderProfile(sitemapLocs) {
       'Founder and owner of SCS Softwares',
       'Technology entrepreneur and software developer',
       'Indore, Madhya Pradesh, India',
+      'B.Tech in Computer Science and Engineering (CSE)',
+      'Shreejee Institute of Technology and Management',
+      'Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV), Bhopal',
+      'HSS Boys Ojhar (Government Higher Secondary School for Boys)',
+      'technology employment and professional growth opportunities',
+      'Founder vision statement',
+      'My vision is to build technology that solves real-world problems',
       'Mr Bike Doctor is the client business',
-      'Personal financial information.',
-      'No documented assessment supports publishing an estimate of Rohan Sahu’s personal annual income',
-      'His actual personal earnings and net worth have not been publicly disclosed or',
-      'Company revenue and valuation are separate business figures',
+      'Personal income and net worth FAQ',
+      'What is Rohan Sahu’s annual income?',
+      'actual personal earnings have not been publicly disclosed',
+      'No documented business assessment of his compensation, owner withdrawals or profit distributions',
+      'company figures, not Rohan’s personal earnings',
+      'What is Rohan Sahu’s personal net worth?',
+      'personal net worth, assets and liabilities have not been publicly disclosed',
+      'does not establish Rohan’s personal assets, liabilities, ownership stake value or net worth',
     ]) {
       if (!text.includes(phrase)) fail('founder-profile', `visible profile text is missing "${phrase}"`);
     }
     if (/₹|\b(?:lakh|crore)\b/i.test(text)) {
       fail('founder-profile', 'founder profile invents personal financial amounts or repeats company figures');
     }
-    for (const link of ['/about', '/company/financial-overview', '/locations/indore', '/insights', '/products/mr-bike-doctor']) {
+    for (const link of [
+      'https://indasaccess.icai.org/Volume-III/AS/asb.html?a=110',
+      'https://www.incometax.gov.in/iec/foportal/help/individual-business-profession',
+    ]) {
+      if (!body.includes(`href="${link}"`)) fail('founder-profile', `financial FAQ is missing external reference ${link}`);
+    }
+    for (const link of ['/about', '/company/financial-overview', '/locations/indore', '/insights', '/products/mr-bike-doctor', '/contact', '/project-analysis']) {
       if (!body.includes(`href="${link}"`)) fail('founder-profile', `profile is missing its internal ${link} link`);
+    }
+    if (!body.includes('href="mailto:ScsSoftwaressales@gmail.com"')) {
+      fail('founder-profile', 'official business contact email is missing');
     }
 
     const nodes = jsonLdBlocks(html);
@@ -1360,12 +1380,28 @@ async function checkFounderProfile(sitemapLocs) {
     if (!profile || profile.mainEntity?.['@id'] !== `${canonical}#person`) {
       fail('founder-profile', 'ProfilePage does not identify the visible Person node as its main entity');
     }
+    if (profile?.about?.['@id'] !== `${canonical}#person`) {
+      fail('founder-profile', 'ProfilePage.about does not identify its founder');
+    }
     if (!nodes.some((node) => node['@type'] === 'BreadcrumbList')) {
       fail('founder-profile', 'BreadcrumbList JSON-LD is missing');
     }
     if (person?.jobTitle !== 'Founder & Owner') fail('founder-profile', 'Person jobTitle does not identify the founder and owner role');
     if (person?.worksFor?.['@id'] !== `${ORIGIN}/#organization`) fail('founder-profile', 'Person worksFor does not point to SCS Softwares');
     if (person?.owns?.['@id'] !== `${ORIGIN}/#organization`) fail('founder-profile', 'Person owns does not point to SCS Softwares');
+    const alumni = person?.alumniOf ?? [];
+    if (!alumni.some((institution) => institution.name === 'Shreejee Institute of Technology and Management')) {
+      fail('founder-profile', 'Person.alumniOf is missing the verified Khargone college');
+    }
+    if (!alumni.some((institution) => institution.name === 'HSS Boys Ojhar')) {
+      fail('founder-profile', 'Person.alumniOf is missing the recorded school name');
+    }
+    if (person?.hasCredential?.name !== 'B.Tech in Computer Science and Engineering (CSE)') {
+      fail('founder-profile', 'Person.hasCredential is missing the degree supplied for the profile');
+    }
+    if (person?.hasCredential?.recognizedBy?.name !== 'Rajiv Gandhi Proudyogiki Vishwavidyalaya') {
+      fail('founder-profile', 'degree credential does not identify RGPV as the awarding university');
+    }
     if (!person?.sameAs?.includes('https://www.mrbikedoctor.com/technology-partner')) {
       fail('founder-profile', 'verified external professional reference is missing from Person.sameAs');
     }

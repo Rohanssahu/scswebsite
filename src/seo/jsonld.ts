@@ -6,7 +6,7 @@
  * actually built, and the social profiles the footer links to.
  *
  * Deliberately absent — and never to be added without real evidence:
- * aggregateRating, review, award, hasCredential, alumniOf,
+ * aggregateRating, review, award,
  * numberOfEmployees, extra `location` entries, or any `foundingLocation`
  * outside Indore, India.
  */
@@ -14,7 +14,7 @@
 import { LOCATION_META } from '@/content/locations';
 import { mrBikeDoctor } from '@/content/mrBikeDoctor';
 import { SERVICE_META } from '@/content/services';
-import { founderExpertise } from '@/content/founder';
+import { founderEducation, founderExpertise } from '@/content/founder';
 import {
   CONTACT,
   DEFAULT_SHARE_IMAGE,
@@ -177,12 +177,13 @@ export function webSiteJsonLd(): JsonLd {
  * homepage, and that node points back here through its `founder` property, so
  * the two are linked in both directions without either being duplicated.
  *
- * The field list is closed on purpose. `sameAs` contains the verified,
- * client-operated professional reference page, not a company social account.
- * Never add award, hasCredential, alumniOf,
- * birthDate, address, telephone or email to this node without owner-supplied
- * evidence for that specific field. `knowsAbout` comes only from the expertise
- * listed as visible text on the same founder profile.
+ * Education is included because it is supplied for this profile and displayed
+ * in visible text. `alumniOf` names the college and school from their
+ * institution records; the credential identifies the degree and RGPV. `sameAs`
+ * contains the verified, client-operated professional reference page, not a
+ * company social account. Never add award, birthDate, address, telephone or
+ * email without owner-supplied evidence for that specific field. `knowsAbout`
+ * comes only from expertise listed as visible text on the same profile.
  */
 export function personJsonLd(): JsonLd {
   return {
@@ -191,12 +192,51 @@ export function personJsonLd(): JsonLd {
     '@id': FOUNDER_ID,
     name: FOUNDER.name,
     jobTitle: FOUNDER.jobTitle,
-    description: 'Founder and owner of SCS Softwares, software developer and technology entrepreneur based in Indore, Madhya Pradesh, India.',
+    description: 'Founder and owner of SCS Softwares, software engineer and technology entrepreneur based in Indore, Madhya Pradesh, India.',
     url: canonicalUrl(FOUNDER.profilePath),
     image: assetUrl(FOUNDER.imagePath),
     worksFor: { '@id': ORGANIZATION_ID },
     owns: { '@id': ORGANIZATION_ID },
     workLocation: { '@type': 'Place', name: FOUNDING_LOCATION.label },
+    alumniOf: [
+      {
+        '@type': 'CollegeOrUniversity',
+        name: founderEducation.college,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Khargone',
+          addressRegion: 'Madhya Pradesh',
+          addressCountry: 'IN',
+        },
+      },
+      {
+        '@type': 'HighSchool',
+        name: 'HSS Boys Ojhar',
+        alternateName: 'Government Higher Secondary School for Boys',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Ojhar, Barwani',
+          addressRegion: 'Madhya Pradesh',
+          addressCountry: 'IN',
+        },
+      },
+    ],
+    hasCredential: {
+      '@type': 'EducationalOccupationalCredential',
+      name: founderEducation.degree,
+      credentialCategory: "Bachelor's degree",
+      recognizedBy: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Rajiv Gandhi Proudyogiki Vishwavidyalaya',
+        alternateName: 'RGPV',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Bhopal',
+          addressRegion: 'Madhya Pradesh',
+          addressCountry: 'IN',
+        },
+      },
+    },
     knowsAbout: founderExpertise.map(({ title }) => title),
     subjectOf: { '@id': `${canonicalUrl(mrBikeDoctor.path)}#webpage` },
     ...(FOUNDER.sameAs.length > 0 ? { sameAs: [...FOUNDER.sameAs] } : {}),

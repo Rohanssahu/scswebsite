@@ -396,10 +396,11 @@ describe.skipIf(!built)('sitemap', () => {
           expect(text).toContain(phrase);
         }
         expect(text).toContain('audited financial statements: not publicly disclosed');
-        expect(text).toContain('No documented assessment supports publishing an indicative personal annual income estimate.');
-        expect(text).not.toMatch(/A rough editorial estimate|₹30 lakh|₹50 lakh per year|₹60 lakh/);
-        expect(text).toContain('His personal assets, liabilities and net worth have not been publicly disclosed or independently verified.');
-        expect(text).toContain('Company revenue and valuation are separate business figures');
+        expect(text).toContain('No documented business assessment of his compensation, owner withdrawals or profit distributions, or other personal income supports publishing an annual personal-income estimate.');
+        expect(text).toContain('These references and company disclosures provide context only; they do not verify or establish his personal income.');
+        expect(text).toContain('Rohan Sahu\'s personal net worth, assets and liabilities have not been publicly disclosed.');
+        expect(text).toContain('SCS Softwares\' management valuation estimate is a company-level figure');
+        expect(text).not.toMatch(/₹\s*30\s*[–-]\s*50\s*lakh|₹30 lakh|₹50 lakh annually|₹50 lakh per year/);
         continue;
       }
       expect(metaContent(read(urlPath), 'robots'), loc).toBe('index,follow');

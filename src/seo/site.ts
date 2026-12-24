@@ -63,10 +63,10 @@ export const FOUNDING_LOCATION = {
 /**
  * The founder, as a named person the site is allowed to describe.
  *
- * Only owner-verified fields live here. There is deliberately no education,
- * award, certification, personal profile or date of birth: none of that has
- * been supplied, so none of it may be rendered or marked up. `imagePath` points
- * at the real photograph already shipped in `public/images`.
+ * Owner-supplied professional identity is rendered on the profile. Education
+ * details live in `src/content/founder.ts` alongside their institution records.
+ * Awards, certifications, personal profiles and date of birth remain absent.
+ * `imagePath` points at the real photograph already shipped in `public/images`.
  *
  * Mr Bike Doctor's client-operated technology-partner page is the one verified
  * external professional reference currently available. It identifies this

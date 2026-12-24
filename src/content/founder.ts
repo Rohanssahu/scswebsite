@@ -20,10 +20,12 @@
  *     because not every one of them was an independently owned SCS Softwares
  *     product.
  *
- * Deliberately absent, and never to be added without evidence: education,
- * awards, certifications, headcount, offices outside Indore, media coverage,
- * or personal profiles. Company-reported financial estimates live on the
- * official company financial overview page, not in About copy or Person data.
+ * Education is supplied for this profile and names are aligned with the
+ * institution records linked from the Education section. Awards,
+ * certifications, headcount, offices outside Indore, media coverage, and
+ * personal profiles remain deliberately absent. Company-reported financial
+ * estimates live on the official company financial overview page, not in About
+ * copy or Person data.
  */
 
 import { FOUNDER, FOUNDING_LOCATION, FOUNDING_YEAR } from '@/seo/site';
@@ -57,7 +59,56 @@ export const founderExpertise = [
   },
   {
     title: 'Business and technology consulting',
-    body: 'Clarifying users, constraints and priorities so software work can be scoped around an agreed business outcome.',
+    body: 'Clarifying users, constraints and priorities to plan software, AI adoption, workflow automation and digital transformation around an agreed business outcome.',
+  },
+] as const;
+
+/** Education supplied for the founder profile, with institution names aligned to public records. */
+export const founderEducation = {
+  degree: 'B.Tech in Computer Science and Engineering (CSE)',
+  college: 'Shreejee Institute of Technology and Management',
+  collegeLocation: 'Khargone, Madhya Pradesh',
+  university: 'Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV), Bhopal',
+  school: 'HSS Boys Ojhar (Government Higher Secondary School for Boys)',
+  schoolLocation: 'Ojhar (Ozar), Barwani, Madhya Pradesh',
+  sources: [
+    {
+      label: 'RGPV institutional listing',
+      href: 'https://www.rgpv.ac.in/%5CCDN%5CPubContent%5CAdvertisement%5CAISHE%202025-26011226041819.pdf#page=7',
+    },
+    {
+      label: 'Ministry of Education school listing',
+      href: 'https://dsel.education.gov.in/sites/default/files/2021-09/pab_mp_21.pdf',
+    },
+  ],
+} as const;
+
+export const founderVision = {
+  objectives: [
+    'Build an internationally recognized software development and technology company originating from Indore.',
+    'Develop innovative, affordable and scalable technology solutions and products for real-world business and consumer problems.',
+    'Help startups, small businesses and enterprises adopt artificial intelligence and digital technologies.',
+    'Create technology employment and professional growth opportunities for skilled individuals in India.',
+    'Establish long-term technology partnerships with domestic and international companies.',
+    "Contribute to India's growing technology and startup ecosystem.",
+  ],
+  /** Founder-approved statement for publication on the profile. */
+  proposedStatement:
+    'My vision is to build technology that solves real-world problems, empowers businesses, and creates meaningful opportunities. I want to contribute to India\'s technology ecosystem by building innovative products, developing talented teams, and establishing a globally trusted software company from Indore.',
+} as const;
+
+export const founderInterests = [
+  {
+    title: 'Artificial intelligence and automation',
+    body: 'Applying AI and automation to practical business workflows, customer experiences and digital products.',
+  },
+  {
+    title: 'Software products and platforms',
+    body: 'Building mobile applications, web platforms and scalable software around real operating needs.',
+  },
+  {
+    title: 'Technology consulting and transformation',
+    body: 'Helping organizations assess opportunities, plan software delivery and adopt digital technologies.',
   },
 ] as const;
 

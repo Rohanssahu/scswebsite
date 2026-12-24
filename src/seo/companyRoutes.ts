@@ -44,7 +44,7 @@ export const COMPANY_ROUTES = [
   {
     path: FOUNDER.profilePath,
     title: 'Rohan Sahu – Founder of SCS Softwares | Indore',
-    description: 'Meet Rohan Sahu, founder of SCS Softwares and technology entrepreneur from Indore, Madhya Pradesh, specializing in software development, mobile applications and AI solutions.',
+    description: 'Rohan Sahu is founder of SCS Softwares in Indore, a software engineer and technology entrepreneur with a B.Tech in CSE from Shreejee Institute, RGPV.',
     imagePath: FOUNDER.imagePath,
     imageAlt: FOUNDER.imageAlt,
     ogType: 'profile' as const,
@@ -52,9 +52,10 @@ export const COMPANY_ROUTES = [
     twitterCreator: null,
     jsonLd: [
       {
-        ...page(FOUNDER.profilePath, FOUNDER.name, 'Founder and owner of SCS Softwares, software developer and technology entrepreneur based in Indore, Madhya Pradesh, India.'),
+        ...page(FOUNDER.profilePath, FOUNDER.name, 'Founder and owner of SCS Softwares, software engineer and technology entrepreneur based in Indore, Madhya Pradesh, India.'),
         '@type': ['ProfilePage', 'WebPage'],
         mainEntity: { '@id': FOUNDER_ID },
+        about: { '@id': FOUNDER_ID },
       },
       personJsonLd(),
       breadcrumbJsonLd([
