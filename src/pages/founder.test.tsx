@@ -61,7 +61,7 @@ describe('/founder/rohan-sahu profile', () => {
 
   it('states future founder objectives and business technology interests', () => {
     for (const objective of founderVision.objectives) expect(text).toContain(objective);
-    expect(text).toContain(founderVision.proposedStatement);
+    expect(text).toContain(founderVision.statement);
     for (const interest of founderInterests) {
       expect(text).toContain(interest.title);
       expect(text).toContain(interest.body);
@@ -76,7 +76,7 @@ describe('/founder/rohan-sahu profile', () => {
       founderEducation.college,
       founderEducation.university,
       founderEducation.school,
-      founderVision.proposedStatement,
+      founderVision.statement,
       'These are entrepreneurial objectives, not claims of completed milestones.',
     ]) {
       expect(llmsText).toContain(normalizeApostrophes(phrase));

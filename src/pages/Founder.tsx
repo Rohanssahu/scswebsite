@@ -182,7 +182,7 @@ export default function Founder() {
           </ul>
           <blockquote className="company-note mt-8 max-w-4xl">
             <p className="company-eyebrow">Founder vision statement</p>
-            <p className="text-base leading-relaxed">“{founderVision.proposedStatement}”</p>
+            <p className="text-base leading-relaxed">“{founderVision.statement}”</p>
           </blockquote>
         </div>
       </section>

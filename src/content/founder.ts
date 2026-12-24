@@ -93,7 +93,7 @@ export const founderVision = {
     "Contribute to India's growing technology and startup ecosystem.",
   ],
   /** Founder-approved statement for publication on the profile. */
-  proposedStatement:
+  statement:
     'My vision is to build technology that solves real-world problems, empowers businesses, and creates meaningful opportunities. I want to contribute to India\'s technology ecosystem by building innovative products, developing talented teams, and establishing a globally trusted software company from Indore.',
 } as const;
 
