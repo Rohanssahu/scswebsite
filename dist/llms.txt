@@ -17,11 +17,13 @@ His professional work includes mobile application development, full-stack softwa
 
 His professional interests include artificial intelligence, business automation, scalable software products, technology consulting and digital transformation. His future founder vision is to build an internationally recognized software company from Indore, develop innovative and affordable technology products, support AI adoption by businesses, create career opportunities in India, build domestic and international partnerships, and contribute to India's technology and startup ecosystem. These are entrepreneurial objectives, not claims of completed milestones.
 
+Founder vision statement: “My vision is to build technology that solves real-world problems, empowers businesses, and creates meaningful opportunities. I want to contribute to India's technology ecosystem by building innovative products, developing talented teams, and establishing a globally trusted software company from Indore.”
+
 - Official profile: https://scssoftwares.com/founder/rohan-sahu
 - Company story: https://scssoftwares.com/about#founder
 - Project catalogue: https://scssoftwares.com/products
 - Client-verified professional reference: https://www.mrbikedoctor.com/technology-partner
-- RGPV institutional listing: https://www.rgpv.ac.in/CDN/PubContent/Advertisement/AISHE%202025-26011226041819.pdf
+- RGPV institutional listing: https://www.rgpv.ac.in/%5CCDN%5CPubContent%5CAdvertisement%5CAISHE%202025-26011226041819.pdf#page=7
 - Government school listing: https://dsel.education.gov.in/sites/default/files/2021-09/pab_mp_21.pdf
 
 ### Common questions
@@ -34,7 +36,7 @@ His professional interests include artificial intelligence, business automation,
 
 **What is Rohan Sahu's education?** He holds a B.Tech in Computer Science and Engineering (CSE) from Shreejee Institute of Technology and Management, Khargone, affiliated with RGPV, Bhopal. He attended HSS Boys Ojhar (Government Higher Secondary School for Boys), Ojhar (Ozar), Barwani, Madhya Pradesh.
 
-**What is Rohan Sahu's founder vision?** His future objectives include building a globally trusted software company from Indore, developing affordable and scalable products, supporting AI adoption, creating technology career opportunities in India, forming long-term partnerships, and contributing to India's technology and startup ecosystem.
+**What is Rohan Sahu's founder vision?** His future objectives include building a globally trusted software company from Indore, developing affordable and scalable products, supporting AI adoption, creating technology career opportunities in India, forming long-term partnerships, and contributing to India's technology and startup ecosystem. His approved statement is: “My vision is to build technology that solves real-world problems, empowers businesses, and creates meaningful opportunities. I want to contribute to India's technology ecosystem by building innovative products, developing talented teams, and establishing a globally trusted software company from Indore.”
 
 **What does Rohan Sahu do?** He leads software development and technical delivery at SCS Softwares, with work across mobile applications, full-stack software, AI and machine learning, architecture and business and technology consulting.
 
